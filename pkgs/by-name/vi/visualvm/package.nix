@@ -60,10 +60,15 @@ stdenv.mkDerivation (finalAttrs: {
       SE platform.
     '';
     homepage = "https://visualvm.github.io";
-    license = with lib.licenses; [
-      gpl2Plus
-      classpathException20
-    ];
+    license =
+      with lib.licenses;
+      AND [
+        (WITH gpl2Only classpathException20)
+        # Bundled Apache NetBeans platform, FlatLaf and JNA
+        asl20
+        # Bundled ASM
+        bsd3
+      ];
     platforms = lib.platforms.all;
     maintainers = with lib.maintainers; [
       michalrus
