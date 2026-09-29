@@ -102,11 +102,17 @@ stdenv.mkDerivation (finalAttrs: {
     description = "Unicode font for Base Multilingual Plane";
     homepage = "https://unifoundry.com/unifont/";
 
-    # Basically GPL2+ with font exception.
-    license = with lib.licenses; [
-      gpl2Plus
-      fontException
-    ];
+    license =
+      with lib.licenses;
+      AND [
+        # Tools
+        gpl2Plus
+        # Fonts
+        (OR [
+          (WITH gpl2Plus fontException)
+          ofl
+        ])
+      ];
     maintainers = with lib.maintainers; [
       rycee
       qweered
