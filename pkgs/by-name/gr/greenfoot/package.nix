@@ -61,10 +61,28 @@ stdenv.mkDerivation (finalAttrs: {
     description = "Simple integrated development environment for Java";
     homepage = "https://www.greenfoot.org/";
     sourceProvenance = with lib.sourceTypes; [ binaryBytecode ];
-    license = with lib.licenses; [
-      gpl2Plus
-      classpathException20
-    ];
+    license =
+      with lib.licenses;
+      AND [
+        (WITH gpl2Plus classpathException20)
+        # Bundled libraries and fonts
+        asl20 # commons, guava, httpcomponents, jfa, opencsv, simple-png, xerces, xml-apis, Roboto Mono, ...
+        bsd2 # wellbehavedfx
+        bsd3 # hamcrest, jgit (EDL-1.0), nsmenufx
+        epl10 # junit 4
+        epl20 # junit 5
+        lgpl2Plus # jlayer
+        lgpl21Only # xom
+        mit # checker-qual, classgraph, slf4j, jQuery (API docs)
+        ofl # Source Sans Pro
+        (OR [
+          asl20
+          lgpl21Plus
+        ]) # jna
+        (WITH gpl2Only classpathException20) # javadoc scripts (API docs)
+        w3c # xml-apis (DOM)
+        publicDomain # xml-apis (SAX)
+      ];
     mainProgram = "greenfoot";
     maintainers = [ lib.maintainers.chvp ];
     platforms = lib.platforms.linux;
