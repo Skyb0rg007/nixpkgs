@@ -38,10 +38,12 @@ stdenv.mkDerivation (finalAttrs: {
     description = "C++ Performance Portability Programming EcoSystem";
     homepage = "https://github.com/kokkos/kokkos";
     changelog = "https://github.com/kokkos/kokkos/blob/${finalAttrs.src.rev}/CHANGELOG.md";
-    license = with lib.licenses; [
-      asl20
-      llvm-exception
-    ];
+    license =
+      with lib.licenses;
+      AND [
+        (WITH asl20 llvm-exception)
+        bsd3 # bundled desul
+      ];
     platforms = lib.platforms.unix;
     broken = stdenv.hostPlatform.isDarwin;
   };
