@@ -102,10 +102,28 @@ stdenv.mkDerivation (finalAttrs: {
     description = "Simple integrated development environment for Java";
     homepage = "https://www.bluej.org/";
     sourceProvenance = with lib.sourceTypes; [ binaryBytecode ];
-    license = with lib.licenses; [
-      gpl2Plus
-      classpathException20
-    ];
+    license =
+      with lib.licenses;
+      AND [
+        (WITH gpl2Plus classpathException20)
+        # Bundled libraries and fonts
+        asl20 # commons, guava, httpcomponents, jfa, sshd, xerces, xml-apis, Roboto Mono, ...
+        bsd2 # wellbehavedfx
+        bsd3 # hamcrest, jgit (EDL-1.0), nsmenufx
+        cc0 # eddsa
+        epl10 # junit 4
+        epl20 # junit 5
+        lgpl21Only # xom
+        mit # checker-qual, classgraph, slf4j
+        ofl # Source Code Pro, Source Sans Pro
+        (OR [
+          asl20
+          lgpl21Plus
+        ]) # jna
+        (WITH gpl2Only classpathException20) # javax.mail (or CDDL-1.1)
+        w3c # xml-apis (DOM)
+        publicDomain # xml-apis (SAX)
+      ];
     mainProgram = "bluej";
     maintainers = with lib.maintainers; [
       weirdrock
