@@ -4,13 +4,11 @@
   cppunit,
   fetchFromGitHub,
   fetchpatch,
-  fetchNpmDeps,
   lib,
   libcap,
   libpng,
   libreoffice-collabora,
   nodejs,
-  npmHooks,
   pam,
   pango,
   pixman,
@@ -36,7 +34,6 @@ stdenv.mkDerivation (finalAttrs: {
   nativeBuildInputs = [
     autoreconfHook
     nodejs
-    npmHooks.npmConfigHook
     pkg-config
     python3
     python3.pkgs.lxml
@@ -71,28 +68,24 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   postPatch = ''
-    cp ${./package-lock.json} ${finalAttrs.npmRoot}/package-lock.json
-
     patchShebangs browser/util/*.py coolwsd-systemplate-setup scripts/*
     substituteInPlace configure.ac --replace-fail '/usr/bin/env python3' python3
+  '';
+
+  # The browser's npm dependencies are vendored in browser/node_shrinkpack and
+  # installed by upstream's `npm ci --offline`. Run it ahead of the build so
+  # that the shebangs of the tools it installs can be patched. npm and the
+  # fc-cache call before the unit tests need a writable HOME.
+  preBuild = ''
+    export HOME="$TMPDIR"
+    make -C browser node_modules
+    patchShebangs browser/node_modules
   '';
 
   # Copy dummy self-signed certificates provided for testing.
   postInstall = ''
     cp etc/ca-chain.cert.pem etc/cert.pem etc/key.pem $out/etc/coolwsd
   '';
-
-  npmDeps = fetchNpmDeps {
-    unpackPhase = "true";
-    # TODO: Use upstream `npm-shrinkwrap.json` once it's fixed
-    # https://github.com/CollaboraOnline/online/issues/9644
-    postPatch = ''
-      cp ${./package-lock.json} package-lock.json
-    '';
-    hash = "sha256-7lOmv5NOYCf9lF9+To+ha9oIgbX3haTd/zo1iArQBBs=";
-  };
-
-  npmRoot = "browser";
 
   passthru = {
     libreoffice = libreoffice-collabora; # Used by NixOS module.
