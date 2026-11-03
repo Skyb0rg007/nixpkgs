@@ -1,5 +1,5 @@
 #! /usr/bin/env nix-shell
-#! nix-shell -i bash -p common-updater-scripts prefetch-npm-deps jq sd nodejs
+#! nix-shell -i bash -p common-updater-scripts prefetch-npm-deps jq sd
 #shellcheck shell=bash
 
 set -xeu -o pipefail
@@ -19,14 +19,8 @@ new_version="$(
 cd "$NIXPKGS_DIR"
 update-source-version collabora-desktop "$new_version"
 
-TMPDIR="$(mktemp -d)"
-trap 'rm -rf "$TMPDIR"' EXIT
-cd "$TMPDIR"
-
-src="$(nix-build --no-link "$NIXPKGS_DIR" -A collabora-desktop.src)"
-cp "$src"/browser/package.json .
-npm install --package-lock-only
-cp ./package-lock.json "$PACKAGE_DIR"
+# The lockfile may need patches; fail if they no longer apply.
+src="$(nix-build --no-link --expr "with import $NIXPKGS_DIR { }; applyPatches { inherit (collabora-desktop) src patches; }")"
 
 prev_npm_hash="$(
   nix-instantiate "$NIXPKGS_DIR" \
@@ -34,6 +28,6 @@ prev_npm_hash="$(
     -A collabora-desktop.npmDeps.hash |
     jq -r .
 )"
-new_npm_hash="$(prefetch-npm-deps ./package-lock.json)"
+new_npm_hash="$(prefetch-npm-deps "$src/browser/npm-shrinkwrap.json.in")"
 
 sd --fixed-strings "$prev_npm_hash" "$new_npm_hash" "$PACKAGE_DIR/package.nix"

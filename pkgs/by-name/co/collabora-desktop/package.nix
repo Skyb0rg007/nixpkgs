@@ -41,10 +41,12 @@ stdenv.mkDerivation (finalAttrs: {
     ./0001-template-copy-permissions-fix.patch
     # fix linking coda-qt (undefined references to http::Response::readData and StreamSocket::send)
     ./0002-fix-coda-qt-link.patch
+    # bring upstream's lockfile in sync with package.json (`npm install --package-lock-only`)
+    ./0003-fix-npm-lockfile.patch
   ];
 
   postPatch = ''
-    cp ${./package-lock.json} ${finalAttrs.env.npmRoot}/package-lock.json
+    cp browser/npm-shrinkwrap.json.in browser/npm-shrinkwrap.json
 
     patchShebangs browser/util/*.py coolwsd-systemplate-setup scripts/*
     substituteInPlace configure.ac --replace-fail '/usr/bin/env python3' python3
@@ -121,13 +123,11 @@ stdenv.mkDerivation (finalAttrs: {
 
   env = {
     npmDeps = fetchNpmDeps {
-      unpackPhase = "true";
-      # TODO: Use upstream `npm-shrinkwrap.json` once it's fixed
-      # https://github.com/CollaboraOnline/online/issues/9644
+      inherit (finalAttrs) src patches;
       postPatch = ''
-        cp ${./package-lock.json} package-lock.json
+        cp browser/npm-shrinkwrap.json.in npm-shrinkwrap.json
       '';
-      hash = "sha256-03ycmv27icEASJZCUSz8OqEAOr9MVgEKkfHN4ddbQNg=";
+      hash = "sha256-+gqmk/cfrWp8MjdiKL+T8X+OTMLQxjvZWXoJTrHemqE=";
     };
 
     npmRoot = "browser";

@@ -1,0 +1,57 @@
+--- a/browser/npm-shrinkwrap.json.in
++++ b/browser/npm-shrinkwrap.json.in
+@@ -23,6 +23,7 @@
+         "@types/offscreencanvas": "^2019.7.3",
+         "@typescript-eslint/eslint-plugin": "^4.21.0",
+         "@typescript-eslint/parser": "^4.21.0",
++        "adm-zip": "0.5.12",
+         "autolinker": "3.14.1",
+         "browserify": "16.5.1",
+         "browserify-css": "0.15.0",
+@@ -725,6 +726,14 @@
+       "integrity": "sha512-xzLEyKB50yqCUPUJkIsrVvoWNfFUbIZI+RspLWt8u+tIW/BetMBZtgV2LY/2o+tYH8dRvQ+eoPf3NdhQCcLE2w==",
+       "dev": true
+     },
++    "node_modules/@types/trusted-types": {
++      "version": "2.0.7",
++      "resolved": "https://registry.npmjs.org/@types/trusted-types/-/trusted-types-2.0.7.tgz",
++      "integrity": "sha512-ScaPdn1dQczgbl0QFTeTOmVHFULt394XJgOQNoyVhZ6r2vLnMLJfBPd53SB52T/3G36VI1/g2MZaX0cwDuXsfw==",
++      "dev": true,
++      "license": "MIT",
++      "optional": true
++    },
+     "node_modules/@types/unist": {
+       "version": "2.0.8",
+       "resolved": "https://registry.npmjs.org/@types/unist/-/unist-2.0.8.tgz",
+@@ -971,6 +980,16 @@
+         "node": ">=0.4.0"
+       }
+     },
++    "node_modules/adm-zip": {
++      "version": "0.5.12",
++      "resolved": "https://registry.npmjs.org/adm-zip/-/adm-zip-0.5.12.tgz",
++      "integrity": "sha512-6TVU49mK6KZb4qG6xWaaM4C7sA/sgUMLy/JYMOzkcp3BvVLpW0fXDFQiIzAuxFCt/2+xD7fNIiPFAoLZPhVNLQ==",
++      "dev": true,
++      "license": "MIT",
++      "engines": {
++        "node": ">=6.0"
++      }
++    },
+     "node_modules/agent-base": {
+       "version": "6.0.2",
+       "resolved": "https://registry.npmjs.org/agent-base/-/agent-base-6.0.2.tgz",
+@@ -8911,10 +8930,11 @@
+       }
+     },
+     "node_modules/tmp": {
+-      "version": "0.2.3",
+-      "resolved": "https://registry.npmjs.org/tmp/-/tmp-0.2.3.tgz",
+-      "integrity": "sha512-nZD7m9iCPC5g0pYmcaxogYKggSfLsdxl8of3Q/oIbqCqLLIO9IAF0GWjX1z9NZRHPiXv8Wex4yDCaZsgEw0Y8w==",
++      "version": "0.2.4",
++      "resolved": "https://registry.npmjs.org/tmp/-/tmp-0.2.4.tgz",
++      "integrity": "sha512-UdiSoX6ypifLmrfQ/XfiawN6hkjSBpCjhKxxZcWlUUmoXLaCKQU0bx4HF/tdDK2uzRuchf1txGvrWBzYREssoQ==",
+       "dev": true,
++      "license": "MIT",
+       "engines": {
+         "node": ">=14.14"
+       }
