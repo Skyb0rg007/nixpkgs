@@ -1,0 +1,54 @@
+--- a/package-lock.json
++++ b/package-lock.json
+@@ -334,9 +334,9 @@
+ 			"dev": true
+ 		},
+ 		"node_modules/browser-sync-client": {
+-			"version": "3.0.3",
+-			"resolved": "https://registry.npmjs.org/browser-sync-client/-/browser-sync-client-3.0.3.tgz",
+-			"integrity": "sha512-TOEXaMgYNjBYIcmX5zDlOdjEqCeCN/d7opf/fuyUD/hhGVCfP54iQIDhENCi012AqzYZm3BvuFl57vbwSTwkSQ==",
++			"version": "3.0.4",
++			"resolved": "https://registry.npmjs.org/browser-sync-client/-/browser-sync-client-3.0.4.tgz",
++			"integrity": "sha512-+ew5ubXzGRKVjquBL3u6najS40TG7GxCdyBll0qSRc/n+JRV9gb/yDdRL1IAgRHqjnJTdqeBKKIQabjvjRSYRQ==",
+ 			"license": "ISC",
+ 			"dependencies": {
+ 				"etag": "1.8.1",
+@@ -348,9 +348,9 @@
+ 			}
+ 		},
+ 		"node_modules/browser-sync-ui": {
+-			"version": "3.0.3",
+-			"resolved": "https://registry.npmjs.org/browser-sync-ui/-/browser-sync-ui-3.0.3.tgz",
+-			"integrity": "sha512-FcGWo5lP5VodPY6O/f4pXQy5FFh4JK0f2/fTBsp0Lx1NtyBWs/IfPPJbW8m1ujTW/2r07oUXKTF2LYZlCZktjw==",
++			"version": "3.0.4",
++			"resolved": "https://registry.npmjs.org/browser-sync-ui/-/browser-sync-ui-3.0.4.tgz",
++			"integrity": "sha512-5Po3YARCZ/8yQHFzvrSjn8+hBUF7ZWac39SHsy8Tls+7tE62iq6pYWxpVU6aOOMAGD21RwFQhQeqmJPf70kHEQ==",
+ 			"license": "Apache-2.0",
+ 			"dependencies": {
+ 				"async-each-series": "0.1.1",
+@@ -3448,9 +3448,9 @@
+ 			"dev": true
+ 		},
+ 		"browser-sync-client": {
+-			"version": "3.0.3",
+-			"resolved": "https://registry.npmjs.org/browser-sync-client/-/browser-sync-client-3.0.3.tgz",
+-			"integrity": "sha512-TOEXaMgYNjBYIcmX5zDlOdjEqCeCN/d7opf/fuyUD/hhGVCfP54iQIDhENCi012AqzYZm3BvuFl57vbwSTwkSQ==",
++			"version": "3.0.4",
++			"resolved": "https://registry.npmjs.org/browser-sync-client/-/browser-sync-client-3.0.4.tgz",
++			"integrity": "sha512-+ew5ubXzGRKVjquBL3u6najS40TG7GxCdyBll0qSRc/n+JRV9gb/yDdRL1IAgRHqjnJTdqeBKKIQabjvjRSYRQ==",
+ 			"requires": {
+ 				"etag": "1.8.1",
+ 				"fresh": "0.5.2",
+@@ -3458,9 +3458,9 @@
+ 			}
+ 		},
+ 		"browser-sync-ui": {
+-			"version": "3.0.3",
+-			"resolved": "https://registry.npmjs.org/browser-sync-ui/-/browser-sync-ui-3.0.3.tgz",
+-			"integrity": "sha512-FcGWo5lP5VodPY6O/f4pXQy5FFh4JK0f2/fTBsp0Lx1NtyBWs/IfPPJbW8m1ujTW/2r07oUXKTF2LYZlCZktjw==",
++			"version": "3.0.4",
++			"resolved": "https://registry.npmjs.org/browser-sync-ui/-/browser-sync-ui-3.0.4.tgz",
++			"integrity": "sha512-5Po3YARCZ/8yQHFzvrSjn8+hBUF7ZWac39SHsy8Tls+7tE62iq6pYWxpVU6aOOMAGD21RwFQhQeqmJPf70kHEQ==",
+ 			"requires": {
+ 				"async-each-series": "0.1.1",
+ 				"chalk": "4.1.2",

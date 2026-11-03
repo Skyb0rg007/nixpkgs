@@ -16,9 +16,11 @@ buildNpmPackage (finalAttrs: {
     hash = "sha256-BDwd62ZLGUA262b0FLCFs3vo8wwgcy3k48YNugeLvtU=";
   };
 
-  postPatch = ''
-    cp ${./package-lock.json} package-lock.json
-  '';
+  patches = [
+    # Upstream's lockfile pins the previous release of the monorepo's own
+    # browser-sync-client and browser-sync-ui packages.
+    ./bump-workspace-packages.patch
+  ];
 
   sourceRoot = "source/packages/browser-sync";
 
