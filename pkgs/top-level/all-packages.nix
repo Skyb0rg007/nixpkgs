@@ -4431,6 +4431,25 @@ with pkgs;
   electron-bin = electron_45-bin;
   electron-chromedriver = electron-chromedriver_45;
 
+  bald =
+    let
+      ldWrapper = ../build-support/bintools-wrapper/ld-wrapper.sh;
+      targetPrefix = targetPackages.stdenv.cc.bintools.targetPrefix;
+    in
+    wrapBintoolsWith {
+      bintools = bald-unwrapped;
+      # gcc's -fuse-ld only accepts a fixed set of linker names, so also
+      # provide `ld` for selecting bald with -B<dir>, as upstream recommends.
+      extraBuildCommands = ''
+        wrap bald ${ldWrapper} ${lib.getExe bald-unwrapped}
+        wrap ${targetPrefix}ld.bald ${ldWrapper} ${lib.getExe bald-unwrapped}
+        wrap ${targetPrefix}ld ${ldWrapper} ${lib.getExe bald-unwrapped}
+      ''
+      + lib.optionalString (targetPrefix != "") ''
+        ln -s ${targetPrefix}ld.bald $out/bin/ld.bald
+      '';
+    };
+
   bandit = with python3Packages; toPythonApplication bandit;
 
   bazel = bazel_7;
