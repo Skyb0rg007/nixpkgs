@@ -1,0 +1,153 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Skye Soss <skye@soss.website>
+Date: Mon, 7 Dec 2026 11:58:11 -0600
+Subject: [PATCH] Read LLVM 23's version 11 raw profiles
+
+LLVM 23 writes raw profile version 11, which adds uniform counters:
+NumUniformCounters, PaddingBytesAfterUniformCounters and
+UniformCountersDelta in the header after the bitmap's fields, a
+UniformCounterPtr in each record after CounterPtr, and the record's
+OffloadDeviceWaveSize. --irpgo-profile refused such a profile as an
+unsupported version.
+
+Read version 11 with the shifted header and record layout. Only offload
+(GPU) instrumentation writes uniform counters, so refuse a profile that has
+any rather than guess at their layout.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ crates/bald-temporal-profile/src/raw.rs   | 37 ++++++++++++++++++-----
+ crates/bald-temporal-profile/tests/raw.rs | 25 ++++++++++-----
+ 2 files changed, 46 insertions(+), 16 deletions(-)
+
+diff --git a/crates/bald-temporal-profile/src/raw.rs b/crates/bald-temporal-profile/src/raw.rs
+index 1849aa2db..87415f41e 100644
+--- a/crates/bald-temporal-profile/src/raw.rs
++++ b/crates/bald-temporal-profile/src/raw.rs
+@@ -92,12 +92,20 @@ pub fn read(bytes: &[u8]) -> Result<Vec<Vec<Vec<u8>>>> {
+         let f = Format::detect(rest).context("invalid raw profile magic")?;
+         let version = f.u64(rest, 8)?;
+         let version_number = version & 0xffff_ffff;
+-        ensure!((8..=10).contains(&version_number), "unsupported LLVM raw profile version {version_number}");
++        ensure!((8..=11).contains(&version_number), "unsupported LLVM raw profile version {version_number}");
+         ensure!(version & (1 << 63) != 0, "LLVM profile contains no temporal traces");
+         ensure!(version & (1 << 59) == 0, "{CORRELATION_REQUIRED}");
+         let bitmap = version_number >= 9;
+         let vtables = version_number >= 10;
+-        let header_words = if vtables {
++        // LLVM 23's version 11 adds uniform counters: three header words
++        // after the bitmap's, a record pointer after the counters' and the
++        // record's offload wave size.
++        let uniform = version_number >= 11;
++        // Header words after the bitmap's that follow from uniform counters.
++        let u = if uniform { 3 } else { 0 };
++        let header_words = if uniform {
++            19
++        } else if vtables {
+             16
+         } else if bitmap {
+             14
+@@ -110,12 +118,20 @@ pub fn read(bytes: &[u8]) -> Result<Vec<Vec<Vec<u8>>>> {
+         ensure!(value_kinds == if vtables { 3 } else { 2 }, "unsupported raw profile value kinds");
+         let records = size(header(3)?)?;
+         let counter_count = size(header(5)?)?;
+-        let name_size = size(header(if bitmap { 9 } else { 7 })?)?;
++        let name_size = size(header(if bitmap { 9 + u } else { 7 })?)?;
+         // Binary correlation can omit records/names without setting the debug
+         // correlation bit. Never mistake those counters for an empty trace.
+         ensure!(counter_count == 0 || (records != 0 && name_size != 0), "{CORRELATION_REQUIRED}");
+-        let num_counters_offset = 16 + (if bitmap { 4 } else { 3 }) * f.pointer;
+-        let record_size = padded(num_counters_offset + 4 + value_kinds * 2 + if bitmap { 4 } else { 0 })?;
++        let record_pointers = if uniform {
++            5
++        } else if bitmap {
++            4
++        } else {
++            3
++        };
++        let num_counters_offset = 16 + record_pointers * f.pointer;
++        let wave_size = if uniform { 2 } else { 0 };
++        let record_size = padded(num_counters_offset + 4 + value_kinds * 2 + wave_size + if bitmap { 4 } else { 0 })?;
+         let mut at = header_words * 8;
+         let binary_ids = size(header(2)?)?;
+         ensure!(binary_ids.is_multiple_of(8), "unaligned raw profile binary IDs");
+@@ -129,14 +145,19 @@ pub fn read(bytes: &[u8]) -> Result<Vec<Vec<Vec<u8>>>> {
+             take(rest, &mut at, size(header(7)?)?)?;
+             take(rest, &mut at, size(header(8)?)?)?;
+         }
++        if uniform {
++            // Only offload (GPU) instrumentation has uniform counters.
++            ensure!(header(9)? == 0, "unsupported raw profile uniform counters");
++            take(rest, &mut at, size(header(10)?)?)?;
++        }
+         names(take(rest, &mut at, name_size)?, &mut symbols)?;
+         take(rest, &mut at, padded(name_size)? - name_size)?;
+         if vtables {
+-            let table_size = product(size(header(13)?)?, if f.pointer == 8 { 24 } else { 16 })?;
++            let table_size = product(size(header(13 + u)?)?, if f.pointer == 8 { 24 } else { 16 })?;
+             take(rest, &mut at, padded(table_size)?)?;
+-            take(rest, &mut at, padded(size(header(14)?)?)?)?;
++            take(rest, &mut at, padded(size(header(14 + u)?)?)?)?;
+         }
+-        let delta = header(if bitmap { 10 } else { 8 })?;
++        let delta = header(if bitmap { 10 + u } else { 8 })?;
+         for (i, record) in data.chunks_exact(record_size).enumerate() {
+             let pointer = if f.pointer == 8 { f.u64(record, 16)? } else { u64::from(f.u32(record, 16)?) };
+             let offset = pointer.wrapping_sub(delta.wrapping_sub((i * record_size) as u64));
+diff --git a/crates/bald-temporal-profile/tests/raw.rs b/crates/bald-temporal-profile/tests/raw.rs
+index ae34ff88e..ebe04b5d0 100644
+--- a/crates/bald-temporal-profile/tests/raw.rs
++++ b/crates/bald-temporal-profile/tests/raw.rs
+@@ -15,6 +15,8 @@ fn fixture(version: u64, pointer: usize, big: bool, coverage: bool) -> Vec<u8> {
+         (9, 4) => (112, 48, 32, 72, 80, 2),
+         (10, 8) => (128, 64, 48, 72, 80, 3),
+         (10, 4) => (128, 48, 32, 72, 80, 3),
++        (11, 8) => (152, 72, 56, 96, 104, 3),
++        (11, 4) => (152, 56, 36, 96, 104, 3),
+         _ => unreachable!(),
+     };
+     let mut b = vec![0; header + 2 * stride + 16 + 16];
+@@ -42,7 +44,7 @@ fn fixture(version: u64, pointer: usize, big: bool, coverage: bool) -> Vec<u8> {
+ 
+ #[test]
+ fn raw_wire_versions_pointer_widths_endianness_and_byte_coverage() {
+-    for version in 8..=10 {
++    for version in 8..=11 {
+         for pointer in [4, 8] {
+             for big in [false, true] {
+                 for coverage in [false, true] {
+@@ -94,16 +96,15 @@ fn corrupted_raw_metadata_fails_without_panics() {
+ 
+ #[test]
+ fn incomplete_profiles_require_correlation_instead_of_losing_traces() {
+-    for version in 8..=10 {
++    for version in 8..=11 {
+         for pointer in [4, 8] {
+             for big in [false, true] {
+-                let header = match version {
+-                    8 => 88,
+-                    9 => 112,
+-                    _ => 128,
++                let (header, names_offset, delta_offset) = match version {
++                    8 => (88, 56, 64),
++                    9 => (112, 72, 80),
++                    10 => (128, 72, 80),
++                    _ => (152, 96, 104),
+                 };
+-                let names_offset = if version == 8 { 56 } else { 72 };
+-                let delta_offset = if version == 8 { 64 } else { 80 };
+                 let mut empty = fixture(version, pointer, big, false)[..header].to_vec();
+                 for offset in [24, 40, names_offset, delta_offset] {
+                     put(&mut empty, offset, 8, 0, big);
+@@ -129,3 +130,11 @@ fn incomplete_profiles_require_correlation_instead_of_losing_traces() {
+         }
+     }
+ }
++
++#[test]
++fn offload_uniform_counters_are_refused() {
++    let mut b = fixture(11, 8, false, false);
++    assert!(read(&b).is_ok());
++    put(&mut b, 72, 8, 1, false); // NumUniformCounters
++    assert!(read(&b).unwrap_err().to_string().contains("uniform counters"));
++}
