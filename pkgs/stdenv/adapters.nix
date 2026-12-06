@@ -387,6 +387,35 @@ rec {
             }
       );
 
+  useBaldLinker =
+    stdenv:
+    if !stdenv.targetPlatform.isLinux then
+      throw "useBaldLinker currently only supports Linux (ELF) targets"
+    else
+      stdenv.override (
+        prev:
+        {
+          allowedRequisites = null;
+          # gcc's -fuse-ld doesn't accept bald, so replace the bintools' `ld`
+          # (and add `ld.bald`) with bald's wrapped binaries.
+          cc = prev.cc.override {
+            bintools = prev.cc.bintools.override {
+              extraBuildCommands = ''
+                ln -fs ${pkgs.buildPackages.bald}/bin/* "$out/bin"
+              '';
+            };
+          };
+        }
+        // lib.optionalAttrs stdenv.cc.isClang {
+          # Also override a package's own -fuse-ld choice.
+          mkDerivationFromStdenv = extendMkDerivationArgs prev (args: {
+            env = (args.env or { }) // {
+              NIX_CFLAGS_LINK = toString (args.env.NIX_CFLAGS_LINK or "") + " -fuse-ld=bald";
+            };
+          });
+        }
+      );
+
   /*
     Modify a stdenv so that it builds binaries optimized specifically
     for the machine they are built on.
