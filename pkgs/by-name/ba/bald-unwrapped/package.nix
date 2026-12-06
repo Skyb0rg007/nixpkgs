@@ -86,7 +86,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   passthru = {
     updateScript = nix-update-script { extraArgs = [ "--version=branch" ]; };
-    tests.cargo = callPackage ./cargo-tests.nix { bald-unwrapped = finalAttrs.finalPackage; };
+    tests = callPackage ./tests.nix { } // {
+      cargo = callPackage ./cargo-tests.nix { bald-unwrapped = finalAttrs.finalPackage; };
+    };
   };
 
   meta = {
