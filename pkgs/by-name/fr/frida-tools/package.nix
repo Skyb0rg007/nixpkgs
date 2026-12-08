@@ -39,9 +39,14 @@ python3Packages.buildPythonApplication (finalAttrs: {
       s1341
       eyjhb
     ];
-    license = with lib.licenses; [
-      lgpl2Plus
-      wxWindowsException31
-    ];
+    license =
+      with lib.licenses;
+      AND [
+        (WITH lgpl2Plus wxWindowsException31)
+        # Bundled in tracer_ui.zip and bridges
+        lgpl3Only # radare2 (r2.wasm)
+        asl20 # frida-swift-bridge
+        mit # React, Monaco, ...
+      ];
   };
 })
