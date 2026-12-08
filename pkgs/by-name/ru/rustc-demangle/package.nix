@@ -1,6 +1,6 @@
 {
   rustPlatform,
-  fetchFromGitHub,
+  fetchCrate,
   lib,
   stdenv,
 }:
@@ -9,31 +9,27 @@ rustPlatform.buildRustPackage (finalAttrs: {
   pname = "rustc-demangle";
   version = "0.1.28";
 
-  src = fetchFromGitHub {
-    owner = "rust-lang";
-    repo = "rustc-demangle";
-    tag = "rustc-demangle-v${finalAttrs.version}";
-    hash = "sha256-Fu9Lvg2QRMQSBWXLZMIRBUoX2aJB4HirfnMe2v9x6Yc=";
+  # The C API crate's Cargo.lock pins rustc-demangle, so its version decides
+  # which rustc-demangle is built. The git repository has no Cargo.lock.
+  src = fetchCrate {
+    pname = "rustc-demangle-capi";
+    version = "0.1.2";
+    hash = "sha256-ACiAnAHT+NDw/3C9laBmPixWvBHLD60FciHjSR3Iifg=";
   };
 
-  cargoLock = {
-    # generated using `cargo generate-lockfile` since repo is missing lockfile
-    lockFile = ./Cargo.lock;
-  };
-
-  cargoBuildFlags = [
-    "-p"
-    "rustc-demangle-capi"
-  ];
+  cargoHash = "sha256-HfhEmdkJaGoFaPmmLwvQe4beP1ojPNkKD4RxLw4croo=";
 
   postPatch = ''
-    ln -s ${./Cargo.lock} Cargo.lock
+    if ! grep -A1 -x 'name = "rustc-demangle"' Cargo.lock | grep -qxF 'version = "${finalAttrs.version}"'; then
+      echo "rustc-demangle-capi ${finalAttrs.src.version} does not use rustc-demangle ${finalAttrs.version}" >&2
+      exit 1
+    fi
   '';
 
   postInstall = ''
     mkdir -p $out/lib
     cp target/${stdenv.hostPlatform.rust.rustcTargetSpec}/release/librustc_demangle${stdenv.hostPlatform.extensions.sharedLibrary} $out/lib
-    cp -R crates/capi/include $out
+    cp -R include $out
   '';
 
   meta = {
