@@ -2,7 +2,7 @@
   lib,
   buildPythonPackage,
   cargo,
-  fetchFromGitHub,
+  fetchPypi,
   pytestCheckHook,
   rustc,
   rustPlatform,
@@ -14,20 +14,15 @@ buildPythonPackage rec {
   version = "1.2.1";
   pyproject = true;
 
-  src = fetchFromGitHub {
-    owner = "jamesturk";
-    repo = "jellyfish";
-    rev = "v${version}";
-    hash = "sha256-jKz7FYzV66TUkJZfWDTy8GXmTZ6SU5jEdtkjYLDfS/8=";
+  src = fetchPypi {
+    inherit pname version;
+    hash = "sha256-ctL9phsjur6GIBhym+c8iw3BLj5mAfNvbmXZBeJJ9Ns=";
   };
 
-  cargoDeps = rustPlatform.importCargoLock {
-    lockFile = ./Cargo.lock;
+  cargoDeps = rustPlatform.fetchCargoVendor {
+    inherit pname version src;
+    hash = "sha256-9QIX6WDNazyUCL46YBcDgO8ZIKGUbJj1t+4IDvtYoEo=";
   };
-
-  postPatch = ''
-    ln -s ${./Cargo.lock} Cargo.lock
-  '';
 
   build-system = [
     cargo
