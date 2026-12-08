@@ -67,7 +67,14 @@ stdenv.mkDerivation (finalAttrs: {
   meta = {
     description = "Complete emulation of CPC464, CPC664 and CPC6128";
     homepage = "https://github.com/ColinPitrat/caprice32";
-    license = lib.licenses.gpl2;
+    license =
+      with lib.licenses;
+      AND [
+        gpl2Plus
+        lgpl21Plus # bundled wGui
+        lib.licenses.zlib # SDL_SavePNG
+        bitstreamVera # fonts
+      ];
     maintainers = [ ];
     platforms = lib.platforms.linux;
     mainProgram = "cap32";
