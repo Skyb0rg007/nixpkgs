@@ -46,7 +46,13 @@ stdenv.mkDerivation (finalAttrs: {
     changelog = "https://github.com/brummer10/Fluida.lv2/releases/tag/v${finalAttrs.version}";
     description = "Fluidsynth as LV2 plugin";
     homepage = "https://github.com/brummer10/Fluida.lv2";
-    license = lib.licenses.gpl2;
+    license =
+      with lib.licenses;
+      AND [
+        gpl2Plus
+        bsd0 # libxputty, XSynth.cpp, lv2_plugin.cc
+        mit # libscala-file
+      ];
     maintainers = with lib.maintainers; [ joostn ];
     platforms = [ "x86_64-linux" ];
   };
