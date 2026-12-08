@@ -36,7 +36,7 @@ stdenv.mkDerivation (finalAttrs: {
     '';
 
     homepage = "http://aj-snapshot.sourceforge.net/";
-    license = lib.licenses.gpl2;
+    license = lib.licenses.gpl3Plus;
     maintainers = [ lib.maintainers.mrVanDalo ];
     platforms = lib.platforms.all;
     mainProgram = "aj-snapshot";
