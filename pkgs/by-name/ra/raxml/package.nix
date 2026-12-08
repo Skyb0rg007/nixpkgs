@@ -45,7 +45,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   meta = {
     description = "Tool for Phylogenetic Analysis and Post-Analysis of Large Phylogenies";
-    license = lib.licenses.gpl3;
+    license = lib.licenses.gpl2Plus;
     homepage = "https://sco.h-its.org/exelixis/web/software/raxml/";
     maintainers = [ lib.maintainers.unode ];
     platforms = [
