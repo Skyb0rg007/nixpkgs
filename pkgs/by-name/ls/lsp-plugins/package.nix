@@ -189,7 +189,13 @@ stdenv.mkDerivation (finalAttrs: {
       magnetophon
       PowerUser64
     ];
-    license = lib.licenses.gpl2;
+    license =
+      with lib.licenses;
+      AND [
+        lgpl3Plus
+        gpl3Plus # VST3 headers used by the VST3 wrapper
+        ofl # bundled fonts
+      ];
     platforms = lib.platforms.linux;
   };
 })
