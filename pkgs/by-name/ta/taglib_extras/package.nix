@@ -40,6 +40,11 @@ stdenv.mkDerivation (finalAttrs: {
     description = "Additional taglib plugins";
     mainProgram = "taglib-extras-config";
     platforms = lib.platforms.unix;
-    license = lib.licenses.lgpl2;
+    license =
+      with lib.licenses;
+      AND [
+        lgpl21Only # audible
+        lgpl2Plus # rmff, tfile_helper
+      ];
   };
 })
