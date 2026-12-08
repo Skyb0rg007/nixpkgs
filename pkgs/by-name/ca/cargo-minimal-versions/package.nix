@@ -14,26 +14,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "cargo-minimal-versions";
-  version = "0.1.37";
+  version = "0.1.40";
 
   src = fetchFromGitHub {
     owner = "taiki-e";
     repo = "cargo-minimal-versions";
     tag = "v${finalAttrs.version}";
-    sha256 = "sha256-zNZBFCb8wCOYl+ipE/E/2iDNECB8dC9ZO/CPoR2BSM4=";
+    sha256 = "sha256-Q5gbpB3aomSWFvJvCBr2wo6AYekLLSoeBC7iTftv3KE=";
   };
 
-  # Upstream doesn't include the lockfile so we need to add it back
-  postPatch = ''
-    ln -s ${./Cargo.lock} Cargo.lock
-  '';
-
-  cargoLock = {
-    lockFile = ./Cargo.lock;
-    outputHashes = {
-      "test-helper-0.0.0" = "sha256-Fr6KbCCx+b4AKUAVcNbG7HKktGei9atBVRou8/qAImk=";
-    };
-  };
+  cargoHash = "sha256-A7VqQgwnbcgAeZDAbqear7PNjChMtUZLWXHwqFi6U1s=";
 
   propagatedBuildInputs = [
     cargo-hack
