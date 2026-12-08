@@ -97,10 +97,19 @@ stdenvNoLibc.mkDerivation (finalAttrs: {
       rvolosatovs
       wucke13
     ];
-    license = with lib.licenses; [
-      asl20
-      llvm-exception
-      mit
-    ];
+    license =
+      with lib.licenses;
+      AND [
+        (OR [
+          (WITH asl20 llvm-exception)
+          asl20
+          mit
+        ])
+        mit # libc-top-half/musl
+        bsd2 # libc-bottom-half/cloudlibc
+        bsd3 # fts/musl-fts
+        cc0 # dlmalloc
+      ];
+
   };
 })
