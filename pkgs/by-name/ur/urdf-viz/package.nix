@@ -1,6 +1,6 @@
 {
   autoPatchelfHook,
-  fetchFromGitHub,
+  fetchCrate,
   rustPlatform,
   stdenv,
   libGL,
@@ -15,26 +15,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
   pname = "urdf-viz";
   version = "0.46.1";
 
-  # Fetch source from github
-  src = fetchFromGitHub {
-    owner = "openrr";
-    repo = "urdf-viz";
-    tag = "v${finalAttrs.version}";
-    hash = "sha256-zn/theIULmRePz2/uEsZpeVBhOtqJ0K2xXGb/t+agK4=";
+  src = fetchCrate {
+    inherit (finalAttrs) pname version;
+    hash = "sha256-u1pxAEmdRAfRfMLOd9SvaVW/n0wYyVXFTe+a+gW0ouI=";
   };
 
-  # Fetch all cargo dependencies based on lockfile generated for version
-  # Note: This is only required as the lockfile is not present in the github repository
-  postPatch = ''
-    ln -s ${./Cargo.lock} Cargo.lock
-  '';
-  cargoLock =
-    let
-      fixupLockFile = path: (builtins.readFile path);
-    in
-    {
-      lockFileContents = fixupLockFile ./Cargo.lock;
-    };
+  cargoHash = "sha256-6ar9T8A2+lW+VIflw/UCoYXBEYXR0JvENQJdL0LQGIU=";
 
   # Add all buildtime dependencies
   nativeBuildInputs = lib.optionals stdenv.hostPlatform.isLinux [ autoPatchelfHook ];
