@@ -75,7 +75,12 @@ stdenv.mkDerivation (finalAttrs: {
     homepage = "https://github.com/davidar/tensor";
     description = "Cross-platform Qt5/QML-based Matrix client";
     mainProgram = "tensor";
-    license = lib.licenses.gpl3;
+    license =
+      with lib.licenses;
+      AND [
+        gpl3Only
+        lgpl21Plus # libqmatrixclient
+      ];
     maintainers = with lib.maintainers; [ peterhoeg ];
     platforms = libsForQt5.qtbase.meta.platforms;
   };
