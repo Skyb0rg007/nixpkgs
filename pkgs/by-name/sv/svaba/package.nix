@@ -48,7 +48,14 @@ stdenv.mkDerivation (finalAttrs: {
     broken = (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64);
     description = "Structural variant and INDEL caller for DNA sequencing data, using genome-wide local assembly";
     mainProgram = "svaba";
-    license = lib.licenses.gpl3;
+    license =
+      with lib.licenses;
+      AND [
+        gpl3Only
+        asl20 # SeqLib, bwa
+        mit # fermi-lite, htslib
+        bsd3 # htslib cram
+      ];
     homepage = "https://github.com/walaj/svaba";
     platforms = lib.platforms.linux;
     longDescription = ''
