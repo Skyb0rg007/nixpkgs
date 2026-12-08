@@ -429,6 +429,31 @@ rustPlatform.buildRustPackage {
 }
 ```
 
+### Overriding locked crates {#overriding-locked-crates}
+
+To use a newer semver-compatible version of a locked crates.io dependency, e.g.
+to pull in a security fix, add its `.crate` file to `cargoLockOverrides`. The
+crate is added to the vendored dependencies, and after the `patchPhase` the
+older locked versions are updated to it with `cargo update --offline`.
+`cargoHash` stays the same, since it only covers the upstream `Cargo.lock`.
+
+```nix
+rustPlatform.buildRustPackage {
+  # ...
+  cargoLockOverrides = [
+    (fetchCrate {
+      pname = "rustls";
+      version = "0.23.5";
+      unpack = false;
+      hash = "sha256-...";
+    })
+  ];
+}
+```
+
+If the new version needs dependencies that are not already locked, add them as
+well.
+
 ### Compiling non-Rust packages that include Rust code {#compiling-non-rust-packages-that-include-rust-code}
 
 Several non-Rust packages incorporate Rust code for performance- or

@@ -25,6 +25,17 @@ cargoSetupPostUnpackHook() {
         cargoDepsCopy="$(realpath "$(pwd)/$sourceRoot/${cargoRoot:+$cargoRoot/}${cargoVendorDir}")"
     fi
 
+    # Vendor the .crate files in cargoLockOverrides next to the crates.io crates.
+    local crate crateDir crates=() registryDir="$cargoDepsCopy/source-registry-0"
+    [ -d "$registryDir" ] || registryDir="$cargoDepsCopy"
+    concatTo crates cargoLockOverrides
+    for crate in "${crates[@]}"; do
+        crateDir="$registryDir/$(stripHash "$crate" | sed 's/\.tar\.gz$//')"
+        mkdir -p "$crateDir"
+        tar xf "$crate" -C "$crateDir" --strip-components=1
+        echo "{\"files\":{},\"package\":\"$(sha256sum "$crate" | cut -d' ' -f1)\"}" > "$crateDir/.cargo-checksum.json"
+    done
+
     if [ ! -d .cargo ]; then
         mkdir .cargo
     fi
@@ -84,6 +95,33 @@ cargoSetupPostPatchHook() {
       echo
 
       exit 1
+    fi
+
+    # Update the locked crates that cargoLockOverrides replace, i.e. the older
+    # semver-compatible versions: foo@1 for foo-1.2.3, foo@0.2 for foo-0.2.3.
+    # Crates matching nothing are new dependencies of the other overrides.
+    local crate spec updateFlags=() crates=()
+    concatTo crates cargoLockOverrides
+    for crate in "${crates[@]}"; do
+      if ! [[ "$(stripHash "$crate")" =~ ^(.+)-([0-9]+)\.([0-9]+)\.([0-9]+) ]]; then
+        echo "ERROR: cargoLockOverrides: expected a <name>-<version>.tar.gz crate, got $crate"
+        exit 1
+      fi
+      spec="${BASH_REMATCH[1]}@${BASH_REMATCH[2]}"
+      if [ "${BASH_REMATCH[2]}" = 0 ]; then
+        spec+=".${BASH_REMATCH[3]}"
+        [ "${BASH_REMATCH[3]}" != 0 ] || spec+=".${BASH_REMATCH[4]}"
+      fi
+      if (cd "$(dirname "$srcLockfile")" && cargo pkgid --offline "$spec" &>/dev/null); then
+        updateFlags+=(--package "$spec")
+      fi
+    done
+    if [ -n "${updateFlags[*]}" ]; then
+      # cargo cannot write through a symlink into the store
+      if [ -L "$srcLockfile" ]; then
+        cp --remove-destination --no-preserve=mode "$(realpath "$srcLockfile")" "$srcLockfile"
+      fi
+      (cd "$(dirname "$srcLockfile")" && cargo update --offline "${updateFlags[@]}")
     fi
 
     unset cargoDepsCopy
