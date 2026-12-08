@@ -41,10 +41,15 @@ stdenv.mkDerivation (finalAttrs: {
     changelog = "https://github.com/java-native-access/jna/blob/${finalAttrs.version}/CHANGES.md";
     description = "Java Native Access";
     homepage = "https://github.com/java-native-access/jna";
-    license = with lib.licenses; [
-      lgpl21
-      asl20
-    ];
+    license =
+      with lib.licenses;
+      AND [
+        (OR [
+          asl20
+          lgpl21Plus
+        ])
+        mit # bundled libffi
+      ];
     maintainers = with lib.maintainers; [ nagy ];
     platforms = lib.platforms.linux ++ lib.platforms.darwin;
   };
