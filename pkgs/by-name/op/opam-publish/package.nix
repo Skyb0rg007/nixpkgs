@@ -42,10 +42,7 @@ buildDunePackage (finalAttrs: {
     homepage = "https://github.com/ocaml-opam/opam-publish";
     description = "Tool to ease contributions to opam repositories";
     mainProgram = "opam-publish";
-    license = with lib.licenses; [
-      lgpl21Only
-      ocamlLgplLinkingException
-    ];
+    license = with lib.licenses; WITH lgpl21Only ocamlLgplLinkingException;
     maintainers = with lib.maintainers; [ niols ];
   };
 })
