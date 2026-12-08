@@ -50,7 +50,13 @@ stdenv.mkDerivation (finalAttrs: {
   meta = {
     homepage = "https://vcg.isti.cnr.it/vcglib/install.html";
     description = "C++ library for manipulation, processing and displaying with OpenGL of triangle and tetrahedral meshes";
-    license = lib.licenses.gpl3;
+    license =
+      with lib.licenses;
+      AND [
+        gpl2Plus
+        mpl20 # wrap/nanoply
+        mit # wrap/openfbx, wrap/newuoa
+      ];
     platforms = lib.platforms.all;
     maintainers = [ lib.maintainers.nim65s ];
   };
