@@ -54,7 +54,12 @@ stdenv.mkDerivation (finalAttrs: {
   meta = {
     description = "Generate 3D structures by specifying a design grammar";
     homepage = "https://github.com/alemuntoni/StructureSynth";
-    license = lib.licenses.lgpl21;
+    license =
+      with lib.licenses;
+      OR [
+        lgpl21Only
+        gpl3Only
+      ];
     maintainers = with lib.maintainers; [ nim65s ];
   };
 })
