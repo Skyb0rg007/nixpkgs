@@ -49,7 +49,18 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   meta = {
-    license = lib.licenses.gpl2;
+    license =
+      with lib.licenses;
+      AND [
+        (OR [
+          gpl2Only
+          gpl3Only
+        ]) # program
+        (OR [
+          lgpl21Only
+          lgpl3Only
+        ]) # libraries
+      ];
     description = "Hex editor";
     homepage = "https://apps.kde.org/okteta/";
     maintainers = with lib.maintainers; [
