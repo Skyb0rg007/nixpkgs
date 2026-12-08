@@ -125,7 +125,16 @@ stdenv.mkDerivation rec {
   meta = {
     homepage = "http://www.ffado.org";
     description = "FireWire audio drivers";
-    license = lib.licenses.gpl3;
+    license =
+      with lib.licenses;
+      AND [
+        # libffado
+        (OR [
+          gpl2Only
+          gpl3Only
+        ])
+        gpl3Only # ffado-diag, parts of ffado-mixer
+      ];
     maintainers = with lib.maintainers; [
       michojel
     ];
