@@ -49,7 +49,7 @@ stdenv.mkDerivation (finalAttrs: {
     homepage = "https://www.nongnu.org/atool";
     description = "Archive command line helper";
     platforms = lib.platforms.unix;
-    license = lib.licenses.gpl3;
+    license = lib.licenses.gpl2Plus;
     mainProgram = "atool";
   };
 })
