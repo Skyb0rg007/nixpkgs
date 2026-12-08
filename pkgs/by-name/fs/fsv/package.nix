@@ -57,7 +57,13 @@ stdenv.mkDerivation rec {
       by the host computer's memory and graphics hardware.
     '';
     homepage = "https://github.com/jabl/fsv";
-    license = lib.licenses.lgpl2;
+    license =
+      with lib.licenses;
+      AND [
+        lgpl21Plus
+        mit # lib/nvstore
+        lib.licenses.zlib # shaders, resource file
+      ];
     platforms = lib.platforms.linux;
     maintainers = with lib.maintainers; [ rnhmjoj ];
     mainProgram = "fsv";
