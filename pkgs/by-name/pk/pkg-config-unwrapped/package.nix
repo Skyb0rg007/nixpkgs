@@ -83,7 +83,12 @@ stdenv.mkDerivation (finalAttrs: {
     description = "Tool that allows packages to find out information about other packages";
     homepage = "http://pkg-config.freedesktop.org/wiki/";
     platforms = lib.platforms.all;
-    license = lib.licenses.gpl2Plus;
+    license =
+      with lib.licenses;
+      AND [
+        gpl2Plus
+        lgpl2Plus # bundled GLib
+      ];
     mainProgram = "pkg-config";
   };
 })
