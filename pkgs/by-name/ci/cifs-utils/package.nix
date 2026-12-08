@@ -60,6 +60,6 @@ stdenv.mkDerivation (finalAttrs: {
     maintainers = with lib.maintainers; [ cdombroski ];
     description = "Tools for managing Linux CIFS client filesystems";
     platforms = lib.platforms.linux;
-    license = lib.licenses.lgpl3;
+    license = lib.licenses.gpl3Plus;
   };
 })
