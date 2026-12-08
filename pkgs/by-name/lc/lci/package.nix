@@ -18,6 +18,6 @@ stdenv.mkDerivation (finalAttrs: {
     mainProgram = "lci";
     maintainers = with lib.maintainers; [ raskin ];
     platforms = with lib.platforms; linux;
-    license = lib.licenses.gpl3;
+    license = lib.licenses.gpl2Plus;
   };
 })
