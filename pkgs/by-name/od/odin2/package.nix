@@ -103,7 +103,12 @@ stdenv.mkDerivation (finalAttrs: {
   meta = {
     description = "Odin 2 Synthesizer Plugin";
     homepage = "https://thewavewarden.com/odin2";
-    license = lib.licenses.gpl3;
+    license =
+      with lib.licenses;
+      AND [
+        gpl3Only # Odin 2 is GPL-3.0-or-later, the bundled JUCE is GPL-3.0-only
+        ofl # embedded Aldrich font
+      ];
     platforms = [ "x86_64-linux" ];
     maintainers = with lib.maintainers; [ magnetophon ];
     mainProgram = "Odin2";
