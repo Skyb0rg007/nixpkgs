@@ -93,7 +93,13 @@ stdenvNoCC.mkDerivation (finalAttrs: {
   meta = {
     description = "Web user interface for Incus";
     homepage = "https://github.com/zabbly/incus-ui-canonical";
-    license = lib.licenses.gpl3;
+    license =
+      with lib.licenses;
+      AND [
+        gpl3Only
+        lgpl3Plus # bundled spice-html5
+        ufl # Ubuntu Mono font
+      ];
     teams = [ lib.teams.lxc ];
     platforms = lib.platforms.linux;
   };
