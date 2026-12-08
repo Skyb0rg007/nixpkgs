@@ -47,7 +47,12 @@ stdenv.mkDerivation (finalAttrs: {
       raskin
     ];
     platforms = lib.platforms.linux;
-    license = lib.licenses.gpl2;
+    license =
+      with lib.licenses;
+      AND [
+        lgpl21Plus # libraries
+        gpl2Plus # ggz-config
+      ];
     downloadPage = "http://www.ggzgamingzone.org/releases/";
   };
 })
