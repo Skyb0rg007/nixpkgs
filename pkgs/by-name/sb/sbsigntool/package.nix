@@ -82,6 +82,11 @@ stdenv.mkDerivation (finalAttrs: {
       "loongarch64-linux"
       "riscv64-linux"
     ]; # Broken on i686
-    license = lib.licenses.gpl3;
+    license =
+      with lib.licenses;
+      AND [
+        (WITH gpl3Plus cryptsetupOpenSSLException)
+        lgpl21Plus # ccan
+      ];
   };
 })
