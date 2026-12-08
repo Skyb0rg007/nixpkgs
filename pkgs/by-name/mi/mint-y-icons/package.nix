@@ -45,7 +45,12 @@ stdenvNoCC.mkDerivation rec {
   meta = {
     homepage = "https://github.com/linuxmint/mint-y-icons";
     description = "Mint-Y icon theme";
-    license = lib.licenses.gpl3; # from debian/copyright
+    license =
+      with lib.licenses;
+      AND [
+        cc-by-sa-40 # icons
+        gpl3Plus
+      ];
     platforms = lib.platforms.linux;
     teams = [ lib.teams.cinnamon ];
   };
