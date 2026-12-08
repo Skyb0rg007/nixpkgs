@@ -185,7 +185,12 @@ effectiveStdenv.mkDerivation {
     description = "Performance-focused fork of OCaml, home of Flambda 2";
     homepage = "https://oxcaml.org/";
     # Like OCaml itself: LGPL 2.1 with a linking exception.
-    license = lib.licenses.lgpl21;
+    license =
+      with lib.licenses;
+      AND [
+        (WITH lgpl21Only ocamlLgplLinkingException)
+        mit # files copyright Jane Street only
+      ];
     mainProgram = "ocaml";
     maintainers = with lib.maintainers; [ dimitrijer ];
     # Upstream CI also covers aarch64-linux and aarch64-darwin, but those need
