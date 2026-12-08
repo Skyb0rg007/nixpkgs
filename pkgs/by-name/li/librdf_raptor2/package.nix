@@ -68,10 +68,13 @@ stdenv.mkDerivation rec {
     description = "RDF Parser Toolkit";
     mainProgram = "rapper";
     homepage = "https://librdf.org/raptor";
-    license = with lib.licenses; [
-      lgpl21
-      asl20
-    ];
+    license =
+      with lib.licenses;
+      OR [
+        lgpl21Plus
+        gpl2Plus
+        asl20
+      ];
     maintainers = [ ];
     platforms = lib.platforms.unix;
   };
