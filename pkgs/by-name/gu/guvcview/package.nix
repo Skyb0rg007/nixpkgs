@@ -71,7 +71,7 @@ stdenv.mkDerivation (finalAttrs: {
     mainProgram = "guvcview";
     homepage = "https://guvcview.sourceforge.net";
     maintainers = [ ];
-    license = lib.licenses.gpl3;
+    license = lib.licenses.gpl2Plus;
     platforms = lib.platforms.linux;
   };
 })
