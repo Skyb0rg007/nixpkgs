@@ -21,11 +21,10 @@ buildPythonPackage (finalAttrs: {
     hash = "sha256-ZYLxywATUWU/KmzVyBBsGIqGuWWyQoQHIOXPxHGkk9E=";
   };
 
-  postPatch = ''
-    cp ${./Cargo.lock} Cargo.lock
-  '';
-
-  cargoDeps = rustPlatform.importCargoLock { lockFile = ./Cargo.lock; };
+  cargoDeps = rustPlatform.fetchCargoVendor {
+    inherit (finalAttrs) pname version src;
+    hash = "sha256-PeLwa+zvHGTQs8SyES3+W2+HFCEpGm4BJTm8LbdHGyg=";
+  };
 
   buildAndTestSubdir = "crates/jiter-python";
 
@@ -42,7 +41,7 @@ buildPythonPackage (finalAttrs: {
     pytestCheckHook
   ];
 
-  passthru.updateScript = nix-update-script { extraArgs = [ "--generate-lockfile" ]; };
+  passthru.updateScript = nix-update-script { };
 
   meta = {
     description = "Fast iterable JSON parser";
