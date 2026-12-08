@@ -214,32 +214,34 @@ stdenv.mkDerivation (finalAttrs: {
     homepage = "https://eden-emu.dev/";
     mainProgram = "eden";
     maintainers = with lib.maintainers; [ marcin-serwin ];
-    license = with lib.licenses; [
-      # Primary
-      gpl3Plus
+    license =
+      with lib.licenses;
+      AND [
+        # Primary
+        gpl3Plus
 
-      # Build system
-      lgpl3Plus
+        # Build system
+        lgpl3Plus
 
-      # Dynarmic and Yuzu code
-      gpl2Plus
-      bsd0
+        # Dynarmic and Yuzu code
+        gpl2Plus
+        bsd0
 
-      # Icons
-      cc-by-40
-      cc-by-sa-30
-      cc0
+        # Icons
+        cc-by-40
+        cc-by-sa-30
+        cc0
 
-      # Vendored/incorporated libs
-      asl20
-      llvm-exception
-      lib.licenses.boost
-      bsd2
-      bsd3
-      mit
-      mpl20
-      wtfpl
-    ];
+        # Vendored/incorporated libs
+        (WITH asl20 llvm-exception) # externals/demangle
+        asl20
+        lib.licenses.boost
+        bsd2
+        bsd3
+        mit
+        mpl20
+        wtfpl
+      ];
     platforms = [
       "x86_64-linux"
       "aarch64-linux"
