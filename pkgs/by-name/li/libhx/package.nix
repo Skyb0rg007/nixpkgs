@@ -31,10 +31,6 @@ stdenv.mkDerivation (finalAttrs: {
     changelog = "https://codeberg.org/jengelh/libhx/src/branch/master/doc/changelog.rst";
     maintainers = with lib.maintainers; [ chillcicada ];
     platforms = lib.platforms.linux;
-    license = with lib.licenses; [
-      gpl3
-      lgpl21Plus
-      mit
-    ];
+    license = lib.licenses.lgpl21Plus;
   };
 })
