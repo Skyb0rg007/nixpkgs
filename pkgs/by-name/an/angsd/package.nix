@@ -52,6 +52,12 @@ stdenv.mkDerivation (finalAttrs: {
     description = "Program for analysing NGS data";
     homepage = "http://www.popgen.dk/angsd";
     maintainers = [ lib.maintainers.bzizou ];
-    license = lib.licenses.gpl2;
+    license =
+      with lib.licenses;
+      AND [
+        gpl2Only
+        mit # kprobaln.c, sample.c
+        bsd3 # pooled_alloc.c
+      ];
   };
 })
