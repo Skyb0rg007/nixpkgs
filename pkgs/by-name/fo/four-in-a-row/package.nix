@@ -61,7 +61,7 @@ stdenv.mkDerivation (finalAttrs: {
     description = "Make lines of the same color to win";
     mainProgram = "four-in-a-row";
     teams = [ lib.teams.gnome ];
-    license = lib.licenses.gpl2;
+    license = lib.licenses.gpl3Plus;
     platforms = lib.platforms.unix;
   };
 })
