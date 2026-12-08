@@ -115,9 +115,12 @@ buildPythonPackage (finalAttrs: {
     changelog = "https://github.com/wxWidgets/Phoenix/blob/wxPython-${finalAttrs.version}/CHANGES.rst";
     description = "Cross platform GUI toolkit for Python, Phoenix version";
     homepage = "http://wxpython.org/";
-    license = with lib.licenses; [
-      lgpl2Plus
-      wxWindowsException31
-    ];
+    license =
+      with lib.licenses;
+      AND [
+        (WITH lgpl2Plus wxWindowsException31)
+        bsd2 # SIP module, wx.lib.pubsub
+        lib.licenses.zlib # NanoSVG
+      ];
   };
 })
