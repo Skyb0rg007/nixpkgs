@@ -71,7 +71,14 @@ python3Packages.buildPythonApplication (finalAttrs: {
     homepage = "https://github.com/Houston4444/Patchance";
     description = "JACK Patchbay GUI";
     mainProgram = "patchance";
-    license = lib.licenses.gpl2;
+    license =
+      with lib.licenses;
+      AND [
+        gpl2Only
+        asl20 # Roboto fonts in the installed themes
+        bitstreamVera # DejaVu Sans Mono in the installed themes
+        ufl # Ubuntu fonts compiled into resources_rc.py
+      ];
     maintainers = [ ];
     platforms = lib.platforms.linux;
   };
