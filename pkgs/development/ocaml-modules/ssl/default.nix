@@ -33,10 +33,7 @@ buildDunePackage (finalAttrs: {
   meta = {
     homepage = "https://www.liquidsoap.info/ocaml-ssl/ssl/index.html";
     description = "OCaml bindings for libssl";
-    license = with lib.licenses; [
-      lgpl21Plus
-      ocamlLgplLinkingException
-    ];
+    license = with lib.licenses; WITH lgpl21Plus ocamlLgplLinkingException;
     maintainers = with lib.maintainers; [
       dandellion
     ];
