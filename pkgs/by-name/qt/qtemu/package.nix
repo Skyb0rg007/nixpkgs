@@ -46,7 +46,12 @@ stdenv.mkDerivation (finalAttrs: {
   meta = {
     description = "Qt-based front-end for QEMU emulator";
     homepage = "https://qtemu.org";
-    license = lib.licenses.gpl2;
+    license =
+      with lib.licenses;
+      AND [
+        gpl2Plus
+        cc-by-30 # OS icons
+      ];
     platforms = with lib.platforms; linux;
     maintainers = with lib.maintainers; [ romildo ];
     mainProgram = "qtemu";
