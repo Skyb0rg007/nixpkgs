@@ -2,7 +2,7 @@
   lib,
   stdenv,
   buildPythonPackage,
-  fetchFromGitHub,
+  fetchPypi,
   rustPlatform,
   libiconv,
 }:
@@ -12,32 +12,22 @@ buildPythonPackage (finalAttrs: {
   version = "0.9.10";
   pyproject = true;
 
-  src = fetchFromGitHub {
-    owner = "williballenthin";
-    repo = "lancelot";
-    rev = "v${finalAttrs.version}";
-    hash = "sha256-fZZTEBkpCE5L4efcNGzAuxCWgOSqc2r77F5U6kpMU6M=";
+  src = fetchPypi {
+    pname = "python_flirt";
+    inherit (finalAttrs) version;
+    hash = "sha256-oEx744JjGru3YxhbYo/npdudao42zW+8l043+WaaP/4=";
   };
-
-  postPatch = ''
-    ln -s ${./Cargo.lock} Cargo.lock
-  '';
 
   nativeBuildInputs = with rustPlatform; [
     cargoSetupHook
     maturinBuildHook
   ];
 
-  cargoDeps = rustPlatform.importCargoLock {
-    lockFile = ./Cargo.lock;
-    outputHashes = {
-      "ar-0.9.0" = "sha256-eyi1MlhJVvsiBOsetDHXFpdk+ABeZo/fVXNyvc5mw9s=";
-    };
+  cargoDeps = rustPlatform.fetchCargoVendor {
+    inherit (finalAttrs) pname version src;
+    hash = "sha256-xzY6Ar4dlDuFhtCd4LFslbL5CuHpieeNj0PXxS3zcm4=";
   };
-
   buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [ libiconv ];
-
-  buildAndTestSubdir = "pyflirt";
 
   pythonImportsCheck = [ "flirt" ];
 
