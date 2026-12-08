@@ -1,6 +1,6 @@
 {
   buildPythonPackage,
-  fetchFromGitHub,
+  fetchPypi,
   hypothesis,
   lib,
   pytestCheckHook,
@@ -12,20 +12,15 @@ buildPythonPackage rec {
   version = "0.14.0";
   pyproject = true;
 
-  src = fetchFromGitHub {
-    owner = "fastuuid";
-    repo = "fastuuid";
-    tag = version;
-    hash = "sha256-EXyd94NR4P+FLPxDCa3LmwfpIHwGduoaPL0qULqcj00=";
+  src = fetchPypi {
+    inherit pname version;
+    hash = "sha256-F4lH/C+ZWzhJenQXKt7mT964t+wY8qWTTQN2QbomXSY=";
   };
 
-  cargoDeps = rustPlatform.importCargoLock {
-    lockFile = ./Cargo.lock;
+  cargoDeps = rustPlatform.fetchCargoVendor {
+    inherit pname version src;
+    hash = "sha256-PN+ggqEES4GALcivopbOnev2KeNCdubSwGRBTKU7M7Q=";
   };
-
-  postPatch = ''
-    ln -s ${./Cargo.lock} Cargo.lock
-  '';
 
   nativeBuildInputs = [
     rustPlatform.cargoSetupHook
@@ -44,7 +39,7 @@ buildPythonPackage rec {
   ];
 
   meta = {
-    changelog = "https://github.com/fastuuid/fastuuid/releases/tag/${src.tag}";
+    changelog = "https://github.com/fastuuid/fastuuid/releases/tag/${version}";
     description = "CPython bindings to Rust's UUID library";
     homepage = "https://github.com/fastuuid/fastuuid";
     license = lib.licenses.bsd3;
