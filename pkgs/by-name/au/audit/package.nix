@@ -166,7 +166,12 @@ stdenv.mkDerivation (finalAttrs: {
     homepage = "https://people.redhat.com/sgrubb/audit/";
     description = "Audit Library";
     changelog = "https://github.com/linux-audit/audit-userspace/releases/tag/${finalAttrs.src.tag}";
-    license = lib.licenses.gpl2Plus;
+    license =
+      with lib.licenses;
+      AND [
+        gpl2Plus # daemon and tools
+        lgpl21Plus # libraries
+      ];
     maintainers = with lib.maintainers; [ grimmauld ];
     teams = [ lib.teams.security-review ];
     pkgConfigModules = [
