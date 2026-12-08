@@ -33,7 +33,12 @@ stdenv.mkDerivation (finalAttrs: {
   meta = {
     description = "Measure TCP handshake time";
     homepage = "https://github.com/LanetNetwork/pingtcp";
-    license = lib.licenses.gpl3;
+    license =
+      with lib.licenses;
+      AND [
+        gpl3Only
+        asl20 # pfcquirks
+      ];
     platforms = lib.platforms.linux;
     mainProgram = "pingtcp";
   };
