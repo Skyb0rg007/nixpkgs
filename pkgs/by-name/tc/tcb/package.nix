@@ -60,7 +60,12 @@ stdenv.mkDerivation {
       by user management tools on Owl due to our shadow suite patches.
     '';
     homepage = "https://www.openwall.com/tcb/";
-    license = lib.licenses.bsd3;
+    license =
+      with lib.licenses;
+      OR [
+        bsd3
+        gpl1Plus
+      ];
     platforms = lib.systems.inspect.patterns.isGnu;
     maintainers = with lib.maintainers; [ izorkin ];
   };
