@@ -16,7 +16,7 @@ stdenv.mkDerivation (finalAttrs: {
   meta = {
     description = "This library is minimum, easy-to-use, C implementation for xml file parsing";
     homepage = "https://www.libroxml.net/";
-    license = lib.licenses.lgpl3;
+    license = lib.licenses.lgpl21Plus;
     maintainers = with lib.maintainers; [ mpickering ];
     mainProgram = "roxml";
     platforms = lib.platforms.unix;
