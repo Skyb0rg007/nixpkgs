@@ -53,10 +53,12 @@ python313Packages.buildPythonApplication (finalAttrs: {
     homepage = "https://github.com/Ericsson/codechecker";
     changelog = "https://github.com/Ericsson/codechecker/releases/tag/v${finalAttrs.version}";
     description = "Analyzer tooling, defect database and viewer extension for the Clang Static Analyzer and Clang Tidy";
-    license = with lib.licenses; [
-      asl20
-      llvm-exception
-    ];
+    license =
+      with lib.licenses;
+      AND [
+        (WITH asl20 llvm-exception)
+        mit # bundled web frontend
+      ];
     maintainers = with lib.maintainers; [
       zebreus
       felixsinger
