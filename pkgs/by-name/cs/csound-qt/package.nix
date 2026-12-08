@@ -56,7 +56,12 @@ stdenv.mkDerivation (finalAttrs: {
   meta = {
     description = "CsoundQt is a frontend for Csound with editor, integrated help, widgets and other features";
     homepage = "https://csoundqt.github.io/";
-    license = lib.licenses.gpl2;
+    license =
+      with lib.licenses;
+      AND [
+        lgpl21Plus
+        gpl3Plus # baseview.cpp, QuteApp
+      ];
     platforms = lib.platforms.linux;
     maintainers = with lib.maintainers; [ hlolli ];
   };
