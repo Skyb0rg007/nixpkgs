@@ -2,7 +2,7 @@
   lib,
   stdenv,
   buildPythonPackage,
-  fetchFromGitHub,
+  fetchPypi,
   rustPlatform,
 
   # optional-dependencies
@@ -31,20 +31,22 @@ buildPythonPackage (finalAttrs: {
   version = "0.8.0";
   pyproject = true;
 
-  src = fetchFromGitHub {
-    owner = "safetensors";
-    repo = "safetensors";
-    tag = "v${finalAttrs.version}";
-    hash = "sha256-jD12fRcQ9mPQVr3M1G5pP9rC3cPE5Eu9m9Ga5N9Tsqg=";
+  src = fetchPypi {
+    inherit (finalAttrs) pname version;
+    hash = "sha256-+rrz4PGKZhjZs2VgaCViFX93wrcfz/x7Qyviuu2ddT0=";
   };
 
-  sourceRoot = "${finalAttrs.src.name}/bindings/python";
+  cargoRoot = "bindings/python";
 
-  cargoDeps = rustPlatform.importCargoLock { lockFile = ./Cargo.lock; };
-
-  postPatch = ''
-    ln -s ${./Cargo.lock} Cargo.lock
-  '';
+  cargoDeps = rustPlatform.fetchCargoVendor {
+    inherit (finalAttrs)
+      pname
+      version
+      src
+      cargoRoot
+      ;
+    hash = "sha256-F9h9wEHWq5zfVBjB62xl/smSa+fL7saQXjMqZSlGbcc=";
+  };
 
   nativeBuildInputs = [
     rustPlatform.cargoSetupHook
@@ -94,6 +96,11 @@ buildPythonPackage (finalAttrs: {
     fsspec
   ];
 
+  preCheck = ''
+    # The tests open their data files relative to this directory.
+    cd bindings/python
+  '';
+
   enabledTestPaths = [ "tests" ];
 
   disabledTests = [
@@ -125,7 +132,7 @@ buildPythonPackage (finalAttrs: {
   meta = {
     homepage = "https://github.com/safetensors/safetensors";
     description = "Fast (zero-copy) and safe (unlike pickle) format for storing tensors";
-    changelog = "https://github.com/safetensors/safetensors/releases/tag/${finalAttrs.src.tag}";
+    changelog = "https://github.com/safetensors/safetensors/releases/tag/v${finalAttrs.version}";
     license = lib.licenses.asl20;
     maintainers = with lib.maintainers; [ bcdarwin ];
   };
