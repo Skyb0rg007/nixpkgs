@@ -29,11 +29,7 @@ stdenv.mkDerivation {
   meta = {
     homepage = "https://mmottl.github.io/ocaml-makefile/";
     description = "Generic OCaml Makefile for GNU Make";
-    license = with lib.licenses; [
-      lgpl21Only
-      ocamlLgplLinkingException
-      gpl3Only
-    ];
+    license = with lib.licenses; WITH lgpl21Only ocamlLgplLinkingException;
     platforms = lib.platforms.unix;
   };
 }
