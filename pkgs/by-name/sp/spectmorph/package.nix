@@ -39,7 +39,13 @@ stdenv.mkDerivation (finalAttrs: {
   meta = {
     description = "Allows to analyze samples of musical instruments, and to combine them (morphing) to construct hybrid sounds";
     homepage = "https://spectmorph.org";
-    license = lib.licenses.gpl3;
+    license =
+      with lib.licenses;
+      AND [
+        lgpl21Plus
+        mpl20 # e.g. lib/smpandaresampler.cc
+        gpl2Plus # VeSTige header, used by the VST plugin
+      ];
     platforms = [
       "x86_64-linux"
       "i686-linux"
