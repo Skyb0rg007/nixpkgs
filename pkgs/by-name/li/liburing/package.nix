@@ -54,7 +54,15 @@ stdenv.mkDerivation (finalAttrs: {
   meta = {
     description = "Userspace library for the Linux io_uring API";
     homepage = "https://github.com/axboe/liburing";
-    license = lib.licenses.lgpl21;
+    license =
+      with lib.licenses;
+      AND [
+        (OR [
+          mit
+          lgpl21Only
+        ])
+        gpl2Only # examples/zcrx, installed in the bin output
+      ];
     platforms = lib.platforms.linux;
     maintainers = with lib.maintainers; [
       thoughtpolice
