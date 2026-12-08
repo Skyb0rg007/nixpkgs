@@ -46,7 +46,13 @@ stdenv.mkDerivation (finalAttrs: {
   meta = {
     description = "View and propagate the full CelesTrak satellite catalog in realtime";
     homepage = "https://github.com/wojciech-graj/OrbVis";
-    license = lib.licenses.gpl2;
+    license =
+      with lib.licenses;
+      AND [
+        gpl2Plus
+        mit # stb, hashmap.c, satcat, cglm
+        unlicense # sgp4
+      ];
     maintainers = with lib.maintainers; [ thtrf ];
     mainProgram = "orbvis";
     platforms = lib.platforms.linux;
