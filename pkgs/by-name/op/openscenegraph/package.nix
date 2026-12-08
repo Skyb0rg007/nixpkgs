@@ -155,9 +155,19 @@ stdenv.mkDerivation (finalAttrs: {
       raskin
     ];
     platforms = with lib.platforms; linux ++ darwin;
-    license = with lib.licenses; [
-      lgpl21Only
-      wxWindowsException31
-    ];
+    license =
+      with lib.licenses;
+      AND [
+        # OSGPL
+        (WITH lgpl21Only wxWindowsException31)
+        # Bundled code
+        sgi-b-20 # GLU tessellator in libosg
+        lib.licenses.zlib # tristripper, dxtctool, zip plugin
+        mit # Lua in the lua plugin
+        lgpl21Plus # lib3ds in the 3ds plugin, x plugin
+        lgpl2Plus # lwo plugin
+        gpl2Only # osgPresentation, p3d plugin
+        gpl2Plus # md2 plugin
+      ];
   };
 })
