@@ -84,7 +84,13 @@ stdenv.mkDerivation (finalAttrs: {
     description = "Record calls from trunked radio systems";
     homepage = "https://trunkrecorder.com/";
     changelog = "https://github.com/TrunkRecorder/trunk-recorder/releases/tag/v${finalAttrs.version}";
-    license = lib.licenses.gpl3;
+    license =
+      with lib.licenses;
+      AND [
+        gpl3Plus
+        gpl2Only # e.g. mdc_decode.cc, op25_repeater trellis.cc
+        mpl20 # bundled Eigen headers
+      ];
     maintainers = with lib.maintainers; [ PapayaJackal ];
     mainProgram = "trunk-recorder";
   };
