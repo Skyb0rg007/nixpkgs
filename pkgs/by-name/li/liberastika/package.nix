@@ -21,7 +21,7 @@ stdenvNoCC.mkDerivation rec {
     description = "Liberation Sans fork with improved cyrillic support";
     homepage = "https://sourceforge.net/projects/lib-ka/";
 
-    license = lib.licenses.gpl2;
+    license = with lib.licenses; WITH gpl2Only fontException;
     platforms = lib.platforms.all;
     maintainers = [ ];
   };
