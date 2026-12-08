@@ -90,7 +90,9 @@ stdenv.mkDerivation (finalAttrs: {
     homepage = "https://www.pokerth.net";
     description = "Poker game ${target}";
     mainProgram = "pokerth";
-    license = lib.licenses.gpl3;
+    license =
+      # with an additional permission to link with OpenSSL
+      lib.licenses.agpl3Plus;
     maintainers = with lib.maintainers; [ obadz ];
     platforms = lib.platforms.all;
   };
