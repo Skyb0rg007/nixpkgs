@@ -83,7 +83,12 @@ stdenv.mkDerivation (finalAttrs: {
   meta = {
     description = "Import mercurial into git";
     homepage = "https://repo.or.cz/w/fast-export.git";
-    license = lib.licenses.gpl2;
+    license =
+      with lib.licenses;
+      AND [
+        mit
+        gpl2Only # hg-reset.py
+      ];
     maintainers = [ lib.maintainers.koral ];
     platforms = lib.platforms.unix;
     mainProgram = "hg-fast-export.sh";
