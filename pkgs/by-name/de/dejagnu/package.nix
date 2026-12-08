@@ -76,7 +76,7 @@ stdenv.mkDerivation (finalAttrs: {
     '';
 
     homepage = "https://www.gnu.org/software/dejagnu/";
-    license = lib.licenses.gpl2Plus;
+    license = lib.licenses.gpl3Plus;
 
     platforms = lib.platforms.unix;
     maintainers = [ ];
