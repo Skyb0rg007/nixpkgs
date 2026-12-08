@@ -83,7 +83,13 @@ python3Packages.buildPythonApplication (finalAttrs: {
       to control lighting effects and more on GNU/Linux.
     '';
     changelog = "https://github.com/polychromatic/polychromatic/releases/tag/v${finalAttrs.version}";
-    license = lib.licenses.gpl3;
+    license =
+      with lib.licenses;
+      AND [
+        gpl3Plus
+        cc-by-40 # Font Awesome icons in data/img
+        ofl # Play font
+      ];
     platforms = lib.platforms.linux;
     maintainers = with lib.maintainers; [
       evanjs
