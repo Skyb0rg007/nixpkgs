@@ -66,7 +66,14 @@ stdenv.mkDerivation (finalAttrs: {
   meta = {
     description = "UEFI shim loader";
     homepage = "https://github.com/rhboot/shim";
-    license = lib.licenses.bsd1;
+    license =
+      with lib.licenses;
+      AND [
+        bsd2
+        bsd2Patent
+        bsd3 # gnu-efi
+        lib.licenses.openssl # bundled OpenSSL
+      ];
     platforms = [
       "x86_64-linux"
       "aarch64-linux"
