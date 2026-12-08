@@ -34,6 +34,12 @@ stdenv.mkDerivation (finalAttrs: {
       aciceri
       alkeryn
     ];
-    license = lib.licenses.gpl3;
+    license =
+      with lib.licenses;
+      AND [
+        bsd3 # codec (cm256, gf256)
+        gpl3Only # export.h, tools
+        mit # sse2neon.h
+      ];
   };
 })
