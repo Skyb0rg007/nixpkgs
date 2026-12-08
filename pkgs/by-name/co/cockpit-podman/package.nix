@@ -57,7 +57,14 @@ stdenv.mkDerivation (finalAttrs: {
     homepage = "https://github.com/cockpit-project/cockpit-podman";
     changelog = "https://github.com/cockpit-project/cockpit-podman/releases/tag/${finalAttrs.version}";
     platforms = lib.platforms.linux;
-    license = lib.licenses.lgpl21;
+    license =
+      with lib.licenses;
+      AND [
+        lgpl21Plus
+        # Bundled JavaScript
+        mit # PatternFly, React, xterm.js, ...
+        isc # docker-names
+      ];
     teams = [ lib.teams.cockpit ];
   };
 })
