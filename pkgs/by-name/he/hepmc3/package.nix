@@ -64,7 +64,12 @@ stdenv.mkDerivation (finalAttrs: {
   meta = {
     description = "HepMC package is an object oriented, C++ event record for High Energy Physics Monte Carlo generators and simulation";
     mainProgram = "HepMC3-config";
-    license = lib.licenses.gpl3;
+    license =
+      with lib.licenses;
+      AND [
+        lgpl3Plus
+        mpl20 # bundled bxzstr headers
+      ];
     homepage = "http://hepmc.web.cern.ch/hepmc/";
     platforms = lib.platforms.unix;
     maintainers = with lib.maintainers; [ veprbl ];
