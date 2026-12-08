@@ -76,7 +76,14 @@ stdenv.mkDerivation (finalAttrs: {
   '';
 
   meta = {
-    license = lib.licenses.gpl2Plus;
+    license =
+      with lib.licenses;
+      AND [
+        gpl2Plus
+        # Bundled code
+        mit # ghc::filesystem, svg.js
+        lib.licenses.zlib # LodePNG, TinyDeflate
+      ];
     homepage = "https://www.doxygen.nl";
     changelog = "https://www.doxygen.nl/manual/changelog.html";
     description = "Source code documentation generator tool";
