@@ -36,7 +36,7 @@ stdenv.mkDerivation (finalAttrs: {
     description = "Upload tool for micronucleus";
     mainProgram = "micronucleus";
     homepage = "https://github.com/micronucleus/micronucleus";
-    license = lib.licenses.gpl3;
+    license = lib.licenses.mit;
     maintainers = with lib.maintainers; [
       cab404
       kuflierl
