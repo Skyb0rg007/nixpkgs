@@ -31,7 +31,17 @@ stdenv.mkDerivation {
   meta = {
     description = "Open Graph Drawing Framework/Open Graph algorithms and Data structure Framework";
     homepage = "http://www.ogdf.net";
-    license = lib.licenses.gpl2;
+    license =
+      with lib.licenses;
+      AND [
+        (OR [
+          gpl2Only
+          gpl3Only
+        ])
+        lgpl21Plus # ABACUS
+        epl10 # COIN-OR
+        mit # Minisat, pugixml, backward-cpp
+      ];
     maintainers = [ lib.maintainers.ianwookim ];
     platforms = lib.platforms.all;
     longDescription = ''
