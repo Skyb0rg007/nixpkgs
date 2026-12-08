@@ -64,7 +64,16 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     description = "Frida core library intended for static linking into bindings";
     homepage = "https://frida.re/";
     changelog = "https://frida.re/news/";
-    license = lib.licenses.wxWindowsException31;
+    license =
+      with lib.licenses;
+      AND [
+        (WITH lgpl2Plus wxWindowsException31)
+        # Statically linked dependencies (non-exhaustive)
+        asl20 # OpenSSL, TypeScript
+        lgpl21Plus # GLib, libsoup, json-glib, libusb
+        bsd3 # capstone, usrsctp
+        mit # ngtcp2, nghttp2
+      ];
     maintainers = with lib.maintainers; [ nilathedragon ];
     platforms = builtins.attrNames finalAttrs.passthru.sources;
     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
