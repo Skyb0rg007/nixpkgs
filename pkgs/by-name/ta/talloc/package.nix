@@ -85,7 +85,12 @@ stdenv.mkDerivation rec {
   meta = {
     description = "Hierarchical pool based memory allocator with destructors";
     homepage = "https://tdb.samba.org/";
-    license = lib.licenses.gpl3;
+    license =
+      with lib.licenses;
+      AND [
+        lgpl3Plus
+        gpl3Plus # Python bindings (pytalloc_private.h)
+      ];
     platforms = lib.platforms.all;
     maintainers = [ lib.maintainers.matthiasbeyer ];
   };
