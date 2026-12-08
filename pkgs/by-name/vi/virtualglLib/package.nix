@@ -66,10 +66,12 @@ stdenv.mkDerivation (finalAttrs: {
   meta = {
     homepage = "https://www.virtualgl.org/";
     description = "X11 GL rendering in a remote computer with full 3D hw acceleration";
-    license = with lib.licenses; [
-      lgpl2Plus
-      wxWindowsException31
-    ];
+    license =
+      with lib.licenses;
+      AND [
+        (WITH lgpl2Plus wxWindowsException31)
+        mit # server/xfonts.c, glxinfo, eglinfo
+      ];
     platforms = lib.platforms.linux;
     maintainers = [ ];
   };
