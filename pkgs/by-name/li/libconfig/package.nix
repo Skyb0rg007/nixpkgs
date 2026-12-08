@@ -28,7 +28,7 @@ stdenv.mkDerivation (finalAttrs: {
     homepage = "https://hyperrealm.github.io/libconfig/";
     changelog = "https://github.com/hyperrealm/libconfig/blob/v${finalAttrs.version}/ChangeLog";
     description = "C/C++ library for processing configuration files";
-    license = lib.licenses.lgpl3;
+    license = lib.licenses.lgpl21Plus;
     maintainers = with lib.maintainers; [ stv0g ];
     platforms = lib.platforms.all;
   };
