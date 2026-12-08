@@ -40,7 +40,13 @@ stdenv.mkDerivation (finalAttrs: {
   meta = {
     homepage = "https://launchpad.net/canonical-multitouch/grail";
     description = "Gesture Recognition And Instantiation Library";
-    license = lib.licenses.gpl2;
+    license =
+      with lib.licenses;
+      AND [
+        lgpl3Only # libgrail
+        gpl3Only # tools
+        gpl3Plus # include/oif/grail.h
+      ];
     platforms = lib.platforms.linux;
   };
 })
