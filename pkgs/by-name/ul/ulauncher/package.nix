@@ -140,7 +140,13 @@ python3Packages.buildPythonApplication (finalAttrs: {
   meta = {
     description = "Fast application launcher for Linux, written in Python, using GTK";
     homepage = "https://ulauncher.io/";
-    license = lib.licenses.gpl3;
+    license =
+      with lib.licenses;
+      AND [
+        gpl3Plus
+        mit # Font Awesome CSS, SimpleWebSocketServer
+        ofl # Font Awesome font
+      ];
     platforms = lib.platforms.linux;
     mainProgram = "ulauncher";
     maintainers = with lib.maintainers; [
