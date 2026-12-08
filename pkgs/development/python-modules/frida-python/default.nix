@@ -50,10 +50,16 @@ buildPythonPackage {
   meta = {
     description = "Dynamic instrumentation toolkit for developers, reverse-engineers, and security researchers (Python bindings)";
     homepage = "https://www.frida.re";
-    license = with lib.licenses; [
-      lgpl2Plus
-      wxWindowsException31
-    ];
+    license =
+      with lib.licenses;
+      AND [
+        (WITH lgpl2Plus wxWindowsException31)
+        # Statically linked dependencies (non-exhaustive)
+        asl20 # OpenSSL, TypeScript
+        lgpl21Plus # GLib, libsoup, json-glib, libusb
+        bsd3 # capstone, usrsctp
+        mit # ngtcp2, nghttp2
+      ];
     maintainers = with lib.maintainers; [
       s1341
       eyjhb
