@@ -153,10 +153,8 @@ let
       };
 
       meta = {
-        license = with lib.licenses; [
-          gpl2
-          classpathException20
-        ];
+        license = with lib.licenses; WITH gpl2Only classpathException20;
+
         sourceProvenance = with lib.sourceTypes; [
           binaryNativeCode
           binaryBytecode
