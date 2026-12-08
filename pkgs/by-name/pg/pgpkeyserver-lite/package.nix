@@ -23,7 +23,12 @@ stdenv.mkDerivation {
   meta = {
     homepage = "https://github.com/mattrude/pgpkeyserver-lite";
     description = "Lightweight static front-end for a sks keyserver";
-    license = lib.licenses.gpl3;
+    license =
+      with lib.licenses;
+      AND [
+        gpl3Plus
+        mit # bundled jQuery, Bootstrap, jqBootstrapValidation
+      ];
     maintainers = with lib.maintainers; [ calbrecht ];
   };
 }
