@@ -112,7 +112,7 @@ stdenv.mkDerivation (finalAttrs: {
     description = "Optimizes PDF/DJVU files for mobile e-readers (e.g. the Kindle) and smartphones";
     homepage = "http://www.willus.com/k2pdfopt";
     changelog = "https://www.willus.com/k2pdfopt/k2pdfopt_version.txt";
-    license = lib.licenses.gpl3;
+    license = lib.licenses.agpl3Plus;
     platforms = lib.platforms.linux;
     maintainers = with lib.maintainers; [
       raskin
