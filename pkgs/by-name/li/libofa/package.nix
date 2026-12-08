@@ -58,6 +58,11 @@ stdenv.mkDerivation rec {
       LibOFA (Library Open Fingerprint Architecture) is an open-source audio
       fingerprint created and provided by MusicIP'';
     platforms = lib.platforms.linux;
-    license = lib.licenses.gpl2;
+    license =
+      with lib.licenses;
+      AND [
+        gpl2Only # or APL-1.0
+        lgpl21Plus # bundled AFLIB
+      ];
   };
 }
