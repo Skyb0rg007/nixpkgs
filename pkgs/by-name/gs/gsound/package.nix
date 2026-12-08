@@ -49,7 +49,7 @@ stdenv.mkDerivation rec {
     description = "Small library for playing system sounds";
     mainProgram = "gsound-play";
     teams = [ lib.teams.gnome ];
-    license = lib.licenses.gpl2;
+    license = lib.licenses.lgpl21Plus;
     platforms = lib.platforms.unix;
   };
 }
