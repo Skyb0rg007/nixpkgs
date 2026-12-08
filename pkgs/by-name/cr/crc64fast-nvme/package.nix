@@ -1,26 +1,18 @@
 {
   lib,
-  fetchFromGitHub,
+  fetchCrate,
   rustPlatform,
 }:
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "crc64fast-nvme";
   version = "1.2.0";
 
-  src = fetchFromGitHub {
-    owner = "awesomized";
-    repo = "crc64fast-nvme";
-    tag = finalAttrs.version;
-    hash = "sha256-BEFdVspQU2exj6ndULCs0TfH7aIx/NvfUkTSL32bIPk=";
+  src = fetchCrate {
+    inherit (finalAttrs) pname version;
+    hash = "sha256-iivUuzBITL+Utz9f2pT3rSZm0sw5Fg/Glx618ICgpjc=";
   };
 
-  postPatch = ''
-    cp -L ${./Cargo.lock} Cargo.lock
-  '';
-
-  cargoLock = {
-    lockFile = ./Cargo.lock;
-  };
+  cargoHash = "sha256-pA5f7ydrHiJYkCvB+HTancG92aHjdy9GejhHjQpWewU=";
 
   postInstall = ''
     mv $out/bin/build_table $out/bin/pclmulqdq_build_table
