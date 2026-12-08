@@ -29,7 +29,15 @@ stdenv.mkDerivation (finalAttrs: {
 
   meta = {
     description = "Set of tools to optimize deflate-compressed files";
-    license = lib.licenses.gpl3;
+    license =
+      with lib.licenses;
+      AND [
+        gpl2Plus
+        # Bundled code
+        asl20 # zopfli
+        mit # libdeflate
+        lgpl2Plus # 7z
+      ];
     maintainers = [ lib.maintainers.raskin ];
     platforms = lib.platforms.linux ++ lib.platforms.darwin;
     homepage = "https://github.com/amadvance/advancecomp";
