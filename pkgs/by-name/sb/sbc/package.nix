@@ -27,7 +27,12 @@ stdenv.mkDerivation (finalAttrs: {
     description = "SubBand Codec Library";
     homepage = "https://bluez.github.io/";
     changelog = "https://git.kernel.org/pub/scm/bluetooth/sbc.git/tree/ChangeLog?h=${finalAttrs.version}";
-    license = lib.licenses.gpl2;
+    license =
+      with lib.licenses;
+      AND [
+        lgpl21Plus # libsbc
+        gpl2Plus # sbcenc, sbcdec, sbcinfo
+      ];
     platforms = lib.platforms.linux;
   };
 })
