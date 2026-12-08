@@ -309,10 +309,12 @@ effectiveStdenv.mkDerivation (finalAttrs: {
     homepage = "https://brlcad.org";
     description = "BRL-CAD is a powerful cross-platform open source combinatorial solid modeling system";
     changelog = "https://github.com/BRL-CAD/brlcad/releases/tag/${finalAttrs.src.tag}";
-    license = with lib.licenses; [
-      lgpl21
-      bsd2
-    ];
+    license =
+      with lib.licenses;
+      AND [
+        lgpl21Only
+        bsd3
+      ];
     maintainers = with lib.maintainers; [
       GaetanLepage
       wishstudio
