@@ -36,10 +36,7 @@ stdenv.mkDerivation (finalAttrs: {
   meta = {
     description = "C language binding for wxWidgets";
     homepage = "https://wiki.haskell.org/WxHaskell";
-    license = with lib.licenses; [
-      lgpl2Plus
-      wxWindowsException31
-    ];
+    license = with lib.licenses; WITH lgpl2Plus wxWindowsException31;
     maintainers = with lib.maintainers; [ fgaz ];
     platforms = wxwidgets_3_2.meta.platforms;
   };
