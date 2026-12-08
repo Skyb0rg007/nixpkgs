@@ -1,7 +1,7 @@
 {
   lib,
   buildPythonPackage,
-  fetchFromGitHub,
+  fetchPypi,
 
   # nativeBuildInputs
   rustPlatform,
@@ -23,18 +23,15 @@ buildPythonPackage (finalAttrs: {
   version = "0.14.13";
   pyproject = true;
 
-  src = fetchFromGitHub {
-    owner = "y-crdt";
-    repo = "pycrdt";
-    tag = finalAttrs.version;
-    hash = "sha256-Ql6d+u4RpVRhOzI+oFz1bFMFozGlfk9xGGiJ0WxkRwE=";
+  src = fetchPypi {
+    inherit (finalAttrs) pname version;
+    hash = "sha256-y+1HQnv51vndd3Y3STVKfZkfVVgda5F/KCPAMJXVWYg=";
   };
 
-  postPatch = ''
-    cp ${./Cargo.lock} Cargo.lock
-  '';
-
-  cargoDeps = rustPlatform.importCargoLock { lockFile = ./Cargo.lock; };
+  cargoDeps = rustPlatform.fetchCargoVendor {
+    inherit (finalAttrs) pname version src;
+    hash = "sha256-3chigN+mxMxJzQgdFS+QeMiHyqT6R+mpKjAjFIvI038=";
+  };
 
   nativeBuildInputs = [
     rustPlatform.cargoSetupHook
@@ -57,12 +54,12 @@ buildPythonPackage (finalAttrs: {
     "-Wignore::pytest.PytestUnknownMarkWarning" # requires unpackaged pytest-mypy-testing
   ];
 
-  passthru.updateScript = nix-update-script { extraArgs = [ "--generate-lockfile" ]; };
+  passthru.updateScript = nix-update-script { };
 
   meta = {
     description = "CRDTs based on Yrs";
     homepage = "https://github.com/jupyter-server/pycrdt";
-    changelog = "https://github.com/jupyter-server/pycrdt/blob/${finalAttrs.src.tag}/CHANGELOG.md";
+    changelog = "https://github.com/jupyter-server/pycrdt/blob/${finalAttrs.version}/CHANGELOG.md";
     license = lib.licenses.mit;
     teams = [ lib.teams.jupyter ];
   };
