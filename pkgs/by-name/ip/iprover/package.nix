@@ -66,6 +66,12 @@ stdenv.mkDerivation {
       raskin
     ];
     platforms = lib.platforms.linux;
-    license = lib.licenses.gpl3;
+    license =
+      with lib.licenses;
+      AND [
+        gpl2Plus
+        gpl3Plus # instantiation_loop.ml, resolution_loop.ml
+        mit # MiniSat, AIGER
+      ];
   };
 }
