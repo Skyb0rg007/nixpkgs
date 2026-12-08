@@ -29,7 +29,13 @@ stdenv.mkDerivation rec {
   meta = {
     description = "Tool that helps simplify the build process for developing projects across multiple platforms";
     homepage = "https://wiki.qt.io/Qbs";
-    license = lib.licenses.lgpl3;
+    license =
+      with lib.licenses;
+      AND [
+        lgpl3Only
+        (WITH gpl3Only qtGplException10) # src/shared/lsp, linked into the qbs app
+        mit # QuickJS
+      ];
     maintainers = with lib.maintainers; [
       robinheghan
     ];
