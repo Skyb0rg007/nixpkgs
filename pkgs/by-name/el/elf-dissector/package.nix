@@ -42,7 +42,12 @@ stdenv.mkDerivation {
   meta = {
     homepage = "https://invent.kde.org/sdk/elf-dissector";
     description = "Tools for inspecting, analyzing and optimizing ELF files";
-    license = lib.licenses.gpl2;
+    license =
+      with lib.licenses;
+      AND [
+        lgpl2Plus
+        gpl2Only # treemap, compiled into the GUI
+      ];
     maintainers = [ lib.maintainers.philiptaron ];
   };
 }
