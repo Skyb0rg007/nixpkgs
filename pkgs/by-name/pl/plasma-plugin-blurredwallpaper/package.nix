@@ -29,7 +29,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
   meta = {
     description = "Plasma 6 wallpaper plugin to blur the wallpaper of active window";
     homepage = "https://github.com/bouteillerAlan/blurredwallpaper";
-    license = lib.licenses.gpl3;
+    license = lib.licenses.gpl2Plus;
     maintainers = with lib.maintainers; [
       dr460nf1r3
       johnrtitor
