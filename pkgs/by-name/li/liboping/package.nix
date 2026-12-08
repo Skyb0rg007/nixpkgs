@@ -63,7 +63,12 @@ stdenv.mkDerivation (finalAttrs: {
       library's abilities.
     '';
     homepage = "https://noping.cc/";
-    license = lib.licenses.lgpl21;
+    license =
+      with lib.licenses;
+      AND [
+        lgpl21Plus # library
+        gpl2Only # oping, noping, Net::Oping
+      ];
     platforms = lib.platforms.unix;
     maintainers = [ lib.maintainers.bjornfor ];
   };
