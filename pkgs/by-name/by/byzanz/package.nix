@@ -74,7 +74,7 @@ stdenv.mkDerivation {
   meta = {
     description = "Tool to record a running X desktop to an animation suitable for presentation in a web browser";
     homepage = "https://gitlab.gnome.org/Archive/byzanz";
-    license = lib.licenses.gpl3;
+    license = lib.licenses.lgpl3Plus;
     platforms = lib.platforms.linux;
     maintainers = with lib.maintainers; [ bot-wxt1221 ];
   };
