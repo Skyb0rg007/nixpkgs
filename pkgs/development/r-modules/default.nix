@@ -464,10 +464,8 @@ let
     bbmix = [ self.rstantools ];
     disbayes = [ self.rstantools ];
     gastempt = [ self.rstantools ];
-    interactiveDisplay = [ self.BiocManager ];
     pliman = [ self.EBImage ];
     rmsb = [ self.rstantools ];
-    spectralGraphTopology = [ self.CVXR ];
     survextrap = [ self.rstantools ];
     tipsae = [ self.rstantools ];
     # keep-sorted end
@@ -475,7 +473,6 @@ let
 
   packagesWithNativeBuildInputs = {
     # keep-sorted start block=yes
-    Apollonius = [ pkgs.pkg-config ];
     BayesXsrc = [ pkgs.gsl ]; # for gsl-config
     BigDataStatMeth = [ pkgs.pkg-config ];
     BiocCheck = [ pkgs.which ];
@@ -493,20 +490,15 @@ let
       pkg-config
     ];
     IntegMultiReg = [ pkgs.gsl ]; # for gsl-config
-    JMcmprsk = [ pkgs.gsl ]; # for gsl-config
     KSgeneral = with pkgs; [ pkg-config ];
     LCMCR = [ pkgs.gsl ]; # for gsl-config
     PEPBVS = [ pkgs.gsl ]; # for gsl-config
-    PICS = [ pkgs.gsl ];
     QF = [ pkgs.gsl ]; # for gsl-config
-    R2SWF = [ pkgs.pkg-config ];
     RAppArmor = [ pkgs.pkg-config ];
     RCurl = [ pkgs.curl ]; # for curl-config
     RDieHarder = [ pkgs.gsl ]; # for gsl-config
     RFIF = [ pkgs.pkg-config ];
-    RGtk2 = [ pkgs.pkg-config ];
     RJMCMCNucleosomes = [ pkgs.gsl ]; # for gsl-config
-    RKHSMetaMod = [ pkgs.gsl ]; # for gsl-config via RcppGSL
     RMariaDB = [ pkgs.libmysqlclient ]; # for mysql_config
     RMySQL = [ pkgs.libmysqlclient ]; # for mysql_config
     RNetCDF = [ pkgs.pkg-config ];
@@ -517,7 +509,6 @@ let
     RPostgreSQL = with pkgs; [ libpq.pg_config ];
     RProtoBuf = [ pkgs.pkg-config ];
     RQuantLib = [ pkgs.quantlib ]; # for quantlib-config
-    RationalMatrix = [ pkgs.pkg-config ];
     RcppCWB = with pkgs; [
       pkg-config
       pcre2 # for pcre2-config
@@ -569,7 +560,6 @@ let
       cargo
       rustc
     ];
-    XBRL = [ pkgs.libxml2 ]; # for xml2-config
     XML = with pkgs; [
       pkg-config
       libxml2 # for xml2-config
@@ -651,7 +641,6 @@ let
     ];
     bioacoustics = [ pkgs.cmake ];
     blosc = [ pkgs.pkg-config ];
-    cairoDevice = [ pkgs.pkg-config ];
     cartogramR = [ pkgs.pkg-config ];
     catSurv = [ pkgs.gsl ]; # for gsl-config via RcppGSL
     caugi = with pkgs; [
@@ -662,7 +651,6 @@ let
       cargo
       rustc
     ];
-    chebpol = [ pkgs.pkg-config ];
     churon = with pkgs; [
       cargo
       rustc
@@ -695,7 +683,6 @@ let
       cargo
       rustc
     ];
-    diseq = [ pkgs.gsl ]; # for gsl-config
     diversitree = [ pkgs.gsl ]; # for gsl-config
     drogonR = [ pkgs.pkg-config ];
     dwg2geo = with pkgs; [
@@ -704,7 +691,6 @@ let
     ];
     dynr = [ pkgs.gsl ]; # for gsl-config
     eaf = [ pkgs.gsl ]; # for gsl-config
-    econetwork = [ pkgs.gsl ]; # for gsl-config via RcppGSL
     enderecobr = with pkgs; [
       cargo
       rustc
@@ -735,7 +721,6 @@ let
       cargo
       rustc
     ];
-    flan = [ pkgs.gsl ]; # for gsl-config
     flint = [ pkgs.pkg-config ];
     flowPeaks = [ pkgs.gsl ]; # for gsl-config
     foresightr = with pkgs; [
@@ -760,11 +745,6 @@ let
       cargo
       rustc
     ];
-    gdalcubes = with pkgs; [
-      pkg-config
-      gdal # for gdal-config
-      netcdf # for nc-config
-    ];
     gdalraster = with pkgs; [
       pkg-config
       gdal # for gdal-config
@@ -777,7 +757,6 @@ let
       rustc
     ];
     git2r = [ pkgs.pkg-config ];
-    glpkAPI = [ pkgs.glpk ]; # detects prefix from glpsol binary
     gridmicrotex = [ pkgs.pkg-config ];
     gsl = [ pkgs.gsl ]; # for gsl-config
     gslnls = [ pkgs.gsl ]; # for gsl-config
@@ -812,10 +791,8 @@ let
       cargo
       rustc
     ];
-    image_textlinedetector = [ pkgs.pkg-config ];
     imager = [ pkgs.pkg-config ];
     immunoClust = [ pkgs.gsl ]; # for gsl-config
-    interpolation = [ pkgs.pkg-config ];
     ipf = with pkgs; [
       cargo
       rustc
@@ -830,7 +807,6 @@ let
       rustc
     ];
     jSDM = [ pkgs.gsl ]; # for gsl-config
-    jack = [ pkgs.pkg-config ];
     jiebaRS = with pkgs; [
       cargo
       rustc
@@ -877,7 +853,6 @@ let
     mashr = [ pkgs.gsl ]; # for gsl-config via RcppGSL
     mcrPioda = [ pkgs.gsl ]; # for gsl-config
     minimaxALT = [ pkgs.gsl ]; # for gsl-config via RcppGSL
-    mixlink = [ pkgs.gsl ]; # for gsl-config
     mixture = [ pkgs.gsl ]; # for gsl-config
     mmpca = [ pkgs.gsl ]; # for gsl-config via RcppGSL
     mongolite = [ pkgs.pkg-config ];
@@ -885,7 +860,6 @@ let
     multibridge = [ pkgs.pkg-config ];
     mvabund = [ pkgs.gsl ]; # for gsl-config via RcppGSL
     mvst = [ pkgs.gsl ]; # for gsl-config
-    mwaved = [ pkgs.pkg-config ];
     mx_crypto = with pkgs; [
       cargo
       rustc
@@ -923,7 +897,6 @@ let
       which
     ];
     pbdMPI = [ pkgs.mpi ];
-    pbdPROF = [ pkgs.mpi ];
     pbdZMQ = [ pkgs.pkg-config ] ++ lib.optionals stdenv.hostPlatform.isDarwin [ pkgs.which ];
     pcaL1 = [ pkgs.pkg-config ];
     pdfsigner = with pkgs; [
@@ -944,13 +917,10 @@ let
       rustc
     ];
     qqconf = [ pkgs.pkg-config ];
-    qspray = [ pkgs.pkg-config ];
-    rGEDI = [ pkgs.gsl ]; # for gsl-config
     rJava = [ pkgs.stripJavaArchivesHook ];
     ragg = [ pkgs.pkg-config ];
     rapport = [ pkgs.which ];
     rapportools = [ pkgs.which ];
-    ratioOfQsprays = [ pkgs.pkg-config ];
     ravetools = [ pkgs.pkg-config ];
     rbedrock = with pkgs; [
       which
@@ -963,9 +933,6 @@ let
     rcontroll = [ pkgs.gsl ]; # for gsl-config
     redux = [ pkgs.pkg-config ];
     reprex = [ pkgs.which ];
-    resultant = [ pkgs.pkg-config ];
-    rgdal = [ pkgs.gdal ]; # for gdal-config
-    rgeos = [ pkgs.geos ]; # for geos-config
     rgph = [ pkgs.jdk ]; # remove after https://github.com/tdaverse/rgph/issues/3 is addressed and a new version is released
     ridge = [ pkgs.gsl ]; # for gsl-config
     rip_opencv = [ pkgs.pkg-config ];
@@ -986,16 +953,11 @@ let
       cargo
       rustc
     ];
-    rrd = [ pkgs.pkg-config ];
     rsamplr = with pkgs; [
       cargo
       rustc
     ];
     rsbml = [ pkgs.pkg-config ];
-    rsgeo = with pkgs; [
-      cargo
-      rustc
-    ];
     rshift = with pkgs; [
       cargo
       rustc
@@ -1040,11 +1002,6 @@ let
     showtext = [ pkgs.pkg-config ];
     shrinkTVP = [ pkgs.gsl ]; # for gsl-config via RcppGSL
     smam = [ pkgs.gsl ]; # for gsl-config
-    smcryptoR = with pkgs; [
-      cargo
-      rustc
-      which
-    ];
     smoothbp = with pkgs; [
       cargo
       rustc
@@ -1055,19 +1012,16 @@ let
     ];
     sodium = [ pkgs.pkg-config ];
     spate = [ pkgs.pkg-config ];
-    sphereTessellation = [ pkgs.pkg-config ];
     spopt = with pkgs; [
       cargo
       rustc
     ];
     stpphawkes = [ pkgs.gsl ]; # for gsl-config via RcppGSL
-    string2path = [ pkgs.cargo ];
     stringfish = [ pkgs.pkg-config ];
     stringi = [ pkgs.pkg-config ];
     sundialr = [ pkgs.cmake ];
     survSNP = [ pkgs.gsl ]; # for gsl-config
     surveyvoi = [ pkgs.pkg-config ];
-    symbolicQspray = [ pkgs.pkg-config ];
     sysfonts = [ pkgs.pkg-config ];
     systemfonts = [ pkgs.pkg-config ];
     talib = [ pkgs.pkg-config ];
@@ -1154,22 +1108,11 @@ let
   packagesWithBuildInputs = {
     # keep-sorted start block=yes
     AMOUNTAIN = [ pkgs.gsl ];
-    Apollonius = with pkgs; [
-      gmp
-      mpfr
-    ];
-    ArrayExpressHTS = with pkgs; [
-      zlib
-      curl
-      which
-    ];
     BNSP = [ pkgs.gsl ];
     BayesChange = [ pkgs.gsl ];
-    BayesSAE = [ pkgs.gsl ];
     BayesVarSel = [ pkgs.gsl ];
     BigDataStatMeth = [ pkgs.zlib ];
     BinaryDosage = [ pkgs.zlib ];
-    BitSeq = [ pkgs.zlib ];
     CNEr = with pkgs; [ zlib ];
     Cairo = [ pkgs.cairo ];
     CellBarcode = [ pkgs.zlib ];
@@ -1216,13 +1159,11 @@ let
     HDF5Array = [ pkgs.zlib ];
     HiCDCPlus = [ pkgs.zlib ];
     HiCParser = [ pkgs.zlib ];
-    HiCseg = [ pkgs.gsl ];
     HiSpaR = [ pkgs.armadillo ];
     ICESat2VegR = with pkgs; [
       gdal
       proj
     ];
-    KFKSDS = [ pkgs.gsl ];
     KSgeneral = [ pkgs.fftw ];
     LOMAR = [ pkgs.gmp ];
     Libra = [ pkgs.gsl ];
@@ -1241,27 +1182,18 @@ let
       opencl-clhpp
       ocl-icd
     ];
-    PING = [ pkgs.gsl ];
     PKI = [ pkgs.openssl ];
     PROJ = [ pkgs.proj ];
     PoissonBinomial = [ pkgs.fftw ];
     PoissonMultinomial = [ pkgs.fftw ];
-    PopGenome = [ pkgs.zlib ];
     QuasR = with pkgs; [
       zlib
       xz
       bzip2
     ];
-    R2SWF = with pkgs; [
-      zlib
-      libpng
-      freetype
-    ];
     RAppArmor = lib.optionals stdenv.hostPlatform.isLinux [ pkgs.libapparmor ];
     RFIF = [ pkgs.fftw ];
-    RGtk2 = [ pkgs.gtk2 ];
     RITCH = [ pkgs.zlib ];
-    RKHSMetaMod = [ pkgs.gsl ];
     RMark = [ pkgs.which ];
     RNetCDF = with pkgs; [
       netcdf
@@ -1281,12 +1213,7 @@ let
       quantlib
     ];
     RSclient = [ pkgs.openssl ];
-    RVowpalWabbit = with pkgs; [
-      boost
-      zlib
-    ];
     Rarr = [ pkgs.zlib ];
-    RationalMatrix = [ pkgs.gmp ];
     Rbowtie = with pkgs; [ zlib ];
     Rbowtie2 = [ pkgs.zlib ];
     Rbwa = [ pkgs.zlib ];
@@ -1365,20 +1292,12 @@ let
       zlib
       ncurses
     ];
-    SLmetrics = [ pkgs.zlib ];
-    SPARSEMODr = [ pkgs.gsl ];
     SemiCompRisks = [ pkgs.gsl ];
     ShortRead = [ pkgs.zlib ];
     Signac = [ pkgs.zlib ];
     SuperGauss = [ pkgs.fftw ];
     SynExtend = [ pkgs.zlib ];
-    TAQMNGR = [ pkgs.zlib ];
     TDA = [ pkgs.gmp ];
-    TransView = with pkgs; [
-      xz
-      bzip2
-      zlib
-    ];
     V8 = with pkgs; [
       nodejs-slim_22.libv8
       # This should be the same icu version as the one used by nodejs
@@ -1434,7 +1353,6 @@ let
     baseline = [ pkgs.lapack ];
     bayesWatch = [ pkgs.boost ];
     bbl = with pkgs; [ gsl ];
-    bgx = [ pkgs.boost ];
     bigmemory = lib.optionals stdenv.hostPlatform.isLinux [ pkgs.libuuid ];
     bigrquerystorage = with pkgs; [
       grpc
@@ -1444,25 +1362,15 @@ let
     bio3d = [ pkgs.zlib ];
     bioacoustics = [ pkgs.fftw ];
     blosc = [ pkgs.c-blosc ];
-    bnpmr = [ pkgs.gsl ];
-    cairoDevice = [ pkgs.gtk2 ];
     cartogramR = [ pkgs.fftw ];
     catSurv = [ pkgs.gsl ];
     ccfindR = [ pkgs.gsl ];
-    chebpol = with pkgs; [
-      fftw
-      gsl
-    ];
     cit = [ pkgs.gsl ];
     cld3 = [ pkgs.protobuf ];
     clustermq = [ pkgs.zeromq ];
     cmtkr = [ pkgs.zlib ];
     coinclp = [ pkgs.clp ];
     cpp11bigwig = [ pkgs.zlib ];
-    cpp11qpdf = with pkgs; [
-      libjpeg
-      zlib
-    ];
     crandep = [ pkgs.gsl ];
     csaw = with pkgs; [
       zlib
@@ -1495,7 +1403,6 @@ let
       openssl
       zlib
     ];
-    econetwork = [ pkgs.gsl ];
     eds = [ pkgs.zlib ];
     epialleleR = with pkgs; [
       xz
@@ -1506,7 +1413,6 @@ let
     fftw = [ pkgs.fftw ];
     fftwtools = [ pkgs.fftw ];
     fingerPro = [ pkgs.gsl ];
-    flan = [ pkgs.gsl ];
     flint = with pkgs; [
       gmp
       mpfr
@@ -1521,10 +1427,6 @@ let
     fs = [ pkgs.libuv ];
     gamstransfer = [ pkgs.zlib ];
     gaston = with pkgs; [ zlib ];
-    gdalcubes = with pkgs; [
-      proj
-      sqlite
-    ];
     gdalraster = [ pkgs.proj ];
     gdtools =
       with pkgs;
@@ -1538,14 +1440,10 @@ let
         libxdmcp
       ];
     gert = [ pkgs.libgit2 ];
-    gfilogisreg = [ pkgs.gmp ];
     ggiraph = [ pkgs.libpng ];
     git2r = [ pkgs.libgit2 ];
-    glpkAPI = [ pkgs.gmp ];
     gmapR = [ pkgs.zlib ];
     gmp = [ pkgs.gmp ];
-    gpg = [ pkgs.gpgme ];
-    gpuMagic = [ pkgs.ocl-icd ];
     gridGraphics = [ pkgs.which ];
     gridmicrotex = [ pkgs.freetype ];
     h5vc = with pkgs; [
@@ -1553,7 +1451,6 @@ let
       bzip2
       xz
     ];
-    hadron = [ pkgs.gsl ];
     haven = [ pkgs.zlib ];
     hipread = [ pkgs.zlib ];
     httpuv = with pkgs; [
@@ -1579,7 +1476,6 @@ let
       fftw
       libpng
     ];
-    image_textlinedetector = [ pkgs.opencv ];
     imager = with pkgs; [
       fftw
       libtiff
@@ -1588,18 +1484,10 @@ let
     imbibe = [ pkgs.zlib ];
     immunoClust = [ pkgs.gsl ];
     impARI = [ pkgs.boost ];
-    interpolation = with pkgs; [
-      gmp
-      mpfr
-    ];
     iscream = with pkgs; [
       bzip2
       xz
       zlib
-    ];
-    jack = with pkgs; [
-      gmp
-      mpfr
     ];
     jackalope = with pkgs; [
       zlib
@@ -1614,11 +1502,9 @@ let
     ];
     kza = [ pkgs.fftw ];
     landsepi = [ pkgs.gsl ];
-    largeList = [ pkgs.zlib ];
     leidenAlg = [ pkgs.gmp ];
     libdeflate = [ pkgs.libdeflate ];
     libstable4u = [ pkgs.gsl ];
-    libstableR = [ pkgs.gsl ];
     littler = with pkgs; [
       # deps for `R CMD config --ldflags`
       bzip2
@@ -1669,7 +1555,6 @@ let
     multibridge = [ pkgs.mpfr ];
     mutscan = [ pkgs.zlib ];
     mvabund = [ pkgs.gsl ];
-    mwaved = [ pkgs.fftw ];
     nanonext = with pkgs; [
       mbedtls
       nng
@@ -1711,26 +1596,13 @@ let
     proj4 = [ pkgs.proj ];
     protolite = [ pkgs.protobuf ];
     psbcGroup = [ pkgs.gsl ];
-    qckitfastq = [ pkgs.zlib ];
     qio = [ pkgs.zlib ];
     qpdf = with pkgs; [
       libjpeg
       zlib
     ];
     qqconf = [ pkgs.fftw ];
-    qrqc = [ pkgs.zlib ];
-    qspray = with pkgs; [
-      gmp
-      mpfr
-    ];
     rDEA = [ pkgs.glpk ];
-    rGEDI = with pkgs; [
-      libgeotiff
-      libaec
-      zlib
-      hdf5
-    ];
-    rJPSGCS = [ pkgs.zlib ];
     rJava = with pkgs; [
       # deps for `R CMD config --ldflags`
       bzip2
@@ -1757,21 +1629,12 @@ let
         libwebp
       ]
       ++ lib.optional stdenv.hostPlatform.isDarwin lerc;
-    ratioOfQsprays = with pkgs; [
-      gmp
-      mpfr
-    ];
     ravetools = [ pkgs.fftw ];
     rawrr = [ pkgs.mono ];
     rayrender = [ pkgs.libx11 ];
     rbedrock = [ pkgs.zlib ];
     rcdd = [ pkgs.gmp ];
     redux = [ pkgs.hiredis ];
-    resultant = with pkgs; [
-      gmp
-      mpfr
-    ];
-    rgdal = [ pkgs.proj ];
     rgl = with pkgs; [
       libGLU
       libGL
@@ -1793,7 +1656,6 @@ let
     rmatio = [ pkgs.zlib ];
     rmoriebricklayer = [ pkgs.curl ];
     rmumps = with pkgs; [ zlib ];
-    rrd = [ pkgs.rrdtool ];
     rsbml = [ pkgs.libsbml ];
     rsvg = [ pkgs.librsvg ];
     rswipl = with pkgs; [
@@ -1815,7 +1677,6 @@ let
       abseil-cpp
       openssl
     ];
-    saeMSPE = [ pkgs.gsl ];
     sbrl = [ pkgs.gmp ];
     scModels = [ pkgs.mpfr ];
     scPipe = with pkgs; [
@@ -1827,12 +1688,6 @@ let
     sdcTable = with pkgs; [
       gmp
       glpk
-    ];
-    seqTools = [ pkgs.zlib ];
-    seqbias = with pkgs; [
-      zlib
-      bzip2
-      xz
     ];
     seqinr = [ pkgs.zlib ];
     seqminer = with pkgs; [
@@ -1850,24 +1705,14 @@ let
       libpng
       freetype
     ];
-    simplexreg = [ pkgs.gsl ];
     snpStats = [ pkgs.zlib ];
     sodium = [ pkgs.libsodium ];
-    spFW = [ pkgs.fftw ];
     spaMM = [ pkgs.gsl ];
-    sparkwarc = [ pkgs.zlib ];
     spate = [ pkgs.fftw ];
-    specklestar = [ pkgs.fftw ];
-    sphereTessellation = with pkgs; [
-      gmp
-      mpfr
-    ];
-    spp = with pkgs; [ zlib ];
     ssh = with pkgs; [ libssh ];
     strawr = [ pkgs.curl ];
     stringfish = [ pkgs.pcre2 ];
     stringi = [ pkgs.icu74 ];
-    stsm = [ pkgs.gsl ];
     sundialr = [ pkgs.sundials ];
     surveyvoi = with pkgs; [
       gmp
@@ -1875,10 +1720,6 @@ let
     ];
     svKomodo = [ pkgs.which ];
     svglite = [ pkgs.libpng ];
-    symbolicQspray = with pkgs; [
-      gmp
-      mpfr
-    ];
     symengine = with pkgs; [
       mpfr
       symengine
@@ -1914,7 +1755,6 @@ let
       libpng
     ];
     tfevents = [ pkgs.protobuf ];
-    themetagenomics = [ pkgs.zlib ];
     tidypopgen = [ pkgs.zlib ];
     tiff = [ pkgs.libtiff ];
     tikzDevice = with pkgs; [
@@ -1985,79 +1825,31 @@ let
   packagesRequiringX = [
     # keep-sorted start
     "AnalyzeFMRI"
-    "AnnotLists"
-    "BCA"
-    "CommunityCorrelogram"
-    "DeducerPlugInExample"
-    "DeducerPlugInScaling"
-    "DeducerSpatial"
-    "DeducerSurvival"
-    "DeducerText"
-    "Demerelate"
-    "EasyqpcR"
-    "GGEBiplotGUI"
     "HiveR"
-    "Meth27QC"
-    "OligoSpecificitySystem"
-    "RSurvey"
-    "RandomFields"
-    "RclusTool"
-    "RcmdrPlugin_FuzzyClust"
-    "RcmdrPlugin_IPSUR"
     "RcmdrPlugin_PcaRobust"
-    "RcmdrPlugin_SCDA"
-    "RcmdrPlugin_SLC"
-    "RcmdrPlugin_coin"
-    "RcmdrPlugin_lfstat"
-    "RcmdrPlugin_plotByGroup"
-    "RcmdrPlugin_pointG"
-    "RcmdrPlugin_sampling"
-    "RcmdrPlugin_steepness"
-    "SOLOMON"
-    "SimpleTable"
-    "SyNet"
     "TTAinterfaceTrendAnalysis"
-    "VecStatGraphs3D"
-    "analogueExtra"
     "asbio"
     "biplotbootGUI"
-    "cairoDevice"
     "cncaGUI"
-    "dave"
     "diveR"
-    "dpa"
-    "dynamicGraph"
-    "exactLoglinTest"
-    "fisheyeR"
     "forams"
     "forensim"
-    "gWidgets2RGtk2"
     "gWidgets2tcltk"
     "gsubfn"
     "iClick"
-    "iDynoR"
-    "ic50"
     "iplots"
-    "likeLTD"
     "loon"
     "loon_ggplot"
     "loon_shiny"
     "loon_tourr"
-    "mixsep"
     "multibiplotGUI"
     "optbdmaeAT"
     "optrcdmaeAT"
-    "paleoMAS"
     "rfviz"
-    "rich"
-    "simba"
     "soptdmaeA"
     "strvalidator"
     "stylo"
-    "switchboard"
     "tkImgR"
-    "twiddler"
-    "uHMM"
     # keep-sorted end
   ];
 
@@ -2069,7 +1861,6 @@ let
     "CaDrA"
     "CoTiMA"
     "DiceView"
-    "EstMix"
     "GNOSIS"
     "GapAnalysis"
     "MSnID"
@@ -2105,24 +1896,19 @@ let
     "ceramic"
     "cfdnakit"
     "connections"
-    "covidmx"
     "csodata"
     "dataverse"
     "facmodTS"
     "fgga"
     "fixest"
-    "fulltext"
     "fwtraits"
     "gasanalyzer"
     "ggiraph"
-    "iemisc"
-    "immuneSIM"
     "margaret"
     "mastif"
     "matlab2r"
     "orthGS"
     "pannotator"
-    "paxtoolsr"
     "pins"
     "precommit"
     "protGear"
@@ -2145,7 +1931,6 @@ let
 
   packagesToSkipCheck = [
     # keep-sorted start
-    "ReactomeContentService4R" # tries to connect to Reactome
     "coMethDMR" # tries to connect to ExperimentHub
     "multiMiR" # tries to connect to DB
     "rfaRm" # tries to connect to Ebi
@@ -2157,14 +1942,11 @@ let
   brokenPackages = [
     # keep-sorted start
     "HIBAG"
-    "HierO"
     "HilbertVisGUI" # depends on the deprecated gtk2 via gtkmm2
     "HiveR"
     "NetLogoR"
     "av"
-    "minired" # deprecated on CRAN
     "netboost" # opens store path in append mode
-    "valse"
     # keep-sorted end
 
     # Impure network access during build
@@ -2185,10 +1967,8 @@ let
     "HMP16SData"
     "PANTHER_db"
     "RNAmodR_Data"
-    "SCATEData"
     "SingleMoleculeFootprintingData"
     "TabulaMurisData"
-    "benchmarkfdrData2019"
     "bodymapRat"
     "clustifyrdatahub"
     "depmap"
@@ -2211,14 +1991,6 @@ let
         # Avoid incompatible pointer type error
         NIX_CFLAGS_COMPILE = attrs.env.NIX_CFLAGS_COMPILE or "" + " -Wno-incompatible-pointer-types";
       };
-    });
-
-    AneuFinder = old.AneuFinder.overrideAttrs (attrs: {
-      postPatch = ''
-        substituteInPlace src/utility.cpp src/densities.cpp src/loghmm.cpp src/scalehmm.cpp \
-          --replace-fail "Calloc(" "R_Calloc(" \
-          --replace-fail "Free(" "R_Free("
-      '';
     });
 
     BiocParallel = old.BiocParallel.overrideAttrs (attrs: {
@@ -2306,14 +2078,6 @@ let
       };
     });
 
-    PICS = old.PICS.overrideAttrs (attrs: {
-      postPatch = ''
-        # https://developer.r-project.org/blosxom.cgi/R-devel/NEWS/2025/01/08#n2025-01-08
-        substituteInPlace "src/segment.c" \
-        --replace-fail "Calloc" "R_Calloc"
-      '';
-    });
-
     RAppArmor = old.RAppArmor.overrideAttrs (attrs: {
       postPatch = lib.optionalString stdenv.hostPlatform.isLinux ''
         # ignore apparmor detection logic
@@ -2361,17 +2125,6 @@ let
       configureFlags = [ "ac_cv_prog_cxx_cxx11=" ];
     });
 
-    RVowpalWabbit = old.RVowpalWabbit.overrideAttrs (attrs: {
-      configureFlags = [
-        "--with-boost=${lib.getDev pkgs.boost}"
-        "--with-boost-libdir=${lib.getLib pkgs.boost}/lib"
-      ];
-    });
-
-    RandomFieldsUtils = old.RandomFieldsUtils.override {
-      platforms = lib.platforms.x86_64 ++ lib.platforms.x86;
-    };
-
     Rbwa = old.Rbwa.overrideAttrs (attrs: {
       # Parallel build cleans up *.o before they can be packed in a library
       postPatch = ''
@@ -2414,8 +2167,6 @@ let
       '';
     });
 
-    Rrdrand = old.Rrdrand.override { platforms = lib.platforms.x86_64 ++ lib.platforms.x86; };
-
     Rserve = old.Rserve.overrideAttrs (attrs: {
       configureFlags = [
         "--with-server"
@@ -2445,12 +2196,6 @@ let
         substituteInPlace src/Makefile --replace-fail "-lcurses" "-lncurses"
       '';
       hardeningDisable = [ "format" ];
-    });
-
-    SamplerCompare = old.SamplerCompare.overrideAttrs (attrs: {
-      env = (attrs.env or { }) // {
-        PKG_LIBS = "-L${pkgs.blas}/lib -lblas -L${pkgs.lapack}/lib -llapack";
-      };
     });
 
     SpliceWiz = old.SpliceWiz.overrideAttrs (attrs: {
@@ -2578,10 +2323,6 @@ let
       ];
     });
 
-    cisPath = old.cisPath.overrideAttrs (attrs: {
-      hardeningDisable = [ "format" ];
-    });
-
     covidsymptom = old.covidsymptom.overrideAttrs (attrs: {
       preConfigure = "rm R/covidsymptomdata.R";
     });
@@ -2634,15 +2375,6 @@ let
       };
     });
 
-    genoCN = old.genoCN.overrideAttrs (attrs: {
-      postPatch = ''
-        # https://developer.r-project.org/blosxom.cgi/R-devel/NEWS/2025/01/08#n2025-01-08
-        substituteInPlace "src/xCNV.c" \
-        --replace-fail "Calloc" "R_Calloc" \
-        --replace-fail "Free" "R_Free"
-      '';
-    });
-
     geojsonio = old.geojsonio.overrideAttrs (attrs: {
       buildInputs = (attrs.buildInputs or [ ]) ++ [ cacert ];
     });
@@ -2660,10 +2392,6 @@ let
           attrs.env.NIX_CFLAGS_COMPILE or ""
           + " -Wno-implicit-function-declaration -Wno-incompatible-pointer-types";
       };
-    });
-
-    gpuMagic = old.gpuMagic.overrideAttrs (_: {
-      hardeningDisable = [ "format" ];
     });
 
     h2o = old.h2o.overrideAttrs (attrs: {
@@ -2839,10 +2567,6 @@ let
         substituteInPlace "R/quarto.R" \
           --replace-fail "Sys.getenv(\"QUARTO_PATH\", unset = NA_character_)" "Sys.getenv(\"QUARTO_PATH\", unset = '${lib.getBin pkgs.quarto}/bin/quarto')"
       '';
-    });
-
-    rGADEM = old.rGADEM.overrideAttrs (attrs: {
-      hardeningDisable = [ "format" ];
     });
 
     rJava = old.rJava.overrideAttrs (attrs: {
@@ -3080,30 +2804,6 @@ let
 
     textshaping = old.textshaping.overrideAttrs (attrs: {
       env.NIX_LDFLAGS = "-lfribidi -lharfbuzz";
-    });
-
-    timeless = old.timeless.overrideAttrs (attrs: {
-      cargoDeps = pkgs.rustPlatform.fetchCargoVendor {
-        src = attrs.src;
-        sourceRoot = "timeless/src/rust";
-        hash = "sha256-5TV7iCzaaFwROfJNO6pvSUbJBzV+wZlU5+ZK4AMT6X0=";
-      };
-
-      cargoRoot = "src/rust";
-
-      nativeBuildInputs = attrs.nativeBuildInputs ++ [
-        pkgs.rustPlatform.cargoSetupHook
-        pkgs.cargo
-      ];
-    });
-
-    trigger = old.trigger.overrideAttrs (attrs: {
-      postPatch = ''
-        # https://developer.r-project.org/blosxom.cgi/R-devel/NEWS/2025/01/08#n2025-01-08
-        substituteInPlace "src/trigger.c" \
-        --replace-fail "Calloc" "R_Calloc" \
-        --replace-fail "Free" "R_Free"
-      '';
     });
 
     universalmotif = old.universalmotif.overrideAttrs (attrs: {
