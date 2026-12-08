@@ -118,7 +118,12 @@ stdenv.mkDerivation (finalAttrs: {
     homepage = "https://linuxcontainers.org/lxc/";
     changelog = "https://github.com/lxc/lxc/releases/tag/v${finalAttrs.version}";
     description = "Userspace tools for Linux Containers, a lightweight virtualization system";
-    license = lib.licenses.gpl2;
+    license =
+      with lib.licenses;
+      AND [
+        lgpl21Plus
+        gpl2Only # some tools and hooks
+      ];
 
     longDescription = ''
       LXC containers are often considered as something in the middle between a chroot and a
