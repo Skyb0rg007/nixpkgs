@@ -22,7 +22,12 @@ stdenv.mkDerivation (finalAttrs: {
       patches, in any format, that can be used with softsynths.
     '';
     homepage = "https://freepats.zenvoid.org/";
-    license = lib.licenses.gpl2;
+    license =
+      with lib.licenses;
+      AND [
+        gpl2Plus
+        fdl12Plus # some samples from Wikimedia
+      ];
     platforms = lib.platforms.all;
     maintainers = [ lib.maintainers.bjornfor ];
   };
