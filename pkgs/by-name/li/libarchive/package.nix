@@ -173,7 +173,14 @@ stdenv.mkDerivation (finalAttrs: {
       tools that use the libarchive library.
     '';
     changelog = "https://github.com/libarchive/libarchive/releases/tag/v${finalAttrs.version}";
-    license = lib.licenses.bsd3;
+    license =
+      with lib.licenses;
+      AND [
+        bsd2
+        bsd3 # compress filters, archive_umask.c, bsdtar/bsdcpio helpers
+        isc # archive_random.c
+        publicDomain # archive_parse_date.c
+      ];
     maintainers = with lib.maintainers; [ jcumming ];
     platforms = lib.platforms.all;
     inherit (acl.meta) badPlatforms;
