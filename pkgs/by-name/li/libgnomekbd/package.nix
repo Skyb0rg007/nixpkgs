@@ -59,7 +59,7 @@ stdenv.mkDerivation rec {
     description = "Keyboard management library";
     mainProgram = "gkbd-keyboard-display";
     teams = [ lib.teams.gnome ];
-    license = lib.licenses.gpl2;
+    license = lib.licenses.lgpl2Plus;
     platforms = lib.platforms.linux;
   };
 }
