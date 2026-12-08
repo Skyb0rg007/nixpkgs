@@ -90,10 +90,15 @@ stdenv.mkDerivation {
     ];
     platforms = with lib.platforms; linux ++ darwin;
 
-    # This is a fork of openscenegraph, mirrored licenses
-    license = with lib.licenses; [
-      lgpl21Only
-      wxWindowsException31
-    ];
+    license =
+      with lib.licenses;
+      AND [
+        # OSGPL
+        (WITH lgpl21Only wxWindowsException31)
+        # Bundled code
+        sgi-b-20 # GLU tessellator in libosg
+        lib.licenses.zlib # tristripper, dxtctool, zip plugin
+        lgpl21Plus # lib3ds in the 3ds plugin
+      ];
   };
 }
