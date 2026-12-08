@@ -137,15 +137,17 @@ let
       meta = {
         description = "Free TLS/SSL implementation";
         homepage = "https://www.libressl.org";
-        license = with lib.licenses; [
-          publicDomain
-          bsdOriginal
-          bsd0
-          bsd3
-          gpl3
-          isc
-          openssl
-        ];
+        license =
+          with lib.licenses;
+          AND [
+            publicDomain
+            bsdOriginal
+            bsd0
+            bsd2 # e.g. apps/nc/atomicio.c, crypto/compat/getline.c
+            bsd3
+            isc
+            openssl
+          ];
         platforms = lib.platforms.all;
         maintainers = with lib.maintainers; [
           thoughtpolice
