@@ -49,7 +49,13 @@ stdenv.mkDerivation rec {
   meta = {
     description = "'the tour of nix' from nixcloud.io/tour as offline version";
     homepage = "https://nixcloud.io/tour";
-    license = lib.licenses.gpl2;
+    license =
+      with lib.licenses;
+      AND [
+        lgpl21Only # bundled nix-instantiate, questions.json
+        mit # nixpkgs lib, CodeMirror, markdown.js, FileSaver.js, emscripten
+        asl20 # Open Sans
+      ];
     maintainers = with lib.maintainers; [
       qknight
     ];
