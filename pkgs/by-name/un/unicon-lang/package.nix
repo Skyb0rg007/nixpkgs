@@ -62,7 +62,14 @@ stdenv.mkDerivation (finalAttrs: {
     description = "Very high level, goal-directed, object-oriented, general purpose applications language";
     maintainers = [ ];
     platforms = lib.platforms.linux;
-    license = lib.licenses.gpl2;
+    license =
+      with lib.licenses;
+      AND [
+        gpl2Plus
+        lgpl2Only # class library, virtual machine and runtime
+        publicDomain # Icon and the Icon Program Library
+        bsd2 # src/libtp
+      ];
     homepage = "http://www.unicon.org";
   };
 })
