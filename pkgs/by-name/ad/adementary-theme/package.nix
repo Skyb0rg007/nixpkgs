@@ -35,7 +35,12 @@ stdenv.mkDerivation (finalAttrs: {
   meta = {
     description = "Adwaita-based GTK theme with design influence from elementary OS and Vertex GTK theme";
     homepage = "https://github.com/hrdwrrsk/adementary-theme";
-    license = lib.licenses.gpl3;
+    license =
+      with lib.licenses;
+      AND [
+        gpl3Only
+        lgpl21Only # GNOME Shell theme, derived from GNOME Shell's stylesheet
+      ];
     maintainers = [ ];
     platforms = lib.platforms.linux;
   };
