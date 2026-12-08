@@ -61,7 +61,12 @@ python3Packages.buildPythonApplication (finalAttrs: {
       outline your story. Organize your ideas about the world your
       characters live in.
     '';
-    license = lib.licenses.gpl3;
+    license =
+      with lib.licenses;
+      AND [
+        gpl3Plus
+        asl20 # bundled pdf.js
+      ];
     maintainers = with lib.maintainers; [ strawbee ];
     platforms = lib.platforms.unix;
     mainProgram = "manuskript";
