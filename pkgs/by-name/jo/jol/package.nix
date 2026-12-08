@@ -51,10 +51,13 @@ maven.buildMavenPackage (finalAttrs: {
     '';
     homepage = "https://openjdk.org/projects/code-tools/jol/";
     changelog = "https://github.com/openjdk/jol/releases/tag/${finalAttrs.version}";
-    license = with lib.licenses; [
-      gpl2Plus
-      classpathException20
-    ];
+    license =
+      with lib.licenses;
+      AND [
+        (WITH gpl2Only classpathException20)
+        mit # bundled jopt-simple
+      ];
+
     sourceProvenance = with lib.sourceTypes; [
       fromSource
       binaryBytecode
