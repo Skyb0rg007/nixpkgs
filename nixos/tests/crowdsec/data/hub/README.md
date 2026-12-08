@@ -5,3 +5,4 @@
 3. Apply changes to the files
 4. Execute `uv run src/cshub/mkindex.py`
 5. Copy the generated `.index.json`
+6. Run `../../prune-hub-index.py` to drop everything the tests don't install
