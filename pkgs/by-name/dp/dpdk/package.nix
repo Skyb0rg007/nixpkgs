@@ -186,11 +186,12 @@ stdenv.mkDerivation (finalAttrs: {
   meta = {
     description = "Set of libraries and drivers for fast packet processing";
     homepage = "http://dpdk.org/";
-    license = with lib.licenses; [
-      lgpl21
-      gpl2Only
-      bsd2
-    ];
+    license =
+      with lib.licenses;
+      AND [
+        bsd3
+        mit # drivers/net/gve/base
+      ];
     platforms = lib.platforms.linux;
     maintainers = with lib.maintainers; [
       mic92
