@@ -95,7 +95,14 @@ let
     meta = {
       description = "Free and Open Source Reverse Engineering Platform powered by rizin";
       homepage = src.meta.homepage;
-      license = lib.licenses.gpl3;
+      license =
+        with lib.licenses;
+        AND [
+          gpl3Only
+          # Embedded resources
+          ofl # Anonymous Pro, Inconsolata
+          cc-by-sa-30 # Iconic icons
+        ];
       mainProgram = "cutter";
       maintainers = with lib.maintainers; [ mic92 ];
       inherit (rizin.meta) platforms;
