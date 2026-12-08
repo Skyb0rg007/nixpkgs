@@ -1,7 +1,7 @@
 {
   lib,
   buildPythonPackage,
-  fetchFromGitHub,
+  fetchPypi,
   rustPlatform,
 
   # build-system
@@ -14,18 +14,16 @@ buildPythonPackage rec {
   version = "0.1.5";
   pyproject = true;
 
-  src = fetchFromGitHub {
-    owner = "qdrant";
-    repo = "py-rust-stemmers";
-    tag = "v${version}";
-    hash = "sha256-WpTbS8XoOKhyyt1/YGagulopFKiqNI0ETkhjpiX0TL8=";
+  src = fetchPypi {
+    pname = "py_rust_stemmers";
+    inherit version;
+    hash = "sha256-6cMQz7XCRw18fIoEhHJZZefKuLEjfhBqCGPVdB2j4fc=";
   };
 
-  cargoDeps = rustPlatform.importCargoLock { lockFile = ./Cargo.lock; };
-
-  postPatch = ''
-    ln -s ${./Cargo.lock} Cargo.lock
-  '';
+  cargoDeps = rustPlatform.fetchCargoVendor {
+    inherit pname version src;
+    hash = "sha256-ton9uOTuje2A2ATNp0uNfr/NuXDxtbOPpz0Nie9mACs=";
+  };
 
   build-system = [
     cargo
