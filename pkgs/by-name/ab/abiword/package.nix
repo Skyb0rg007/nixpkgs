@@ -78,7 +78,7 @@ stdenv.mkDerivation (finalAttrs: {
     description = "Word processing program, similar to Microsoft Word";
     mainProgram = "abiword";
     homepage = "https://gitlab.gnome.org/World/AbiWord/";
-    license = lib.licenses.gpl3;
+    license = lib.licenses.gpl2Plus;
     platforms = lib.platforms.linux;
     maintainers = with lib.maintainers; [
       pSub
