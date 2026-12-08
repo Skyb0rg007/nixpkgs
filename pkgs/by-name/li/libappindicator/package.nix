@@ -83,10 +83,15 @@ stdenv.mkDerivation (finalAttrs: {
   meta = {
     description = "Library to allow applications to export a menu into the Unity Menu bar";
     homepage = "https://launchpad.net/libappindicator";
-    license = with lib.licenses; [
-      lgpl21
-      lgpl3
-    ];
+    license =
+      with lib.licenses;
+      AND [
+        (OR [
+          lgpl21Only
+          lgpl3Only
+        ])
+        gpl3Only # generate-id.c, indicator-desktop-shortcuts.c
+      ];
     pkgConfigModules = [ "appindicator3-0.1" ];
 
     platforms = lib.platforms.linux;
