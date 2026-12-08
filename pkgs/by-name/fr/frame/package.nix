@@ -35,7 +35,12 @@ stdenv.mkDerivation (finalAttrs: {
     homepage = "https://launchpad.net/frame";
     description = "Handles the buildup and synchronization of a set of simultaneous touches";
     mainProgram = "frame-test-x11";
-    license = lib.licenses.gpl3;
+    license =
+      with lib.licenses;
+      AND [
+        lgpl3Only # library
+        gpl3Only # frame-test-x11
+      ];
     platforms = lib.platforms.linux;
   };
 })
