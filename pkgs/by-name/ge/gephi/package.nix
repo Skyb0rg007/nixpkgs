@@ -48,7 +48,16 @@ maven.buildMavenPackage (finalAttrs: {
       fromSource
       binaryBytecode # deps
     ];
-    license = lib.licenses.gpl3;
+    license =
+      with lib.licenses;
+      AND [
+        (OR [
+          gpl3Only
+          cddl
+        ])
+        bsd2WithViews # JogAmp text rendering code
+        asl20 # bundled NetBeans platform
+      ];
     maintainers = [ lib.maintainers.taeer ];
   };
 })
