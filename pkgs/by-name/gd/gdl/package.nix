@@ -42,7 +42,7 @@ stdenv.mkDerivation (finalAttrs: {
     description = "Gnome docking library";
     homepage = "https://gitlab.gnome.org/Archive/gdl";
     teams = [ lib.teams.gnome ];
-    license = lib.licenses.gpl2;
+    license = lib.licenses.lgpl21Plus;
     platforms = lib.platforms.unix;
   };
 })
