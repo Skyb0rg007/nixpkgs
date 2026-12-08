@@ -41,9 +41,10 @@
   version ? toString revision,
   extraRevision ? "",
   extraVersion ? "",
-  sha512 ? { },
   mirrors,
   fixedHashes ? { },
+  # sha512 hashes of the containers, only used for containers without a fixed hash
+  sha512 ? { },
   postUnpack ? "",
   postFixup ? "",
   stripPrefix ? 1,
@@ -51,7 +52,9 @@
   hasHyphens ? false,
   hasInfo ? false,
   hasManpages ? false,
-  hasRunfiles ? (sha512 ? run),
+  hasRunfiles ? false,
+  hasDocfiles ? false,
+  hasSource ? false,
   hasTlpkg ? false,
   hasCatalogue ? true,
   hasJar ? false,
@@ -98,8 +101,6 @@ let
       or (if builtins.length (args.binfiles or [ ]) == 1 then builtins.head args.binfiles else null);
 
   hasBinfiles = args ? binfiles && args.binfiles != [ ];
-  hasDocfiles = sha512 ? doc;
-  hasSource = sha512 ? source;
 
   # containers that will be built by Hydra
   outputs =
@@ -130,44 +131,54 @@ let
 
   # build run, doc, source, tlpkg containers
   mkContainer =
-    tlType: tlOutputName: sha512:
+    tlType: tlOutputName:
     let
       fixedHash = fixedHashes.${tlType} or null; # be graceful about missing hashes
       # the basename used by upstream (without ".tar.xz" suffix)
       # tlpkg is not a true container but a subfolder of the run container
       urlName = pname + (lib.optionalString (tlType != "run" && tlType != "tlpkg") ".${tlType}");
       urls = map (up: "${up}/archive/${urlName}.r${toString revision}.tar.xz") mirrors;
+      unpack =
+        archive:
+        ''
+          mkdir "$out"
+          if [[ "$tlOutputName"  == "tlpkg" ]]; then
+            tar -xf "${archive}" \
+              --strip-components=1 \
+              -C "$out" --anchored --exclude=tlpkg/tlpobj --keep-old-files \
+              tlpkg
+          else
+            tar -xf "${archive}" \
+              --strip-components="$stripPrefix" \
+              -C "$out" --anchored --exclude=tlpkg --keep-old-files
+          fi
+        ''
+        + postUnpack;
+      # save outputName, since fixed output derivations cannot change nor override outputName
+      attrs = { inherit stripPrefix tlOutputName; };
       container =
-        runCommand "${name}-${tlOutputName}"
-          (
+        if fixedHash != null then
+          # download and unpack in one step, the fixed hash pins the result
+          fetchurl {
+            name = "${name}-${tlOutputName}";
+            inherit urls meta passthru;
+            sha256 = fixedHash;
+            recursiveHash = true;
+            downloadToTemp = true;
+            postFetch = unpack "$downloadedFile";
+            derivationArgs = attrs;
+          }
+        else
+          runCommand "${name}-${tlOutputName}" (
             {
-              src = fetchurl { inherit urls sha512; };
-              inherit passthru;
-              # save outputName, since fixed output derivations cannot change nor override outputName
-              inherit meta stripPrefix tlOutputName;
+              src = fetchurl {
+                inherit urls;
+                sha512 = sha512.${if tlType == "tlpkg" then "run" else tlType};
+              };
+              inherit passthru meta;
             }
-            // lib.optionalAttrs (fixedHash != null) {
-              outputHash = fixedHash;
-              outputHashAlgo = "sha256";
-              outputHashMode = "recursive";
-            }
-          )
-          (
-            ''
-              mkdir "$out"
-              if [[ "$tlOutputName"  == "tlpkg" ]]; then
-                tar -xf "$src" \
-                  --strip-components=1 \
-                  -C "$out" --anchored --exclude=tlpkg/tlpobj --keep-old-files \
-                  tlpkg
-              else
-                tar -xf "$src" \
-                  --strip-components="$stripPrefix" \
-                  -C "$out" --anchored --exclude=tlpkg --keep-old-files
-              fi
-            ''
-            + postUnpack
-          );
+            // attrs
+          ) (unpack "$src");
     in
     # remove drv.out to avoid confusing texlive.withPackages
     removeAttrs container [ "out" ] // outputDrvs;
@@ -195,10 +206,10 @@ let
     // outputDrvs;
 
   containers = rec {
-    tex = mkContainer "run" "tex" sha512.run;
-    texdoc = mkContainer "doc" "texdoc" sha512.doc;
-    texsource = mkContainer "source" "texsource" sha512.source;
-    tlpkg = mkContainer "tlpkg" "tlpkg" sha512.run;
+    tex = mkContainer "run" "tex";
+    texdoc = mkContainer "doc" "texdoc";
+    texsource = mkContainer "source" "texsource";
+    tlpkg = mkContainer "tlpkg" "tlpkg";
 
     # bin container
     out =

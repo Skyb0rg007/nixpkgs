@@ -197,8 +197,26 @@ let
         xzcat "$tlpdbxz" | sed -rn -f "$tl2nix" | uniq | nixfmt > "$out"
       '';
 
+  # sha512 hashes of the containers, extracted from texlive.tlpdb
+  tlpdbSha512Nix = runCommand "tlpdb-sha512.nix" { inherit tlpdbxz; } ''
+    xzcat "$tlpdbxz" | sed -rn \
+      -e '1i{' \
+      -e '/^name ([^.]+|texlive\.infra)$/,/^$/{
+        s/^name (.*)$/  "\1" = {/p
+        s/^containerchecksum (.*)$/    run = "\1";/p
+        s/^doccontainerchecksum (.*)$/    doc = "\1";/p
+        s/^srccontainerchecksum (.*)$/    source = "\1";/p
+        /^$/i\  };
+      }' \
+      -e '$a}' > "$out"
+  '';
+
   # map: name -> fixed-output hash
   fixedHashes = lib.optionalAttrs useFixedHashes (import ./fixed-hashes.nix);
+
+  # map: name -> sha512 hashes, only needed (via import from derivation) to
+  # build containers that do not have a fixed hash yet
+  tlpdbSha512 = import tlpdbSha512Nix;
 
   buildTeXLivePackage = import ./build-texlive-package.nix {
     inherit
@@ -230,6 +248,7 @@ let
       // {
         inherit mirrors pname;
         fixedHashes = fixedHashes."${pname}-${toString revision}${extraRevision}" or { };
+        sha512 = tlpdbSha512.${pname} or { };
       }
       // lib.optionalAttrs (args ? deps) {
         deps = map (n: texlive.pkgs.${n} or bin.${n}) (args.deps or [ ]);
@@ -659,6 +678,7 @@ allPkgLists
   tlpdb = {
     # nested in an attribute set to prevent them from appearing in search
     nix = tlpdbNix;
+    sha512 = tlpdbSha512Nix;
     xz = tlpdbxz;
   };
 

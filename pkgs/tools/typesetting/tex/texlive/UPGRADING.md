@@ -33,8 +33,11 @@ nix-build ../../../../.. -A texlive.tlpdb.nix --no-out-link
 
 This will download either the daily or the final snapshot of the TeX Live
 package database `texlive.tlpdb.xz` and extract the relevant package info
-(including version numbers and sha512 hashes) for the selected upstream
-distribution.
+(including version numbers) for the selected upstream distribution.
+
+The sha512 hashes of the containers are not part of `tlpdb.nix`: they are only
+needed to download containers that do not have a fixed hash yet (see below),
+and are read from `texlive.tlpdb.xz` by import from derivation.
 
 Finally, replace `tlpdb.nix` with the generated file. Note that if the
 `version` info does not match the metadata of `tlpdb.nix` (as found in the

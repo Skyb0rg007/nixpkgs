@@ -32,14 +32,10 @@ $a}
     s/^shortdesc (.+)/  shortdesc = "\1";/p
   }
 
-  # extract hashes of *.tar.xz
-  /^containerchecksum (.*)/{
-    # save in holdspace, print later if hasRunfiles || hasTlpkg
-    s/^containerchecksum (.*)/  sha512.run = "\1";/
-    H
-  }
-  s/^doccontainerchecksum (.*)/  sha512.doc = "\1";/p
-  s/^srccontainerchecksum (.*)/  sha512.source = "\1";/p
+  # detect doc and source containers (their sha512 hashes are only needed to
+  # generate fixed hashes, and are read from texlive.tlpdb directly)
+  s/^doccontainerchecksum .*/  hasDocfiles = true;/p
+  s/^srccontainerchecksum .*/  hasSource = true;/p
 
   # number of path components to strip, defaulting to 1 ("texmf-dist/")
   /^relocated 1/i\  stripPrefix = 0;
@@ -269,18 +265,6 @@ $a}
       s/$/\n  hasCatalogue = false;/M
     }
     s/^  hasCatalogue = true;$//Mg
-
-    # change hasRunfiles default from false to (sha512 ? run)
-    /(^|\n)  hasRunfiles = true;(\n|$)/!{
-      # if no runfiles nor tlpkg, omit sha512.run altogether
-      /^  hasTlpkg = true;$/M{
-        s/$/\n  hasRunfiles = false;/M
-      }
-      /^  hasTlpkg = true;$/M!{
-        s/^  sha512.run = "[^"]*";$//M
-      }
-    }
-    s/^  hasRunfiles = true;$//Mg
 
     # clear empty lines
     s/(^\n*|\n*$)//g
