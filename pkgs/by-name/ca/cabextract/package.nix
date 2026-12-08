@@ -28,7 +28,12 @@ stdenv.mkDerivation (finalAttrs: {
     homepage = "https://www.cabextract.org.uk/";
     description = "Free Software for extracting Microsoft cabinet files";
     platforms = lib.platforms.all;
-    license = lib.licenses.gpl3;
+    license =
+      with lib.licenses;
+      AND [
+        gpl2Plus
+        lgpl21Only # bundled libmspack
+      ];
     maintainers = with lib.maintainers; [ pSub ];
     mainProgram = "cabextract";
   };
