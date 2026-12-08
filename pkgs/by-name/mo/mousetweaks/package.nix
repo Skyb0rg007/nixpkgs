@@ -61,7 +61,7 @@ stdenv.mkDerivation rec {
       panel of the GNOME Control Center.
     '';
     homepage = "https://gitlab.gnome.org/Archive/mousetweaks";
-    license = lib.licenses.gpl2;
+    license = lib.licenses.gpl3Plus;
     platforms = lib.platforms.linux;
     maintainers = [ lib.maintainers.johnazoidberg ];
     mainProgram = "mousetweaks";
