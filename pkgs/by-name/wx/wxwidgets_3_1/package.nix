@@ -130,10 +130,15 @@ stdenv.mkDerivation (finalAttrs: {
       multithreading, image loading and saving in a variety of popular formats,
       database support, HTML viewing and printing, and much more.
     '';
-    license = with lib.licenses; [
-      lgpl2Plus
-      wxWindowsException31
-    ];
+    license =
+      with lib.licenses;
+      AND [
+        (WITH lgpl2Plus wxWindowsException31)
+        # Bundled code
+        bsd3 # PCRE2
+        hpnd # Scintilla
+        lib.licenses.zlib # NanoSVG
+      ];
     platforms = lib.platforms.unix;
   };
 })
