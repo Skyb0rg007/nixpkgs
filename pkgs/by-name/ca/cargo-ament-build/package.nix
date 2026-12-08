@@ -1,27 +1,21 @@
 {
   lib,
   rustPlatform,
-  fetchFromGitHub,
+  fetchCrate,
   pkg-config,
   nix-update-script,
 }:
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "cargo-ament-build";
-  version = "0.1.9";
+  version = "0.1.11";
 
-  src = fetchFromGitHub {
-    owner = "ros2-rust";
-    repo = "cargo-ament-build";
-    tag = "v${finalAttrs.version}";
-    hash = "sha256-5D0eB3GCQLgVYuYkHMTkboruiYSAaWy3qZjF/hVpRP0=";
+  src = fetchCrate {
+    inherit (finalAttrs) pname version;
+    hash = "sha256-R6Gsq3n83f6IA1HedRilJFXeVsYceNH90PzUN3ylB0g=";
   };
 
-  cargoLock.lockFile = ./Cargo.lock;
-
-  postPatch = ''
-    ln -s ${./Cargo.lock} Cargo.lock
-  '';
+  cargoHash = "sha256-S30DssQ1KnMbhj0BGWVeSs07fN778BbM8EiMrAtNjuY=";
 
   nativeBuildInputs = [ pkg-config ];
 
