@@ -49,7 +49,7 @@ stdenv.mkDerivation (finalAttrs: {
   meta = {
     description = "Library for audio labelling";
     homepage = "https://aubio.org/";
-    license = lib.licenses.gpl2;
+    license = lib.licenses.gpl3Plus;
     maintainers = with lib.maintainers; [
       fpletz
     ];
