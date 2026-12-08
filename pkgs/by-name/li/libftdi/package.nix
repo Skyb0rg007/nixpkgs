@@ -42,7 +42,12 @@ stdenv.mkDerivation (finalAttrs: {
   meta = {
     description = "Library to talk to FTDI chips using libusb";
     homepage = "https://www.intra2net.com/en/developer/libftdi/";
-    license = lib.licenses.lgpl21;
+    license =
+      with lib.licenses;
+      AND [
+        lgpl21Only
+        gpl2Only # example programs
+      ];
     platforms = lib.platforms.all;
   };
 })
