@@ -86,7 +86,16 @@ stdenv.mkDerivation (finalAttrs: {
     description = "DB Browser for SQLite";
     mainProgram = "sqlitebrowser";
     homepage = "https://sqlitebrowser.org/";
-    license = lib.licenses.gpl3;
+    license =
+      with lib.licenses;
+      AND [
+        (OR [
+          mpl20
+          gpl3Plus
+        ])
+        lgpl21Only # bundled QHexEdit
+        cc-by-sa-40 # Pastel SVG icons
+      ];
     maintainers = with lib.maintainers; [
       peterhoeg
       savtrip
