@@ -61,7 +61,7 @@ stdenv.mkDerivation (finalAttrs: {
     homepage = "https://castget.johndal.com/";
     changelog = "https://github.com/mlj/castget/blob/${finalAttrs.src.rev}/CHANGES.md";
     maintainers = with lib.maintainers; [ doronbehar ];
-    license = lib.licenses.gpl2;
+    license = lib.licenses.lgpl21Plus;
     platforms = lib.platforms.linux;
   };
 })
