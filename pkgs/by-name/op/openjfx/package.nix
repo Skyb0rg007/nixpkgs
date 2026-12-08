@@ -249,10 +249,21 @@ stdenv.mkDerivation {
   meta = {
     description = "Next-generation Java client toolkit";
     homepage = "https://openjdk.org/projects/openjfx/";
-    license = with lib.licenses; [
-      gpl2
-      classpathException20
-    ];
+    license =
+      with lib.licenses;
+      AND (
+        [
+          (WITH gpl2Only classpathException20)
+          ijg # bundled libjpeg
+        ]
+        ++ lib.optional withMedia lgpl2Plus # bundled GStreamer
+        ++ lib.optionals withWebKit [
+          # bundled WebKit
+          lgpl21Plus
+          bsd2
+        ]
+      );
+
     maintainers = [ ];
     platforms = lib.platforms.unix;
   };
