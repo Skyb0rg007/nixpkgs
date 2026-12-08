@@ -52,7 +52,7 @@ stdenv.mkDerivation (finalAttrs: {
       events such as those provided by the Performance Monitoring Unit
       (PMU) of modern processors.
     '';
-    license = lib.licenses.gpl2;
+    license = lib.licenses.mit;
     maintainers = with lib.maintainers; [
       pierron
       t4ccer
