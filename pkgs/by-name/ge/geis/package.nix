@@ -85,7 +85,12 @@ stdenv.mkDerivation (finalAttrs: {
   meta = {
     description = "Library for input gesture recognition";
     homepage = "https://launchpad.net/geis";
-    license = lib.licenses.gpl2;
+    license =
+      with lib.licenses;
+      AND [
+        lgpl3Only # libgeis
+        gpl3Only # geis-util (linked into libgeis), tools, Python bindings
+      ];
     platforms = lib.platforms.linux;
     pkgConfigModules = [ "libgeis" ];
   };
