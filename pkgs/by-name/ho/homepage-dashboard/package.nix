@@ -129,7 +129,12 @@ stdenv.mkDerivation (finalAttrs: {
     changelog = "https://github.com/gethomepage/homepage/releases/tag/v${finalAttrs.version}";
     mainProgram = "homepage";
     homepage = "https://gethomepage.dev";
-    license = lib.licenses.gpl3;
+    license =
+      with lib.licenses;
+      AND [
+        gpl3Only
+        ofl # IBM Plex Mono, Manrope
+      ];
     maintainers = with lib.maintainers; [ parthiv-krishna ];
     platforms = lib.platforms.all;
   };
