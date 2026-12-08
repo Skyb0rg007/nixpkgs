@@ -60,7 +60,12 @@ buildNpmPackage (finalAttrs: {
       FCast Receiver is a receiver for an open-source media streaming protocol, FCast, an alternative to Chromecast and AirPlay.
     '';
     homepage = "https://fcast.org/";
-    license = lib.licenses.gpl3;
+    license =
+      with lib.licenses;
+      AND [
+        mit
+        ofl # Inter, Outfit fonts
+      ];
     maintainers = with lib.maintainers; [ ymstnt ];
     mainProgram = "fcast-receiver";
     platforms = lib.platforms.linux;
