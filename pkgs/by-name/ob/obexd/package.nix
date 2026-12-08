@@ -32,6 +32,6 @@ stdenv.mkDerivation (finalAttrs: {
   meta = {
     homepage = "https://bluez.github.io/";
     platforms = lib.platforms.linux;
-    license = lib.licenses.gpl3;
+    license = lib.licenses.gpl2Only;
   };
 })
