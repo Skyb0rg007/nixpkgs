@@ -54,7 +54,12 @@ stdenv.mkDerivation (finalAttrs: {
     description = "Tool and library for managing Microsoft Windows Dynamic Disks";
     homepage = "https://github.com/mdbooth/libldm";
     maintainers = with lib.maintainers; [ jensbin ];
-    license = lib.licenses.gpl3;
+    license =
+      with lib.licenses;
+      AND [
+        gpl3Plus # ldmtool
+        lgpl3Plus # libldm
+      ];
     platforms = lib.platforms.linux;
     mainProgram = "ldmtool";
   };
