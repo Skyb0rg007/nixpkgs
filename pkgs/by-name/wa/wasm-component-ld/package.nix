@@ -27,11 +27,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
   meta = {
     description = "Command line linker for creating WebAssembly components";
     homepage = "https://github.com/bytecodealliance/wasm-component-ld";
-    license = with lib.licenses; [
-      asl20
-      llvm-exception
-      mit
-    ];
+    license =
+      with lib.licenses;
+      OR [
+        (WITH asl20 llvm-exception)
+        asl20
+        mit
+      ];
+
     maintainers = with lib.maintainers; [
       sepointon
     ];
