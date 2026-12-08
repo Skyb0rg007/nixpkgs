@@ -20,7 +20,7 @@ stdenv.mkDerivation rec {
   meta = {
     description = "Communications toolbox";
     homepage = "https://iftools.com";
-    license = lib.licenses.lgpl2;
+    license = with lib.licenses; WITH lgpl2Plus wxWindowsException31;
     platforms = lib.platforms.linux;
     maintainers = [ lib.maintainers.misuzu ];
   };
