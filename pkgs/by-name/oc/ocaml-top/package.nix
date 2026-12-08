@@ -26,7 +26,14 @@ buildDunePackage rec {
 
   meta = {
     homepage = "https://www.typerex.org/ocaml-top.html";
-    license = lib.licenses.gpl3;
+    license =
+      with lib.licenses;
+      AND [
+        gpl3Only
+        lgpl21Plus # data/ocaml.lang
+        lgpl2Plus # data/def.lang, light.xml, dark.xml
+        lgpl3Only # Oxygen icons
+      ];
     description = "Simple cross-platform OCaml code editor built for top-level evaluation";
     mainProgram = "ocaml-top";
     maintainers = with lib.maintainers; [ vbgl ];
