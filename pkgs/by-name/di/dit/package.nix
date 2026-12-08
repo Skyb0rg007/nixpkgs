@@ -34,7 +34,15 @@ stdenv.mkDerivation (finalAttrs: {
   meta = {
     description = "Console text editor for Unix that you already know how to use";
     homepage = "https://hisham.hm/dit/";
-    license = lib.licenses.gpl2;
+    license =
+      with lib.licenses;
+      AND [
+        gpl2Only
+        # Bundled code
+        bsd2 # editorconfig-core-c
+        bsd3 # inih
+        mit # lua-compat-5.3
+      ];
     platforms = with lib.platforms; linux;
     maintainers = with lib.maintainers; [ davidak ];
     mainProgram = "dit";
