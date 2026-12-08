@@ -235,7 +235,13 @@ lib.mapAttrs mkLicense (
       fullName = "BSD 3-Clause Clear License";
     };
 
+    bsd3Flex = {
+      spdxId = "BSD-3-Clause-flex";
+      fullName = "BSD 3-Clause Flex variant";
+    };
+
     bsd3Lbnl = {
+
       spdxId = "BSD-3-Clause-LBNL";
       fullName = "Lawrence Berkeley National Labs BSD variant license";
     };
@@ -515,7 +521,13 @@ lib.mapAttrs mkLicense (
       fullName = "Cronyx License";
     };
 
+    cryptsetupOpenSSLException = {
+      spdxId = "cryptsetup-OpenSSL-exception";
+      fullName = "cryptsetup OpenSSL exception";
+    };
+
     curl = {
+
       spdxId = "curl";
       fullName = "curl License";
     };
@@ -1752,7 +1764,13 @@ lib.mapAttrs mkLicense (
       fullName = "W3C Software Notice and Document License (2015-05-13)";
     };
 
+    w3m = {
+      spdxId = "w3m";
+      fullName = "w3m License";
+    };
+
     wadalab = {
+
       fullName = "Wadalab Font License";
       url = "https://fedoraproject.org/wiki/Licensing:Wadalab?rd=Licensing/Wadalab";
     };
