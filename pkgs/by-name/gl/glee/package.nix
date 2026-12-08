@@ -46,6 +46,6 @@ stdenv.mkDerivation rec {
     homepage = "https://sourceforge.net/p/glee/glee/";
     maintainers = with lib.maintainers; [ crertel ];
     platforms = lib.platforms.linux;
-    license = lib.licenses.gpl3;
+    license = lib.licenses.bsd2;
   };
 }
