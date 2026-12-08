@@ -93,10 +93,7 @@ stdenv.mkDerivation (finalAttrs: {
     homepage = "https://hsutter.github.io/cppfront/";
     changelog = "https://github.com/hsutter/cppfront/releases/tag/${finalAttrs.src.tag}";
     mainProgram = "cppfront";
-    license = with lib.licenses; [
-      asl20
-      llvm-exception
-    ];
+    license = with lib.licenses; WITH asl20 llvm-exception;
     maintainers = with lib.maintainers; [
       marcin-serwin
     ];
