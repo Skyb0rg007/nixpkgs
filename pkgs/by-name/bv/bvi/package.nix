@@ -19,7 +19,7 @@ stdenv.mkDerivation (finalAttrs: {
   meta = {
     description = "Hex editor with vim style keybindings";
     homepage = "https://bvi.sourceforge.net/download.html";
-    license = lib.licenses.gpl2;
+    license = lib.licenses.gpl3Plus;
     maintainers = with lib.maintainers; [ pSub ];
     platforms = with lib.platforms; linux ++ darwin;
   };
