@@ -39,10 +39,7 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
     description = "intercepts the build process to generate a compilation database";
     homepage = "https://github.com/llvm/llvm-project/tree/llvmorg-${finalAttrs.version}/clang/tools/scan-build-py/";
     mainProgram = "scan-build-py";
-    license = with lib.licenses; [
-      asl20
-      llvm-exception
-    ];
+    license = with lib.licenses; WITH asl20 llvm-exception;
     maintainers = [ ];
     platforms = lib.intersectLists python3.meta.platforms clang-unwrapped.meta.platforms;
   };
