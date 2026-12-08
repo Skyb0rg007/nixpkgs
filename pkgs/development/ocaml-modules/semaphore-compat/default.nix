@@ -16,10 +16,7 @@ buildDunePackage (finalAttrs: {
   meta = {
     description = "Compatibility Semaphore module";
     homepage = "https://github.com/mirage/semaphore-compat";
-    license = with lib.licenses; [
-      lgpl21Plus
-      ocamlLgplLinkingException
-    ];
+    license = with lib.licenses; WITH lgpl21Plus ocamlLgplLinkingException;
     maintainers = [ lib.maintainers.sternenseemann ];
   };
 })
