@@ -36,7 +36,13 @@ stdenv.mkDerivation (finalAttrs: {
       for OTA manipulation.
     '';
     homepage = "https://github.com/erfanoabdi/imgpatchtools";
-    license = lib.licenses.gpl3;
+    license =
+      with lib.licenses;
+      AND [
+        gpl3Only
+        asl20 # code from AOSP
+        bsd2 # bsdiff, bspatch
+      ];
     maintainers = [ ];
     platforms = lib.platforms.linux;
   };
