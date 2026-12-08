@@ -61,7 +61,14 @@ stdenv.mkDerivation (finalAttrs: {
     homepage = "https://github.com/cockpit-project/cockpit-machines";
     changelog = "https://github.com/cockpit-project/cockpit-machines/releases/tag/${finalAttrs.version}";
     platforms = lib.platforms.linux;
-    license = lib.licenses.lgpl21;
+    license =
+      with lib.licenses;
+      AND [
+        lgpl21Plus
+        # Bundled JavaScript
+        mit # PatternFly, React, xterm.js, ...
+        mpl20 # noVNC
+      ];
     teams = [ lib.teams.cockpit ];
   };
 })
