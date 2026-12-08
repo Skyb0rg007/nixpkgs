@@ -92,7 +92,12 @@ clangStdenv.mkDerivation (finalAttrs: {
     description = "Vector motion graphics program";
     longDescription = "Friction is a powerful and versatile motion graphics application that allows you to create stunning vector and raster animations for web and video platforms with ease.";
     homepage = "https://friction.graphics/";
-    license = lib.licenses.gpl3;
+    license =
+      with lib.licenses;
+      AND [
+        gpl3Only
+        bsd3 # bundled Skia, gperftools
+      ];
     platforms = lib.platforms.unix;
     maintainers = with lib.maintainers; [ socksy ];
     mainProgram = "friction";
