@@ -141,7 +141,15 @@ stdenv.mkDerivation {
     homepage = "https://socalabs.com/synths/sn76489/";
     mainProgram = "SN76489";
     platforms = lib.platforms.linux;
-    license = [ lib.licenses.lgpl21 ] ++ lib.optional enableVST2 lib.licenses.unfree;
+    license = lib.licenses.AND (
+      with lib.licenses;
+      [
+        lgpl21Only
+        gpl2Plus # Sms_Snd_Emu
+        agpl3Only # JUCE 8
+      ]
+      ++ lib.optional enableVST2 unfree
+    );
     maintainers = [ lib.maintainers.l1npengtul ];
   };
 }
