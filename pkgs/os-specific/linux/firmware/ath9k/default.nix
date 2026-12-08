@@ -165,13 +165,15 @@ gcc14Stdenv.mkDerivation (finalAttrs: {
       dedicated general-purpose CPUs.  This source code allows you
       to see what those CPUs are doing and modify their behavior.
     '';
-    license = with lib.licenses; [
-      # see NOTICE.txt for details
-      bsd3 # almost everything; "the ClearBSD licence"
-      gpl2Plus # **/*cmnos_printf.c, only three files
-      classpathException20 # **/*cmnos_printf.c, only three files
-      mit # **/xtos, **/xtensa
-    ];
+    license =
+      with lib.licenses;
+      AND [
+        # see NOTICE.txt for details
+        bsd3Clear # almost everything; "the ClearBSD licence"
+        bsd3 # wlan/ieee80211.h
+        (WITH gpl2Plus ecosException20) # **/*cmnos_printf.c, only three files
+        mit # **/xtos, **/xtensa
+      ];
 
     # release 1.4.0 vendors a GMP which uses an ancient version of
     # autotools that does not work on aarch64 or powerpc.
