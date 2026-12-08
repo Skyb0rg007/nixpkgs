@@ -15,7 +15,12 @@ stdenv.mkDerivation (finalAttrs: {
 
   meta = {
     homepage = "https://www.openfabrics.org/";
-    license = lib.licenses.gpl2;
+    license =
+      with lib.licenses;
+      OR [
+        gpl2Only
+        bsd2
+      ];
     platforms = lib.platforms.linux;
   };
 })
