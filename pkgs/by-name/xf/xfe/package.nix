@@ -56,7 +56,12 @@ stdenv.mkDerivation (finalAttrs: {
       Xfe aims to be the filemanager of choice for all the Unix addicts!
     '';
     homepage = "https://sourceforge.net/projects/xfe/";
-    license = lib.licenses.gpl2;
+    license =
+      with lib.licenses;
+      AND [
+        gpl2Plus
+        mit # st, libsn
+      ];
     maintainers = [ ];
     platforms = lib.platforms.linux;
   };
