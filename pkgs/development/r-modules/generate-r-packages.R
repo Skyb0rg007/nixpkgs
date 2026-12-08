@@ -95,17 +95,8 @@ stopCluster(cl)
 pkgs <- lapply(1:nrow(pkgTable), function(i) with(pkgTable[i,], formatPackage(Package, Version, sha256, Depends, Imports, LinkingTo, License)))
 names(pkgs) <- lapply(pkgs, function(p) escapeName(p$name))
 
-# Mark deleted packages as broken
-brokenPkgs <- lapply(prevPkgs[setdiff(names(prevPkgs), names(pkgs))], function(p)
-  list(name=unbox(p$name),
-       version=unbox(p$version),
-       sha256=unbox(p$sha256),
-       depends=p$depends,
-       broken=unbox(T)))
-
 # sort packages by their non-escaped names
 pkgs <- pkgs[order(sapply(pkgs, function(p) p$name))]
-brokenPkgs<- brokenPkgs[order(sapply(brokenPkgs, function(p) p$name))]
 
 # empty named list
 extraArgs = setNames(list(), character(0))
@@ -114,6 +105,6 @@ if (mirrorType != "cran") {
   extraArgs=list(biocVersion=unbox(paste(biocVersion)))
 }
 
-cat(toJSON(list(extraArgs=extraArgs, packages=c(pkgs, brokenPkgs)), pretty=TRUE))
+cat(toJSON(list(extraArgs=extraArgs, packages=pkgs), pretty=TRUE))
 cat("\n")
 write("done", stderr())
