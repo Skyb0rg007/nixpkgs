@@ -277,7 +277,15 @@ stdenv.mkDerivation rec {
   meta = {
     description = "Video surveillance software system";
     homepage = "https://zoneminder.com";
-    license = lib.licenses.gpl3;
+    license =
+      with lib.licenses;
+      AND [
+        gpl2Plus
+        gpl3Plus # e.g. src/zm_packet.cpp
+        mit # web UI: CakePHP, jQuery, Bootstrap
+        asl20 # web UI: video.js, hls.js, Material icons
+        ofl # web UI: Font Awesome
+      ];
     maintainers = with lib.maintainers; [ peat-psuwit ];
     platforms = lib.platforms.linux;
   };
