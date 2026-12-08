@@ -20,7 +20,12 @@ stdenv.mkDerivation (finalAttrs: {
   meta = {
     description = "Port of the arc theme for Plasma";
     homepage = "https://github.com/PapirusDevelopmentTeam/arc-kde";
-    license = lib.licenses.gpl3;
+    license =
+      with lib.licenses;
+      AND [
+        gpl3Only
+        cc-by-sa-40 # wallpapers
+      ];
     maintainers = [ lib.maintainers.nixy ];
     platforms = lib.platforms.all;
   };
