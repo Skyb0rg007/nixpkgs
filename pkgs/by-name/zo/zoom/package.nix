@@ -53,7 +53,12 @@ stdenv.mkDerivation (finalAttrs: {
       released many interactive fiction stories before their ambitions to enter
       the database market finally brought them low.
     '';
-    license = lib.licenses.gpl3;
+    license =
+      with lib.licenses;
+      AND [
+        lgpl21Plus
+        gpl2Plus # X11 display code
+      ];
     platforms = lib.platforms.linux;
     mainProgram = "zoom";
     broken = true;
