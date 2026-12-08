@@ -3480,10 +3480,8 @@
     hash = "sha256-a1l4RsGpRQfUxEjwewyKiV0G7J2DHZW6+y1HnjREYAs=";
     location = "wast";
     meta = {
-      license = with lib.licenses; [
-        asl20
-        llvm-exception
-      ];
+      license = with lib.licenses; WITH asl20 llvm-exception;
+
       maintainers = with lib.maintainers; [
         aciceri
       ];
@@ -3497,10 +3495,8 @@
     hash = "sha256-a1l4RsGpRQfUxEjwewyKiV0G7J2DHZW6+y1HnjREYAs=";
     location = "wat";
     meta = {
-      license = with lib.licenses; [
-        asl20
-        llvm-exception
-      ];
+      license = with lib.licenses; WITH asl20 llvm-exception;
+
       maintainers = with lib.maintainers; [
         aciceri
       ];
