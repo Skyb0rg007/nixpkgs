@@ -206,15 +206,21 @@ stdenv.mkDerivation (finalAttrs: {
     description = "Network boot firmware";
     homepage = "https://ipxe.org/";
     changelog = "https://github.com/ipxe/ipxe/releases/tag/v${finalAttrs.version}";
-    license = with licenses; [
-      bsd2
-      bsd3
-      gpl2Only
-      ubdlException
-      isc
-      mit
-      mpl11
-    ];
+    license =
+      with licenses;
+      AND [
+        # Most files
+        (WITH gpl2Plus ubdlException)
+        gpl2Plus
+        # Some drivers, which are included in the all-drivers images
+        gpl2Only
+        # Some drivers and EDK2/Xen headers
+        bsd2
+        bsd2Patent
+        bsd3
+        isc
+        mit
+      ];
     platforms = platforms.linux;
     maintainers = with maintainers; [ sigmasquadron ];
   };
