@@ -54,11 +54,7 @@ stdenv.mkDerivation rec {
   meta = {
     description = "Qt widgets for technical applications";
     homepage = "http://qwt.sourceforge.net/";
-    # LGPL 2.1 plus a few exceptions (more liberal)
-    license = with lib.licenses; [
-      lgpl21Only
-      qwtException
-    ];
+    license = with lib.licenses; WITH lgpl21Only qwtException;
     platforms = lib.platforms.unix;
     maintainers = [ lib.maintainers.bjornfor ];
   };
