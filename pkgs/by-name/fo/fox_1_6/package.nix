@@ -60,7 +60,12 @@ stdenv.mkDerivation (finalAttrs: {
       Current aims are to make FOX completely platform independent, and thus programs written against the FOX library will be only a compile away from running on a variety of platforms.
     '';
     homepage = "http://fox-toolkit.org";
-    license = lib.licenses.lgpl3;
+    license =
+      with lib.licenses;
+      AND [
+        lgpl21Plus # library
+        gpl2Plus # Adie, calculator, PathFinder, Shutterbug, reswrap
+      ];
     maintainers = [ ];
     inherit (mesa.meta) platforms;
   };
