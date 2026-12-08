@@ -161,10 +161,17 @@ stdenv.mkDerivation (finalAttrs: {
       allowing certain allocation types to be isolated from others and allocated using different hardware resources as required.
     '';
     platforms = lib.platforms.all;
-    license = [
-      lib.licenses.asl20
-      lib.licenses.llvm-exception
-    ];
+    license =
+      with lib.licenses;
+      AND (
+        [
+          (WITH asl20 llvm-exception)
+          bsd1 # vendored uthash
+          mit # include/umf/proxy_lib_new_delete.h (from mimalloc)
+        ]
+        ++ lib.optional useJemalloc bsd2 # vendored jemalloc
+      );
+
     maintainers = [ lib.maintainers.kilyanni ];
   };
 })
