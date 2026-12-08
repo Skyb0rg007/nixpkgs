@@ -140,7 +140,12 @@ stdenv.mkDerivation (finalAttrs: {
       Linux.
     '';
     homepage = "https://github.com/deniskropp/DirectFB";
-    license = lib.licenses.lgpl21;
+    license =
+      with lib.licenses;
+      AND [
+        lgpl2Plus
+        mit # tools
+      ];
     platforms = lib.platforms.linux;
     maintainers = [ lib.maintainers.bjornfor ];
   };
