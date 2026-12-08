@@ -60,10 +60,7 @@ stdenv.mkDerivation (finalAttrs: {
   meta = {
     description = "ABI Generic Analysis and Instrumentation Library";
     homepage = "https://sourceware.org/libabigail/";
-    license = with lib.licenses; [
-      asl20
-      llvm-exception
-    ];
+    license = with lib.licenses; WITH asl20 llvm-exception;
     maintainers = [ ];
     platforms = lib.platforms.linux;
   };
