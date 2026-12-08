@@ -1,7 +1,7 @@
 {
   lib,
   rustPlatform,
-  fetchFromGitHub,
+  fetchCrate,
   nix-update-script,
 }:
 
@@ -9,27 +9,19 @@ rustPlatform.buildRustPackage (finalAttrs: {
   pname = "termbg";
   version = "0.6.2";
 
-  src = fetchFromGitHub {
-    owner = "dalance";
-    repo = "termbg";
-    tag = "v${finalAttrs.version}";
-    hash = "sha256-JVRl0BCuU6duFcFZr3Rs8dgS+ikwCKe5/z3JgjAikiw=";
+  src = fetchCrate {
+    inherit (finalAttrs) pname version;
+    hash = "sha256-ApcY2JbqeRP991AFumbYqWxO4GBMdeG0jBBuYv2T55o=";
   };
 
-  cargoLock.lockFile = ./Cargo.lock;
+  cargoHash = "sha256-DL8JFMie59rN/+jh+k5o3wDjAl6/x7DbMtLDIkvIiIk=";
 
-  postPatch = ''
-    ln -s ${./Cargo.lock} Cargo.lock
-  '';
-
-  passthru.updateScript = nix-update-script {
-    extraArgs = [ "--generate-lockfile" ];
-  };
+  passthru.updateScript = nix-update-script { };
 
   meta = {
     description = "Program for terminal background color detection";
     homepage = "https://github.com/dalance/termbg";
-    changelog = "https://github.com/dalance/termbg/blob/${finalAttrs.src.rev}/CHANGELOG.md";
+    changelog = "https://github.com/dalance/termbg/blob/v${finalAttrs.version}/CHANGELOG.md";
     license = with lib.licenses; [
       mit
       asl20
