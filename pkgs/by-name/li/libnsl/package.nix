@@ -32,7 +32,12 @@ stdenv.mkDerivation (finalAttrs: {
   meta = {
     description = "Client interface library for NIS(YP) and NIS+";
     homepage = "https://github.com/thkukuk/libnsl";
-    license = lib.licenses.lgpl21;
+    license =
+      with lib.licenses;
+      AND [
+        lgpl21Only
+        bsd3 # yp_xdr.c, rpcsvc/*.x
+      ];
     maintainers = [ ];
     platforms = lib.platforms.linux;
   };
