@@ -17,6 +17,6 @@ stdenv.mkDerivation (finalAttrs: {
     homepage = "https://www.arg0.net/rlog";
     description = "C++ logging library used in encfs";
     platforms = lib.platforms.linux;
-    license = lib.licenses.lgpl3;
+    license = lib.licenses.lgpl21Plus;
   };
 })
