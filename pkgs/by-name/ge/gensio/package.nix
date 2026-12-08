@@ -37,7 +37,13 @@ stdenv.mkDerivation (finalAttrs: {
   meta = {
     description = "General Stream I/O";
     homepage = "https://sourceforge.net/projects/ser2net/";
-    license = lib.licenses.gpl2;
+    license =
+      with lib.licenses;
+      AND [
+        lgpl21Only # library
+        gpl2Only # most tools
+        asl20 # gsound
+      ];
     maintainers = with lib.maintainers; [
       emantor
       sarcasticadmin
