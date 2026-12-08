@@ -35,7 +35,7 @@ buildGoModule (finalAttrs: {
     description = "Export smartctl statistics for Prometheus";
     mainProgram = "smartctl_exporter";
     homepage = "https://github.com/prometheus-community/smartctl_exporter";
-    license = lib.licenses.lgpl3;
+    license = lib.licenses.asl20;
     platforms = lib.platforms.linux;
     maintainers = with lib.maintainers; [
       hexa
