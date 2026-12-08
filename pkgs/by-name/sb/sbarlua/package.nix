@@ -25,7 +25,12 @@ lua55Packages.buildLuaPackage {
   meta = {
     description = "Lua API for SketchyBar";
     homepage = "https://github.com/FelixKratz/SbarLua/";
-    license = lib.licenses.gpl3;
+    license =
+      with lib.licenses;
+      AND [
+        gpl3Only
+        mit # bundled Lua, cJSON
+      ];
     maintainers = [
       lib.maintainers.khaneliman
       lib.maintainers.kaynetik
