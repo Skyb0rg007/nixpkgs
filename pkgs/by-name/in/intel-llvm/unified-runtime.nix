@@ -189,10 +189,8 @@ stdenv.mkDerivation (finalAttrs: {
       and SYCL support for heterogeneous computing across CPUs, GPUs, and FPGAs.
     '';
     homepage = "https://github.com/intel/llvm";
-    license = with lib.licenses; [
-      asl20
-      llvm-exception
-    ];
+    license = with lib.licenses; WITH asl20 llvm-exception;
+
     maintainers = with lib.maintainers; [ kilyanni ];
     platforms = [ "x86_64-linux" ];
   };

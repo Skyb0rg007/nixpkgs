@@ -391,11 +391,14 @@ stdenv.mkDerivation (finalAttrs: {
     '';
     homepage = "https://github.com/intel/llvm";
     mainProgram = "clang";
-    license = with lib.licenses; [
-      ncsa
-      asl20
-      llvm-exception
-    ];
+    license =
+      with lib.licenses;
+      AND [
+        ncsa
+        (WITH asl20 llvm-exception)
+        mit # vc-intrinsics
+      ];
+
     maintainers = with lib.maintainers; [ kilyanni ];
     platforms = [ "x86_64-linux" ];
   };
