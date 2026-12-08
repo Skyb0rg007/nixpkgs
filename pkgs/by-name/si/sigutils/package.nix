@@ -34,7 +34,12 @@ stdenv.mkDerivation {
   meta = {
     description = "Small signal processing utility library";
     homepage = "https://github.com/BatchDrake/sigutils";
-    license = lib.licenses.gpl3;
+    license =
+      with lib.licenses;
+      AND [
+        lgpl3Only
+        gpl2Plus # sigutils/coef.c (liir)
+      ];
     platforms = lib.platforms.all;
     maintainers = with lib.maintainers; [
       polygon
