@@ -67,14 +67,21 @@ stdenv.mkDerivation (finalAttrs: {
   meta = {
     description = "Pre-built GNU toolchain from ARM Cortex-M & Cortex-R processors";
     homepage = "https://developer.arm.com/open-source/gnu-toolchain/gnu-rm";
-    license = with lib.licenses; [
-      bsd2
-      gpl2
-      gpl3
-      lgpl21
-      lgpl3
-      mit
-    ];
+    license =
+      with lib.licenses;
+      AND [
+        gpl3Plus # GCC, binutils, GDB
+        (WITH gpl3Plus gccException31) # GCC runtime libraries
+        gpl2Plus
+        lgpl2Plus # libelf
+        lgpl21Plus # libiberty
+        lgpl3Plus # GMP, MPFR, MPC
+        bsd2 # libbacktrace
+        bsd3 # newlib
+        mit # expat, ISL
+        lib.licenses.zlib
+      ];
+
     maintainers = with lib.maintainers; [
       prusnak
       prtzl
