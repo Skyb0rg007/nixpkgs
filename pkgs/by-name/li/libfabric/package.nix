@@ -73,10 +73,12 @@ stdenv.mkDerivation (finalAttrs: {
   meta = {
     homepage = "https://ofiwg.github.io/libfabric/";
     description = "Open Fabric Interfaces";
-    license = with lib.licenses; [
-      gpl2
-      bsd2
-    ];
+    license =
+      with lib.licenses;
+      OR [
+        gpl2Only
+        bsd2
+      ];
     platforms = lib.platforms.all;
     maintainers = [ lib.maintainers.bzizou ];
     mainProgram = "fi_info";
