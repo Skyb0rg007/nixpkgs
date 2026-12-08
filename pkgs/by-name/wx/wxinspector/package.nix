@@ -39,7 +39,7 @@ stdenv.mkDerivation (finalAttrs: {
   meta = {
     description = "Runtime widget and layout inspector for wxWidgets applications";
     homepage = "https://github.com/Noisyfox/wxInspector";
-    license = lib.licenses.wxWindowsException31;
+    license = with lib.licenses; WITH lgpl2Plus wxWindowsException31;
     maintainers = [ ];
     platforms = lib.platforms.linux;
   };
