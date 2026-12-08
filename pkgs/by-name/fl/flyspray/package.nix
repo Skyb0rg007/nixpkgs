@@ -68,7 +68,15 @@ stdenv.mkDerivation (finalAttrs: {
   meta = {
     description = "Lightweight, web-based bug tracking system written in PHP for assisting with software development and project managements";
     homepage = "https://www.flyspray.org";
-    license = lib.licenses.lgpl21;
+    license =
+      with lib.licenses;
+      AND [
+        lgpl21Only
+        # Bundled code
+        gpl2Only # DokuWiki parser
+        lgpl21Plus # HTML Purifier
+        mit # Swift Mailer, Symfony, Guzzle
+      ];
     maintainers = with lib.maintainers; [ toastal ];
   };
 })
