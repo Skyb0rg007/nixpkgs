@@ -36,7 +36,16 @@ python3Packages.buildPythonApplication (finalAttrs: {
     description = "Tool for making eBooks from fanfiction web sites";
     mainProgram = "fanficfare";
     homepage = "https://github.com/JimmXinu/FanFicFare";
-    license = lib.licenses.gpl3;
+    license =
+      with lib.licenses;
+      AND [
+        asl20
+        gpl3Only # epubutils.py
+        # Vendored code
+        bsd3 # chromagnon
+        lgpl21Only # SuperFastHash.py
+        mit # six
+      ];
     platforms = lib.platforms.unix;
     maintainers = with lib.maintainers; [ dwarfmaster ];
   };
