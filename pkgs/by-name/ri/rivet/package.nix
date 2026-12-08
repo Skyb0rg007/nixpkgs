@@ -111,7 +111,12 @@ stdenv.mkDerivation rec {
 
   meta = {
     description = "Framework for comparison of experimental measurements from high-energy particle colliders to theory predictions";
-    license = lib.licenses.gpl3;
+    license =
+      with lib.licenses;
+      AND [
+        gpl3Only
+        mpl20 # bundled Eigen headers
+      ];
     homepage = "https://rivet.hepforge.org";
     platforms = lib.platforms.unix;
     maintainers = with lib.maintainers; [ veprbl ];
