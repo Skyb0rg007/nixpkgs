@@ -58,7 +58,13 @@ stdenv.mkDerivation (finalAttrs: {
     mainProgram = "sambamba";
     homepage = "https://lomereiter.github.io/sambamba/";
     maintainers = with lib.maintainers; [ jbedo ];
-    license = with lib.licenses; gpl2;
+    license =
+      with lib.licenses;
+      AND [
+        gpl2Plus
+        mit # BioD
+        boost # undead, msgpack-d
+      ];
     platforms = lib.platforms.x86_64;
   };
 })
