@@ -40,7 +40,12 @@ stdenv.mkDerivation {
 
   meta = {
     homepage = "https://gcc.gnu.org/";
-    license = lib.licenses.lgpl2;
+    license =
+      with lib.licenses;
+      AND [
+        lgpl2Plus
+        gpl2Plus # e.g. getopt.c, sha1.c, splay-tree.c, include/libiberty.h
+      ];
     description = "Collection of subroutines used by various GNU programs";
     maintainers = with lib.maintainers; [
       ericson2314
