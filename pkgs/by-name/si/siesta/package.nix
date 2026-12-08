@@ -104,7 +104,7 @@ stdenv.mkDerivation (finalAttrs: {
       and all-electron methods.
     '';
     homepage = "https://siesta-project.org/siesta/";
-    license = lib.licenses.gpl2;
+    license = lib.licenses.gpl3Only;
     platforms = [ "x86_64-linux" ];
     maintainers = [ lib.maintainers.costrouc ];
   };
