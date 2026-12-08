@@ -88,7 +88,13 @@ stdenv.mkDerivation (finalAttrs: {
     description = "High-performance theorem prover and SMT solver";
     mainProgram = "cvc4";
     homepage = "http://cvc4.cs.stanford.edu/web/";
-    license = lib.licenses.gpl3;
+    # GPL-3.0-or-later if built with -DENABLE_GPL=ON (CLN, readline)
+    license =
+      with lib.licenses;
+      AND [
+        bsd3
+        mit # MiniSat
+      ];
     platforms = lib.platforms.unix;
     maintainers = with lib.maintainers; [
       vbgl
