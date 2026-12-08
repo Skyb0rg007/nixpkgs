@@ -57,7 +57,12 @@ stdenv.mkDerivation (finalAttrs: {
     description = "Clear hidden mines from a minefield";
     mainProgram = "gnome-mines";
     teams = [ lib.teams.gnome ];
-    license = lib.licenses.gpl3;
+    license =
+      with lib.licenses;
+      AND [
+        gpl3Plus
+        lgpl3Plus # bundled libgnome-games-support
+      ];
     platforms = lib.platforms.unix;
   };
 })
