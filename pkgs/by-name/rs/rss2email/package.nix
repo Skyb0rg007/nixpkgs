@@ -73,7 +73,12 @@ python3Packages.buildPythonApplication (finalAttrs: {
   meta = {
     description = "Tool that converts RSS/Atom newsfeeds to email";
     homepage = "https://pypi.org/project/rss2email/";
-    license = lib.licenses.gpl2;
+    license =
+      with lib.licenses;
+      OR [
+        gpl2Only
+        gpl3Only
+      ];
     mainProgram = "r2e";
   };
   passthru.tests = {
