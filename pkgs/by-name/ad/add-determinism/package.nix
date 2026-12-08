@@ -1,7 +1,7 @@
 {
   lib,
   rustPlatform,
-  fetchFromGitHub,
+  fetchCrate,
   pkg-config,
   zlib,
   stdenv,
@@ -11,21 +11,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
   pname = "add-determinism";
   version = "0.7.3";
 
-  src = fetchFromGitHub {
-    owner = "keszybz";
-    repo = "add-determinism";
-    tag = "v${finalAttrs.version}";
-    hash = "sha256-Gg1tObrUtHDjw52g3jjJm5bD5ctxujWOolaCqV7+ZjQ=";
+  src = fetchCrate {
+    inherit (finalAttrs) pname version;
+    hash = "sha256-q61fZTIFDv2oOLsDlR7QiAAMFcT+wt1vTVyzlZFsHNE=";
   };
 
-  # this project has no Cargo.lock now
-  cargoLock = {
-    lockFile = ./Cargo.lock;
-  };
-
-  postPatch = ''
-    ln -s ${./Cargo.lock} Cargo.lock
-  '';
+  cargoHash = "sha256-1YbswU8Vr6U7C2fV6pGw8fFOSUFXvLq+ELriqmSSb28=";
 
   postInstall = ''
     ln -s add-det $out/bin/add-determinism
