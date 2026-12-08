@@ -42,7 +42,9 @@ stdenv.mkDerivation (finalAttrs: {
     description = "Fork of FLTK 1.3.0 with additional functionality";
     version = finalAttrs.version;
     homepage = "http://non.tuxfamily.org/";
-    license = lib.licenses.lgpl21;
+    license =
+      # with the FLTK exceptions
+      lib.licenses.lgpl2Plus;
     maintainers = with lib.maintainers; [
       magnetophon
       nico202
