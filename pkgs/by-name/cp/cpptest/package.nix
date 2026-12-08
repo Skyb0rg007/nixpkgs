@@ -17,7 +17,7 @@ stdenv.mkDerivation (finalAttrs: {
     homepage = "http://cpptest.sourceforge.net/";
     description = "Simple C++ unit testing framework";
     maintainers = with lib.maintainers; [ bosu ];
-    license = lib.licenses.lgpl3;
+    license = lib.licenses.lgpl2Plus;
     platforms = lib.platforms.all;
   };
 })
