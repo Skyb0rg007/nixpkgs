@@ -44,7 +44,13 @@ let
   meta = {
     description = "A WIP Smithay-based Wayland compositor, inspired by AwesomeWM and configured in Lua or Rust";
     homepage = "https://pinnacle-comp.github.io/pinnacle/";
-    license = lib.licenses.gpl3;
+    license =
+      with lib.licenses;
+      AND [
+        gpl3Plus
+        mpl20 # pinnacle-api, snowcap
+        ufl # Ubuntu fonts embedded by snowcap
+      ];
     mainProgram = "pinnacle";
     platforms = lib.platforms.linux;
     badPlatforms = [
@@ -54,8 +60,13 @@ let
     maintainers = with lib.maintainers; [ cassandracomar ];
   };
 
+  luaMeta = meta // {
+    license = lib.licenses.mpl20; # api/lua/LICENSE
+  };
+
   lua-client-api = lua54Packages.buildLuarocksPackage rec {
-    inherit meta version;
+    inherit version;
+    meta = luaMeta;
     pname = "pinnacle-client-api";
     src = pinnacle-src;
     sourceRoot = "${src.name}/api/lua";
