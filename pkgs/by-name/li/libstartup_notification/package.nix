@@ -36,7 +36,12 @@ stdenv.mkDerivation (finalAttrs: {
   meta = {
     homepage = "https://www.freedesktop.org/software/startup-notification";
     description = "Application startup notification and feedback library";
-    license = lib.licenses.lgpl2;
+    license =
+      with lib.licenses;
+      AND [
+        mit
+        lgpl2Plus # libsn/sn-util.c
+      ];
     pkgConfigModules = [ "libstartup-notification-1.0" ];
   };
 })
