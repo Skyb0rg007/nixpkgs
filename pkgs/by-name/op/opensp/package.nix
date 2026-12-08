@@ -83,7 +83,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   meta = {
     description = "Suite of SGML/XML processing tools";
-    license = lib.licenses.mit;
+    license = lib.licenses.x11;
     homepage = "https://openjade.sourceforge.net/";
     platforms = lib.platforms.unix;
     maintainers = [ ];
