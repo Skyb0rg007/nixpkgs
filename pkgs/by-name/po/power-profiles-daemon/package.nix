@@ -134,7 +134,7 @@ stdenv.mkDerivation (finalAttrs: {
     description = "Makes user-selected power profiles handling available over D-Bus";
     mainProgram = "powerprofilesctl";
     platforms = lib.platforms.linux;
-    license = lib.licenses.gpl3Plus;
+    license = lib.licenses.gpl3Only;
     maintainers = with lib.maintainers; [
       mvnetbiz
       picnoir
