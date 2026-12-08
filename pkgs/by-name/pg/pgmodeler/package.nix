@@ -93,7 +93,12 @@ stdenv.mkDerivation (finalAttrs: {
   meta = {
     description = "Database modeling tool for PostgreSQL";
     homepage = "https://pgmodeler.io/";
-    license = lib.licenses.gpl3;
+    license =
+      with lib.licenses;
+      AND [
+        gpl3Only
+        ofl # embedded Exo 2, Source Code Pro and Montserrat fonts
+      ];
     maintainers = [ lib.maintainers.esclear ];
     platforms = lib.platforms.unix;
   };
