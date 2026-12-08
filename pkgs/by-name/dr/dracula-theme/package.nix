@@ -48,7 +48,14 @@ stdenvNoCC.mkDerivation {
   meta = {
     description = "Dracula variant of the Ant theme";
     homepage = "https://github.com/dracula/gtk";
-    license = lib.licenses.gpl3;
+    license =
+      with lib.licenses;
+      AND [
+        gpl3Only
+        # QML derived from KDE
+        gpl2Plus # Plasma look-and-feel
+        lgpl2Plus # SDDM theme
+      ];
     platforms = lib.platforms.all;
     maintainers = with lib.maintainers; [ alexarice ];
   };
