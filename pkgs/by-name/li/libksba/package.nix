@@ -42,6 +42,11 @@ stdenv.mkDerivation (finalAttrs: {
     mainProgram = "ksba-config";
     platforms = lib.platforms.all;
     maintainers = [ ];
-    license = lib.licenses.lgpl3;
+    license =
+      with lib.licenses;
+      OR [
+        lgpl3Plus
+        gpl2Plus
+      ];
   };
 })
