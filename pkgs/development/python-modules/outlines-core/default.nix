@@ -1,7 +1,7 @@
 {
   lib,
   buildPythonPackage,
-  fetchFromGitHub,
+  fetchPypi,
 
   # nativeBuildInputs
   cargo,
@@ -38,25 +38,16 @@ buildPythonPackage (finalAttrs: {
   version = "0.2.14";
   pyproject = true;
 
-  src = fetchFromGitHub {
-    owner = "dottxt-ai";
-    repo = "outlines-core";
-    tag = finalAttrs.version;
-    hash = "sha256-XmXD2tWG2277bC318Bn9RqeEE7j9VdauvWnBmFS8Lsk=";
+  src = fetchPypi {
+    pname = "outlines_core";
+    inherit (finalAttrs) version;
+    hash = "sha256-ZICN7tFZHKMCn/ZDRs65dM1deAyRbqglBJUf6DUjA54=";
   };
 
-  cargoDeps = rustPlatform.importCargoLock {
-    lockFile = ./Cargo.lock;
+  cargoDeps = rustPlatform.fetchCargoVendor {
+    inherit (finalAttrs) pname version src;
+    hash = "sha256-EidubZN2bG5HCtAWb8wAFCyaVAEdl0ffvZt4EaQ/Sm4=";
   };
-
-  postPatch = ''
-    substituteInPlace Cargo.toml \
-      --replace-fail \
-        'version = "0.0.0"' \
-        'version = "${finalAttrs.version}"'
-
-    cp --no-preserve=mode ${./Cargo.lock} Cargo.lock
-  '';
 
   nativeBuildInputs = [
     cargo
@@ -120,7 +111,7 @@ buildPythonPackage (finalAttrs: {
   meta = {
     description = "Structured text generation (core)";
     homepage = "https://github.com/outlines-dev/outlines-core";
-    changelog = "https://github.com/dottxt-ai/outlines-core/releases/tag/${finalAttrs.src.tag}";
+    changelog = "https://github.com/dottxt-ai/outlines-core/releases/tag/${finalAttrs.version}";
     license = lib.licenses.asl20;
     maintainers = with lib.maintainers; [ danieldk ];
   };
