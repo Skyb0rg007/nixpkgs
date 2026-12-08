@@ -59,7 +59,7 @@ stdenv.mkDerivation (finalAttrs: {
       can use, in the form of M4 macro calls.
     '';
 
-    license = lib.licenses.gpl2Plus;
+    license = lib.licenses.gpl3Plus;
 
     platforms = lib.platforms.all;
   };
