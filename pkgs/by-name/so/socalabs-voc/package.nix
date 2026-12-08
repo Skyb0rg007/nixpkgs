@@ -144,7 +144,15 @@ stdenv.mkDerivation (finalAttrs: {
     homepage = "https://socalabs.com/synths/voc-vocal-synth/";
     mainProgram = "Voc";
     platforms = lib.platforms.linux;
-    license = [ lib.licenses.lgpl21 ] ++ lib.optional enableVST2 lib.licenses.unfree;
+    license = lib.licenses.AND (
+      with lib.licenses;
+      [
+        lgpl21Only
+        mit # voc.c
+        agpl3Only # JUCE 8
+      ]
+      ++ lib.optional enableVST2 unfree
+    );
     maintainers = [ lib.maintainers.l1npengtul ];
   };
 })
