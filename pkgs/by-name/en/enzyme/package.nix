@@ -44,9 +44,6 @@ llvmPackages.stdenv.mkDerivation rec {
     description = "High-performance automatic differentiation of LLVM and MLIR";
     maintainers = with lib.maintainers; [ kiranshila ];
     platforms = lib.platforms.all;
-    license = with lib.licenses; [
-      asl20
-      llvm-exception
-    ];
+    license = with lib.licenses; WITH asl20 llvm-exception;
   };
 }
