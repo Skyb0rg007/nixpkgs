@@ -79,11 +79,16 @@ stdenv.mkDerivation (finalAttrs: {
   meta = {
     description = "General Framework for Graph Optimization";
     homepage = "https://github.com/RainerKuemmerle/g2o";
-    license = with lib.licenses; [
-      bsd3
-      lgpl3
-      gpl3
-    ];
+    license =
+      with lib.licenses;
+      AND [
+        bsd2
+        bsd3 # ceres autodiff headers
+        lgpl21Plus # csparse_extension
+        lgpl3Plus # solver_csparse
+        gpl3Plus # g2o_viewer
+        x11 # bundled freeglut
+      ];
     maintainers = with lib.maintainers; [ lopsided98 ];
     platforms = lib.platforms.all;
     # fatal error: 'qglviewer.h' file not found
