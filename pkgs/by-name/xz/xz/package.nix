@@ -97,10 +97,12 @@ stdenv.mkDerivation (finalAttrs: {
       bzip2.
     '';
     maintainers = with lib.maintainers; [ andrewzah ];
-    license = with lib.licenses; [
-      gpl2Plus
-      lgpl21Plus
-    ];
+    license =
+      with lib.licenses;
+      AND [
+        bsd0
+        gpl2Plus # xzgrep, xzdiff, xzless, xzmore
+      ];
     platforms = lib.platforms.all;
     pkgConfigModules = [ "liblzma" ];
     identifiers.cpeParts = lib.meta.cpeFullVersionWithVendor "tukaani" finalAttrs.version;
