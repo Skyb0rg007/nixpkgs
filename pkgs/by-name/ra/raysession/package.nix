@@ -73,7 +73,14 @@ python3Packages.buildPythonApplication (finalAttrs: {
   meta = {
     homepage = "https://github.com/Houston4444/RaySession";
     description = "Session manager for Linux musical programs";
-    license = lib.licenses.gpl2;
+    license =
+      with lib.licenses;
+      AND [
+        gpl2Only
+        ufl # Ubuntu fonts compiled into resources_rc.py
+        asl20 # Roboto fonts in the installed patchbay themes
+        bitstreamVera # DejaVu Sans Mono in the installed patchbay themes
+      ];
     maintainers = with lib.maintainers; [ vojtechstep ];
     platforms = lib.platforms.linux;
     mainProgram = "raysession";
