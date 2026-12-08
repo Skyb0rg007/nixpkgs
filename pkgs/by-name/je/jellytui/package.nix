@@ -1,26 +1,22 @@
 {
   lib,
   rustPlatform,
-  fetchFromGitHub,
+  fetchCrate,
   pkg-config,
   mpv,
   openssl,
   makeWrapper,
 }:
-rustPlatform.buildRustPackage {
+rustPlatform.buildRustPackage (finalAttrs: {
   pname = "jellytui";
   version = "0.1.5";
 
-  src = fetchFromGitHub {
-    owner = "tyrantlink";
-    repo = "jellytui";
-    rev = "7b10490261672d750af2e3483b88f7daf017afb6";
-    hash = "sha256-cMSZDSN2qnTeKL3ZcNVRtS45Xa1kEcps9WpWuWruX/0=";
+  src = fetchCrate {
+    inherit (finalAttrs) pname version;
+    hash = "sha256-/+wotzDBuD82PEY2sqqOfzGD1tYuEPF3lys++VDOOM4=";
   };
 
-  cargoLock = {
-    lockFile = ./Cargo.lock;
-  };
+  cargoHash = "sha256-BuXscB+bFm+Q+h+QPNs9rvsdx2MTV/6obxE8CIRks78=";
 
   nativeBuildInputs = [
     pkg-config
@@ -31,10 +27,6 @@ rustPlatform.buildRustPackage {
     openssl
     mpv
   ];
-
-  postPatch = ''
-    ln -s ${./Cargo.lock} Cargo.lock
-  '';
 
   postInstall = ''
     wrapProgram $out/bin/jellytui \
@@ -48,4 +40,4 @@ rustPlatform.buildRustPackage {
     maintainers = with lib.maintainers; [ yanek ];
     mainProgram = "jellytui";
   };
-}
+})
