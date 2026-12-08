@@ -212,10 +212,16 @@ stdenv.mkDerivation (finalAttrs: {
     description = "Clang-based C++ interoperability library (${backend} backend)";
     homepage = "https://github.com/compiler-research/CppInterOp";
     changelog = "https://github.com/compiler-research/CppInterOp/releases/tag/v${finalAttrs.version}";
-    license = with lib.licenses; [
-      asl20
-      llvm-exception
-    ];
+    license =
+      with lib.licenses;
+      AND [
+        (WITH asl20 llvm-exception)
+        # Files derived from cling
+        (OR [
+          ncsa
+          lgpl21Only
+        ])
+      ];
     maintainers = with lib.maintainers; [ thomasjm ];
     platforms = lib.platforms.unix;
   };
