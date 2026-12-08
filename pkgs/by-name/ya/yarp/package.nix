@@ -43,7 +43,12 @@ stdenv.mkDerivation (finalAttrs: {
   meta = {
     description = "Yet Another Robot Platform";
     homepage = "http://yarp.it";
-    license = lib.licenses.lgpl21;
+    license =
+      with lib.licenses;
+      AND [
+        bsd3
+        lgpl21Plus # e.g. yarprobotinterface, yarpmanager-console, some devices
+      ];
     platforms = lib.platforms.linux;
     maintainers = [ lib.maintainers.nico202 ];
   };
