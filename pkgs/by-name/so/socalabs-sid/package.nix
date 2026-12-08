@@ -165,7 +165,15 @@ stdenv.mkDerivation {
     homepage = "https://socalabs.com/synths/commodore-64-sid/";
     mainProgram = "SID";
     platforms = lib.platforms.linux;
-    license = [ lib.licenses.gpl3 ] ++ lib.optional enableVST2 lib.licenses.unfree;
+    license = lib.licenses.AND (
+      with lib.licenses;
+      [
+        gpl3Only
+        gpl2Plus # reSID
+        agpl3Only # JUCE 8
+      ]
+      ++ lib.optional enableVST2 unfree
+    );
     maintainers = [ lib.maintainers.l1npengtul ];
   };
 }
