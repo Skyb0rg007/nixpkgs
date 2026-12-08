@@ -47,7 +47,7 @@ stdenv.mkDerivation (finalAttrs: {
     description = "AVS encoder and decoder";
     mainProgram = "xavs";
     homepage = "https://xavs.sourceforge.net/";
-    license = lib.licenses.lgpl2;
+    license = lib.licenses.gpl2Plus;
     platforms = lib.platforms.unix;
     maintainers = [ ];
   };
