@@ -35,7 +35,7 @@ let
     meta = {
       description = "A library for Manga OCR";
       homepage = "https://github.com/ripose-jp/libmocr";
-      license = lib.licenses.gpl2;
+      license = lib.licenses.lgpl3Only;
       platforms = lib.platforms.linux;
     };
   };
