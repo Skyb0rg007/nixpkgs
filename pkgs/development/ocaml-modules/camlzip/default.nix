@@ -90,10 +90,7 @@ stdenv.mkDerivation {
       ZIP and GZIP format, as well as to Java JAR files.  It provides functions
       for reading from and writing to compressed files in these formats.
     '';
-    license = with lib.licenses; [
-      lgpl21Plus
-      ocamlLgplLinkingException
-    ];
+    license = with lib.licenses; WITH lgpl21Plus ocamlLgplLinkingException;
     inherit (ocaml.meta) platforms;
   };
 }
