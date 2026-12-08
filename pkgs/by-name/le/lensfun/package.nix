@@ -109,7 +109,12 @@ stdenv.mkDerivation {
       flokli
       paperdigits
     ];
-    license = lib.licenses.lgpl3;
+    license =
+      with lib.licenses;
+      AND [
+        lgpl3Only # library
+        cc-by-sa-30 # lens database
+      ];
     description = "Opensource database of photographic lenses and their characteristics";
     homepage = "https://lensfun.github.io";
   };
