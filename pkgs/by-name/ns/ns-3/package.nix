@@ -161,7 +161,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   meta = {
     homepage = "http://www.nsnam.org";
-    license = lib.licenses.gpl3;
+    license = lib.licenses.gpl2Only;
     description = "Discrete time event network simulator";
     platforms = with lib.platforms; unix;
     maintainers = with lib.maintainers; [
