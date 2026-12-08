@@ -27,11 +27,12 @@ stdenv.mkDerivation (finalAttrs: {
   meta = {
     description = "NFS client library";
     homepage = "https://github.com/sahlberg/libnfs";
-    license = with lib.licenses; [
-      lgpl2
-      bsd2
-      gpl3
-    ];
+    license =
+      with lib.licenses;
+      AND [
+        lgpl21Plus
+        bsd2WithViews # .x protocol files
+      ];
     maintainers = with lib.maintainers; [ peterhoeg ];
     platforms = lib.platforms.unix;
   };
