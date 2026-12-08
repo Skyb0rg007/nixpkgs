@@ -66,10 +66,13 @@ stdenv.mkDerivation (finalAttrs: {
     description = "Library and program to extract, create, and modify WIM files";
     platforms = lib.platforms.unix;
     maintainers = [ ];
-    license = with lib.licenses; [
-      gpl3
-      lgpl3
-      mit
-    ];
+    license =
+      with lib.licenses;
+      AND [
+        # libwim is also available under LGPL-2.1-or-later, but not when
+        # linked with libntfs-3g, as it is here
+        gpl3Plus
+        mit
+      ];
   };
 })
