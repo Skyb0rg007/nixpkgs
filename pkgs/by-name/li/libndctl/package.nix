@@ -79,7 +79,15 @@ stdenv.mkDerivation (finalAttrs: {
   meta = {
     description = "Tools for managing the Linux Non-Volatile Memory Device sub-system";
     homepage = "https://github.com/pmem/ndctl";
-    license = lib.licenses.lgpl21;
+    license =
+      with lib.licenses;
+      AND [
+        lgpl21Only # libraries
+        gpl2Only # ndctl, daxctl, cxl
+        # CCAN helpers
+        cc0
+        mit
+      ];
     maintainers = with lib.maintainers; [ thoughtpolice ];
     platforms = lib.platforms.linux;
   };
