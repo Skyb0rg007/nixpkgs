@@ -96,11 +96,15 @@ stdenv.mkDerivation (finalAttrs: {
   meta = {
     description = "Standalone AMDGPU code generation library for triton";
     homepage = "https://github.com/triton-lang/triton";
-    license = with lib.licenses; [
-      mit
-      asl20
-      llvm-exception
-    ];
+    license =
+      with lib.licenses;
+      AND [
+        mit
+        # Statically linked LLVM
+        ncsa
+        (WITH asl20 llvm-exception)
+      ];
+
     platforms = lib.platforms.linux;
     maintainers = with lib.maintainers; [ GaetanLepage ];
   };
