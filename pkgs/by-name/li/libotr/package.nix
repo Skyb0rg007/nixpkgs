@@ -32,7 +32,12 @@ stdenv.mkDerivation (finalAttrs: {
 
   meta = {
     homepage = "http://www.cypherpunks.ca/otr/";
-    license = lib.licenses.lgpl21;
+    license =
+      with lib.licenses;
+      AND [
+        lgpl21Only # library
+        gpl2Only # toolkit
+      ];
     description = "Library for Off-The-Record Messaging";
     platforms = lib.platforms.unix;
   };
