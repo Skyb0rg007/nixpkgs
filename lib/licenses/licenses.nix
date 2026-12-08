@@ -557,7 +557,13 @@ lib.mapAttrs mkLicense (
       spdxId = "ECL-2.0";
     };
 
+    ecosException20 = {
+      spdxId = "eCos-exception-2.0";
+      fullName = "eCos exception 2.0";
+    };
+
     efl10 = {
+
       spdxId = "EFL-1.0";
       fullName = "Eiffel Forum License v1.0";
     };
