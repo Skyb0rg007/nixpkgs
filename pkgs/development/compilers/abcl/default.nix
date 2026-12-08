@@ -63,10 +63,13 @@ stdenv.mkDerivation (finalAttrs: {
   meta = {
     description = "JVM-based Common Lisp implementation";
     homepage = "https://common-lisp.net/project/armedbear/";
-    license = with lib.licenses; [
-      gpl2
-      classpathException20
-    ];
+    license =
+      with lib.licenses;
+      AND [
+        (WITH gpl2Plus classpathException20)
+        mit # bundled ASDF
+      ];
+
     mainProgram = "abcl";
     teams = [ lib.teams.lisp ];
     platforms = lib.platforms.darwin ++ lib.platforms.linux;
