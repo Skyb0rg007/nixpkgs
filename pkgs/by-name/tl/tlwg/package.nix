@@ -28,12 +28,14 @@ stdenv.mkDerivation (finalAttrs: {
   meta = {
     description = "Collection of Thai scalable fonts available under free licenses";
     homepage = "https://linux.thai.net/projects/fonts-tlwg";
-    license = with lib.licenses; [
-      gpl2
-      publicDomain
-      lppl13c
-      free
-    ];
+    license =
+      with lib.licenses;
+      AND [
+        (WITH gpl2Plus fontException)
+        bitstreamVera # Waree
+        publicDomain # TLWG changes to Waree
+        lppl13c # LaTeX support
+      ];
     maintainers = [ lib.maintainers.yrashk ];
   };
 })
