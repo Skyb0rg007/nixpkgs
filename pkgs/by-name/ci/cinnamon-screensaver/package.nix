@@ -92,10 +92,12 @@ stdenv.mkDerivation (finalAttrs: {
   meta = {
     homepage = "https://github.com/linuxmint/cinnamon-screensaver";
     description = "Cinnamon screen locker and screensaver program";
-    license = [
-      lib.licenses.gpl2
-      lib.licenses.lgpl2
-    ];
+    license =
+      with lib.licenses;
+      AND [
+        gpl2Plus
+        mit # setuid.c, subprocs.c (from xscreensaver)
+      ];
     platforms = lib.platforms.linux;
     teams = [ lib.teams.cinnamon ];
   };
