@@ -81,7 +81,12 @@ stdenv.mkDerivation {
       wulfsta
       broke
     ];
-    license = lib.licenses.lgpl21;
+    license =
+      with lib.licenses;
+      AND [
+        lgpl21Plus # ElmerSolver library, matc, fhutiter
+        gpl2Plus # ElmerGUI, ElmerGrid, most solver modules
+      ];
   };
 
 }
