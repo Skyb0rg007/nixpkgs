@@ -71,7 +71,12 @@ stdenv.mkDerivation (finalAttrs: {
     homepage = "http://sipp.sf.net";
     description = "SIPp testing tool";
     mainProgram = "sipp";
-    license = lib.licenses.gpl3;
+    license =
+      with lib.licenses;
+      AND [
+        gpl2Plus
+        bsd3 # send_packets.c
+      ];
     platforms = lib.platforms.unix;
   };
 })
