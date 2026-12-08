@@ -1805,6 +1805,11 @@ lib.mapAttrs mkLicense (
       fullName = "X11 no permit persons clause";
     };
 
+    x11vncOpenSSLException = {
+      spdxId = "x11vnc-openssl-exception";
+      fullName = "x11vnc OpenSSL Exception";
+    };
+
     xerox = {
       spdxId = "Xerox";
       fullName = "Xerox License";
