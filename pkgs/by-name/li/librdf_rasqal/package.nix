@@ -43,10 +43,13 @@ stdenv.mkDerivation (finalAttrs: {
   meta = {
     description = "Library that handles Resource Description Framework (RDF)";
     homepage = "https://librdf.org/rasqal";
-    license = with lib.licenses; [
-      lgpl21
-      asl20
-    ];
+    license =
+      with lib.licenses;
+      OR [
+        lgpl21Plus
+        gpl2Plus
+        asl20
+      ];
     maintainers = [ ];
     platforms = lib.platforms.unix;
     pkgConfigModules = [ "rasqal" ];
