@@ -31,7 +31,12 @@ python3Packages.buildPythonApplication (finalAttrs: {
     description = "GOG Downloading module for Heroic Games Launcher";
     mainProgram = "gogdl";
     homepage = "https://github.com/Heroic-Games-Launcher/heroic-gogdl";
-    license = lib.licenses.gpl3;
+    license =
+      with lib.licenses;
+      AND [
+        gpl3Only
+        asl20 # xdelta3 in the gogdl_xdelta3 extension
+      ];
     maintainers = [ ];
   };
 })
