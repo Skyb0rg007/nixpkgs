@@ -78,13 +78,14 @@ stdenv.mkDerivation (finalAttrs: {
 
   meta = {
     description = "Bitmapped character-art-friendly Unicode fonts";
-    # Basically GPL2+ with font exception — because of the Unifont-augmented
-    # version. The reduced version is public domain.
-    license = with lib.licenses; [
-      gpl2Plus
-      fontException
-      ofl
-    ];
+    license =
+      with lib.licenses;
+      AND [
+        # unscii-16-full, which incorporates glyphs from GNU Unifont
+        (WITH gpl2Plus fontException)
+        # All other variants
+        publicDomain
+      ];
     maintainers = [ lib.maintainers.raskin ];
     homepage = "http://viznut.fi/unscii/";
   };
