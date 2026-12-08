@@ -129,7 +129,16 @@ stdenv.mkDerivation (finalAttrs: {
     homepage = "https://socalabs.com/synths/rp2a03/";
     mainProgram = "RP2A03";
     platforms = lib.platforms.linux;
-    license = [ lib.licenses.lgpl21 ] ++ lib.optional enableVST2 lib.licenses.unfree;
+    license = lib.licenses.AND (
+      with lib.licenses;
+      [
+        lgpl21Only
+        lgpl21Plus # Nes_Snd_Emu
+        agpl3Only # JUCE 8
+        bsd3 # Gin
+      ]
+      ++ lib.optional enableVST2 unfree
+    );
     maintainers = [ lib.maintainers.l1npengtul ];
   };
 })
