@@ -114,7 +114,15 @@ stdenv.mkDerivation {
       combination of screen and a text-based IRC client such
       as WeeChat, but graphical (based on Qt/KF).
     '';
-    license = lib.licenses.gpl3;
+    license =
+      with lib.licenses;
+      AND [
+        (OR [
+          gpl2Only
+          gpl3Only
+        ])
+        lgpl3Plus # bundled Breeze icons
+      ];
     maintainers = with lib.maintainers; [ ninelore ];
     mainProgram =
       if monolithic then
