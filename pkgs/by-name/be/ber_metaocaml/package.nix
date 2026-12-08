@@ -88,11 +88,14 @@ stdenv.mkDerivation rec {
   meta = {
     description = "Multi-Stage Programming extension for OCaml";
     homepage = "https://okmij.org/ftp/ML/MetaOCaml.html";
-    license = with lib.licenses; [
-      # compiler
-      qpl # library
-      lgpl2
-    ];
+    license =
+      with lib.licenses;
+      AND [
+        # OCaml
+        (WITH lgpl21Only ocamlLgplLinkingException)
+        # metaocamlmktop
+        qpl
+      ];
     maintainers = with lib.maintainers; [ thoughtpolice ];
 
     branch = baseOcamlBranch;
