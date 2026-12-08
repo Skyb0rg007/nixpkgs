@@ -63,7 +63,13 @@ stdenv.mkDerivation {
   meta = {
     description = "Suite of tools for connecting to PalmOS handheld devices";
     homepage = "https://github.com/desrod/pilot-link";
-    license = lib.licenses.gpl2;
+    license =
+      with lib.licenses;
+      AND [
+        gpl2Plus # utilities
+        lgpl2Plus # libraries
+        gpl2Only # libpisock/contact.c
+      ];
     maintainers = with lib.maintainers; [ PapayaJackal ];
   };
 }
