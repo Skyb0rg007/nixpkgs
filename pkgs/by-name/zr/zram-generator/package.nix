@@ -1,7 +1,7 @@
 {
   lib,
   stdenv,
-  fetchFromGitHub,
+  fetchCrate,
   rustPlatform,
   pkg-config,
   bash,
@@ -9,25 +9,23 @@
   systemd,
   kmod,
   nixosTests,
+  nix-update-script,
 }:
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "zram-generator";
   version = "1.2.1";
 
-  src = fetchFromGitHub {
-    owner = "systemd";
-    repo = "zram-generator";
-    rev = "v${finalAttrs.version}";
-    hash = "sha256-aGBvvjGKZ5biruwmJ0ITakqPhTWs9hspRIE9QirqstA=";
+  src = fetchCrate {
+    inherit (finalAttrs) pname version;
+    hash = "sha256-T2F+pj9N4qMj3U4D23uuleWfZp/6wGYB9vfW6VJbkhc=";
   };
 
-  # RFE: Include Cargo.lock in sources
+  # The git repository has no Cargo.lock, but the published crate does.
   # https://github.com/systemd/zram-generator/issues/65
-  cargoLock.lockFile = ./Cargo.lock;
+  cargoHash = "sha256-jL25c+KKDiu61xQXr9kPsn0cKuYOpUL30rvGVoCSVVs=";
 
   postPatch = ''
-    cp ${./Cargo.lock} Cargo.lock
     substituteInPlace Makefile \
       --replace-fail 'target/$(BUILDTYPE)' 'target/${stdenv.hostPlatform.rust.rustcTargetSpec}/$(BUILDTYPE)'
     substituteInPlace src/generator.rs \
@@ -68,7 +66,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     tests = {
       inherit (nixosTests) zram-generator;
     };
-    updateScript = ./update.sh;
+    updateScript = nix-update-script { };
   };
 
   meta = {
