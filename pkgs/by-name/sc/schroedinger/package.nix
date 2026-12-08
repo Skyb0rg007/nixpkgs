@@ -48,11 +48,14 @@ stdenv.mkDerivation (finalAttrs: {
     description = "Implementation of the Dirac video codec in ANSI C";
     homepage = "https://sourceforge.net/projects/schrodinger/";
     maintainers = [ ];
-    license = [
-      lib.licenses.mpl11
-      lib.licenses.lgpl2
-      lib.licenses.mit
-    ];
+    license =
+      with lib.licenses;
+      OR [
+        mpl11
+        lgpl2Only
+        gpl2Only
+        mit
+      ];
     platforms = lib.platforms.unix;
   };
 })
