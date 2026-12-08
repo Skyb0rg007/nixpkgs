@@ -36,7 +36,7 @@ stdenv.mkDerivation (finalAttrs: {
     description = "XML parser for jabber";
 
     homepage = "https://github.com/timothytylee/iksemel-1.4";
-    license = lib.licenses.gpl2;
+    license = lib.licenses.lgpl21Only;
     platforms = lib.platforms.linux;
   };
 })
