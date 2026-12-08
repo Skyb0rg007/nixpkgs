@@ -53,6 +53,11 @@ stdenv.mkDerivation rec {
     description = "Hebrew spell checker";
     homepage = "http://hspell.ivrix.org.il/";
     platforms = lib.platforms.all;
-    license = lib.licenses.gpl2;
+    license =
+      with lib.licenses;
+      AND [
+        agpl3Only
+        tcltk # tclHash.c
+      ];
   };
 }
