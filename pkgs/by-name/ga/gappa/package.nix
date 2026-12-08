@@ -64,10 +64,12 @@ stdenv.mkDerivation (finalAttrs: {
     homepage = "https://gappa.gitlabpages.inria.fr/";
     description = "Verifying and formally proving properties on numerical programs dealing with floating-point or fixed-point arithmetic";
     mainProgram = "gappa";
-    license = with lib.licenses; [
-      cecill21
-      gpl3
-    ];
+    license =
+      with lib.licenses;
+      OR [
+        cecill21
+        gpl3Only
+      ];
     maintainers = with lib.maintainers; [ vbgl ];
     platforms = lib.platforms.all;
   };
