@@ -1,6 +1,6 @@
 {
   lib,
-  fetchFromGitHub,
+  fetchCrate,
   nix-update-script,
   rustPlatform,
   versionCheckHook,
@@ -10,18 +10,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
   version = "0.11.4";
   __structuredAttrs = true;
 
-  src = fetchFromGitHub {
-    owner = "jedisct1";
-    repo = "witx-codegen";
-    tag = finalAttrs.version;
-    hash = "sha256-/Zi7iQ2NSy0eGLyAQBp/PiKQEAp33OSW9MkXawQuLMA=";
+  src = fetchCrate {
+    inherit (finalAttrs) pname version;
+    hash = "sha256-LnR8TnrM7GafUQoXSZIn4ac3o0rg4SRT7LUAwJn8s+M=";
   };
 
-  # Upstream does not provide a Cargo.lock file
-  cargoLock.lockFile = ./Cargo.lock;
-  postPatch = ''
-    ln -s ${./Cargo.lock} Cargo.lock
-  '';
+  cargoHash = "sha256-AxP2jh/qfWDFn0YmW/XgCmZwnRaEsxwAzR54pRE+emA=";
 
   doInstallCheck = true;
   nativeInstallCheckInputs = [ versionCheckHook ];
