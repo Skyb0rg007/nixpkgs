@@ -58,7 +58,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
       * No database, no programming, no maintenance required
       * Compatible with virtually every webhost on this planet
     '';
-    license = lib.licenses.gpl3;
+    license = lib.licenses.agpl3Plus;
     platforms = lib.platforms.all;
     mainProgram = "hyper8";
     maintainers = with lib.maintainers; [
