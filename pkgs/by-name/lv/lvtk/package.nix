@@ -47,7 +47,7 @@ stdenv.mkDerivation (finalAttrs: {
   meta = {
     description = "Set C++ wrappers around the LV2 C API";
     homepage = "https://lvtk.org/";
-    license = lib.licenses.gpl3;
+    license = lib.licenses.isc;
     maintainers = with lib.maintainers; [ bot-wxt1221 ];
     platforms = lib.platforms.unix;
     badPlatforms = [
