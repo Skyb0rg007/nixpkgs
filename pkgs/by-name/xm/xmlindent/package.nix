@@ -24,7 +24,7 @@ stdenv.mkDerivation (finalAttrs: {
     description = "XML stream reformatter";
     mainProgram = "xmlindent";
     homepage = "https://xmlindent.sourceforge.net/";
-    license = lib.licenses.gpl3;
+    license = lib.licenses.gpl2Plus;
     platforms = lib.platforms.linux;
     maintainers = [ ];
   };
