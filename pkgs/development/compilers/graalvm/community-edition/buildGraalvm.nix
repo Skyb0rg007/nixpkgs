@@ -274,12 +274,14 @@ let
           {
             homepage = "https://www.graalvm.org/";
             description = "High-Performance Polyglot VM";
-            license = with lib.licenses; [
-              upl
-              gpl2
-              classpathException20
-              bsd3
-            ];
+            license =
+              with lib.licenses;
+              AND [
+                (WITH gpl2Only classpathException20)
+                upl
+                bsd3
+              ];
+
             sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
             mainProgram = "java";
             teams = [ lib.teams.graalvm-ce ];
