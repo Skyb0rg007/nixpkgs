@@ -69,7 +69,14 @@ stdenv.mkDerivation (finalAttrs: {
     homepage = "https://github.com/dhewm/dhewm3";
     description = "Doom 3 port to SDL";
     mainProgram = "dhewm3";
-    license = lib.licenses.gpl3;
+    license =
+      with lib.licenses;
+      AND [
+        gpl3Plus
+        # Bundled code
+        mit # Dear ImGui, miniz, stb
+        lib.licenses.zlib # minizip
+      ];
     maintainers = [ ];
     platforms = with lib.platforms; linux;
   };
