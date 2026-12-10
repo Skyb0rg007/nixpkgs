@@ -26,6 +26,14 @@ stdenv.mkDerivation (finalAttrs: {
     })
   ];
 
+  # src/CMakeLists.txt adds -fuse-ld=gold whenever ld.gold is on PATH, which
+  # binutils provides. Gold is deprecated and being removed from binutils, so
+  # use the default linker. https://github.com/NixOS/nixpkgs/issues/450815
+  postPatch = ''
+    substituteInPlace src/CMakeLists.txt \
+      --replace-fail 'find_program(GOLD_LINKER "ld.gold")' 'set(GOLD_LINKER GOLD_LINKER-NOTFOUND)'
+  '';
+
   nativeBuildInputs = [
     cmake
     qt6.wrapQtAppsHook
