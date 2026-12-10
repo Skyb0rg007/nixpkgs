@@ -70,6 +70,10 @@ stdenv.mkDerivation (finalAttrs: {
     "-DDATA_DIR_PREFIXES=$out/share"
     "-DImageMagick_convert_EXECUTABLE=${imagemagick.out}/bin/convert"
     "-DImageMagick_mogrify_EXECUTABLE=${imagemagick.out}/bin/mogrify"
+    # USE_LDGOLD defaults to SET_OPTIMIZATION_FLAGS (ON) and adds -fuse-ld=gold
+    # when binutils provides it. Gold is deprecated and being removed from
+    # binutils. https://github.com/NixOS/nixpkgs/issues/450815
+    (lib.cmakeBool "USE_LDGOLD" false)
   ];
 
   dontWrapQtApps = true;
