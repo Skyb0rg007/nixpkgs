@@ -150,6 +150,10 @@ stdenv.mkDerivation (finalAttrs: {
       "-DWITH_ZLIB=system"
       "-DWITH_PROTOBUF=system"
       "-DHAVE_PYTHON=1"
+      # Upstream enables USE_LD_GOLD by default on x86_64 and then silently
+      # links with ld.gold from binutils. Gold is deprecated and being removed
+      # from binutils. https://github.com/NixOS/nixpkgs/issues/450815
+      "-DUSE_LD_GOLD=OFF"
     )
   '';
 
