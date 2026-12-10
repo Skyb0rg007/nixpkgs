@@ -17,20 +17,14 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "holo-cli";
-  version = "0.5.0-unstable-2026-03-15";
+  version = "0.5.0-unstable-2026-04-06";
 
   src = fetchFromGitHub {
     owner = "holo-routing";
     repo = "holo-cli";
-    rev = "36fdc13323e384c086da8663f0d510b238fb6e4f";
-    hash = "sha256-5Nvyh9gznMsutu3wHR6gwgKkIm115hbx4R6D/Gm1Rug=";
+    rev = "dc7ed8ef8d849e6d59cc910d3315fa8bf613dcfb";
+    hash = "sha256-foLMVgWgz1jJTpc6DHdd/u9bzlrmqZmYwXlSFo3yV78=";
   };
-
-  cargoPatches = [
-    # cargo lock is outdated
-    # https://github.com/holo-routing/holo-cli/pull/31
-    ./update-cargo-lock.patch
-  ];
 
   cargoHash = "sha256-77aUfXcnVQLVEKQuUdBZ4k5/3rOoe9PvGC0AlJS0UJc=";
 
