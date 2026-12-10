@@ -1,8 +1,8 @@
 diff --git a/src-script/pack-apack-win-linux.js b/src-script/pack-apack-win-linux.js
-index 7eaaedc1..35b41431 100644
+index 3d26df8..7a0020e 100644
 --- a/src-script/pack-apack-win-linux.js
 +++ b/src-script/pack-apack-win-linux.js
-@@ -6,13 +6,13 @@ exports.default = async function (context) {
+@@ -6,16 +6,16 @@ exports.default = async function (context) {
      context.electronPlatformName === 'win32' ||
      context.electronPlatformName === 'linux'
    ) {
@@ -17,15 +17,18 @@ index 7eaaedc1..35b41431 100644
 +      context.appOutDir,
        path.resolve(context.outDir, '../apack.json'),
        path.resolve(context.outDir, '../src/assets/zap.png'),
+       // SKILL.md tells an agent that .zap files are edited with zap-cli. The
+       // SDK collects these from the packages it ships.
+       path.resolve(context.outDir, '../SKILL.md'),
 -      context.appOutDir
      ])
      console.log('Files copied successfully.')
    }
 diff --git a/src-script/script-util.js b/src-script/script-util.js
-index 1897c2b8..ed6bba12 100644
+index 8c5dc89..88b5645 100644
 --- a/src-script/script-util.js
 +++ b/src-script/script-util.js
-@@ -181,11 +181,9 @@ async function rebuildBackendIfNeeded() {
+@@ -234,11 +234,9 @@ async function rebuildBackendIfNeeded() {
    return scriptUtil
      .executeCmd({}, 'npx', ['tsc', '--build', './tsconfig.json'])
      .then(() =>

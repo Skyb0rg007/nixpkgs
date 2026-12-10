@@ -9,27 +9,21 @@
 
 buildNpmPackage rec {
   pname = "zap-chip";
-  version = "2026.05.21";
+  version = "2026.11.20";
 
   src = fetchFromGitHub {
     owner = "project-chip";
     repo = "zap";
     rev = "v${version}";
-    hash = "sha256-rX8WTaQQbVWlabMEvv5SCalxy0XmB5jFpCk1uQCbunM=";
+    hash = "sha256-kTKZ1S+Ar4Zf4K5uMLhREzWvAXtkMA8NE0qS51rc4rY=";
   };
 
-  npmDepsHash = "sha256-R95ljHvKPGyJh3tlWI1feo9HVE7abPLVLzScqReJBPw=";
+  npmDepsHash = "sha256-Axo6Xv8Ff/yuB80kHwGRz+3t+xXxljgk1tYMkPx5sJk=";
 
   env.ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
   env.CYPRESS_INSTALL_BINARY = "0";
 
   patches = [
-    # The release's package-lock.json file is not universal. It misses
-    # architecture-related packages, caused by an NPM bug. Add these to the
-    # lock otherwise `npm ci` complains.
-    # Regenerate the patch by `npm install --package-lock-only`
-    # https://github.com/npm/cli/issues/8805
-    ./universal-npm-lock.patch
     # the build system creates a file `.version.json` from a git command
     # as we don't build from a git repo, we create the file manually in postPatch
     # and this patch disables the logic running git
