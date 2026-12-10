@@ -21,19 +21,15 @@ let
     }:
     buildNpmPackage (finalAttrs: {
       pname = name;
-      version = "2026.6.1";
+      version = "2026.11.0";
       nodejs = nodejs_24;
 
       src = fetchFromGitHub {
         owner = "bitwarden";
         repo = "directory-connector";
         tag = "v${finalAttrs.version}";
-        hash = "sha256-4u1RwZfjjdwK8mPb7jV4Vg22CqjcHBwX+CXdQDHCVFw=";
+        hash = "sha256-45hQxQHkMPlVa4FkR9USpuL3ShQXcHvuZ3OVo6i9DyA=";
       };
-
-      patches = [
-        ./lockfile-add-resolved.patch
-      ];
 
       postPatch = ''
         substituteInPlace package.json \
@@ -45,7 +41,7 @@ let
       '';
 
       npmDepsFetcherVersion = 2;
-      npmDepsHash = "sha256-1Yu/drKTE6GgFetnJpQSOiTHCUK2XN3KGFGEXeu5vKA=";
+      npmDepsHash = "sha256-j09yDTZRw+h+NTOeD0wPl+S6fHPc2AnPYmDAwsJSZ64=";
 
       cargoRoot = "native";
       cargoDeps = rustPlatform.fetchCargoVendor {
