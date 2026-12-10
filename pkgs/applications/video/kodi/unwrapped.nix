@@ -447,6 +447,12 @@ stdenv.mkDerivation (
       # LibreElec (minimal distro for kodi) uses the equivalent to this.
       "-DGIT_VERSION=${finalAttrs.version}-${finalAttrs.kodiReleaseName}"
       "-DENABLE_EVENTCLIENTS=ON"
+      # Upstream defaults ENABLE_GOLD=ON and silently picks ld.gold when it is
+      # on PATH (cmake/scripts/linux/Linkers.txt, cmake/modules/buildtools/LDGOLD.cmake).
+      # Gold is deprecated and being removed from binutils, so use the default
+      # linker.
+      # https://github.com/NixOS/nixpkgs/issues/450815
+      "-DENABLE_GOLD=OFF"
       "-DENABLE_INTERNAL_CROSSGUID=OFF"
       "-DENABLE_INTERNAL_RapidJSON=OFF"
       "-DENABLE_OPTICAL=${if opticalSupport then "ON" else "OFF"}"
