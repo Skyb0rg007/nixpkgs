@@ -39,6 +39,12 @@ stdenv.mkDerivation {
     makeWrapper
   ];
 
+  # SET_OPTIMIZATION_FLAGS (on by default) makes USE_LD default to "best",
+  # which probes mold, lld, then ld.gold and silently picks gold from binutils.
+  # Gold is deprecated and being removed from binutils.
+  # https://github.com/NixOS/nixpkgs/issues/450815
+  cmakeFlags = [ (lib.cmakeFeature "USE_LD" "default") ];
+
   strictDeps = true;
 
   # we need unar to for multi-archive extraction
