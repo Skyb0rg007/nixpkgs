@@ -17,6 +17,14 @@ stdenv.mkDerivation (finalAttrs: {
     fetchSubmodules = true;
   };
 
+  # Upstream hardcodes ld.gold for Release builds. Gold is deprecated and being
+  # removed from binutils, so use the default linker.
+  # https://github.com/NixOS/nixpkgs/issues/450815
+  postPatch = ''
+    substituteInPlace src/CMakeLists.txt \
+      --replace-fail '"-s -fuse-ld=gold"' '"-s"'
+  '';
+
   nativeBuildInputs = [
     cmake
   ];
