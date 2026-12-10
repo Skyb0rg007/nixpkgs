@@ -189,6 +189,10 @@ stdenv.mkDerivation (finalAttrs: {
       (lib.cmakeBool "INTERFACE_PYTHON" pythonSupport)
       (lib.cmakeBool "OpenCV" opencvSupport)
       (lib.cmakeBool "USE_SVMLIGHT" withSvmLight)
+      # ENABLE_LDGOLD defaults to ON and links with ld.gold when binutils
+      # provides it (cmake/LDGOLD.cmake). Gold is deprecated and being removed
+      # from binutils. https://github.com/NixOS/nixpkgs/issues/450815
+      (lib.cmakeBool "ENABLE_LDGOLD" false)
     ];
 
   env.CXXFLAGS = "-faligned-new";
