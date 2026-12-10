@@ -45,6 +45,10 @@ stdenv.mkDerivation (finalAttrs: {
     (lib.cmakeBool "NEO_DISABLE_MITIGATIONS" true)
     # install ocloc without a version suffix
     (lib.cmakeBool "NEO_BUILD_UNVERSIONED_OCLOC" true)
+    # Without lld, CMakeLists.txt silently falls back to ld.gold when it is on
+    # PATH. Gold is deprecated and being removed from binutils.
+    # https://github.com/NixOS/nixpkgs/issues/450815
+    (lib.cmakeBool "NEO_DISABLE_LD_GOLD" true)
   ];
 
   # causes redefinition of _FORTIFY_SOURCE
