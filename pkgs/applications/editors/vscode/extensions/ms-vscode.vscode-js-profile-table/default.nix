@@ -14,21 +14,20 @@ let
   vsix = stdenvNoCC.mkDerivation (finalAttrs: {
     name = "vscode-js-profile-table-${finalAttrs.version}.vsix";
     pname = "vscode-js-profile-table-vsix";
-    version = "1.0.10";
+    version = "1.0.11";
 
     src = fetchFromGitHub {
       owner = "microsoft";
       repo = "vscode-js-profile-visualizer";
-      tag = "v${finalAttrs.version}";
-      hash = "sha256-NlL5o6PHkLY49Yo2bJOxYNs0IbO9x9DcMxGHEDKUOAk=";
+      # 1.0.11 of this extension was released without a tag
+      rev = "a7b89ee1edc21c9e7de92d153a813c235efe7bde";
+      hash = "sha256-UwVzw4QuFTVUx3OyscMahFnY6FI7gd4pKskfLpvfWvY=";
     };
-
-    patches = [ ./package-lock-json.patch ];
 
     npmDeps = fetchNpmDeps {
       name = "${finalAttrs.pname}-npm-deps";
-      inherit (finalAttrs) src patches;
-      hash = "sha256-4Z5MjEM5WUKtISDjkpaEPR3jl1WWI7cbV4uTmgVoloU=";
+      inherit (finalAttrs) src;
+      hash = "sha256-7659RAiojIxCEhx6tetp57J7FcYdmEMB9L3Q9QxRHBM=";
     };
     makeCacheWritable = true;
 
