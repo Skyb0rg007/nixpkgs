@@ -35,10 +35,11 @@ popd >/dev/null
 pushd "$SCRIPT_DIR" >/dev/null || exit 1
 
 ## npm hash
-rm -f package{,-lock}.json
-curl -sLO "https://raw.githubusercontent.com/thomiceli/opengist/refs/tags/v$latestVersion/package-lock.json"
+lockfile="$(mktemp)"
+curl -sL -o "$lockfile" "https://raw.githubusercontent.com/thomiceli/opengist/refs/tags/v$latestVersion/package-lock.json"
 
-npmDepsHash="$(prefetch-npm-deps package-lock.json)"
+npmDepsHash="$(prefetch-npm-deps "$lockfile")"
+rm "$lockfile"
 sed -E 's#\bnpmDepsHash = ".*?"#npmDepsHash = "'"$npmDepsHash"'"#' --in-place package.nix
 
 popd >/dev/null
