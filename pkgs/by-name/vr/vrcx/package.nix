@@ -30,19 +30,20 @@ buildNpmPackage (finalAttrs: {
   nodejs = node;
   makeCacheWritable = true;
   npmFlags = [ "--ignore-scripts" ];
-  npmDepsHash = "sha256-VEB+BS54jMhMi3GXmF9tNH/1ahTZn7FSy27zOAhaVqU=";
+  npmDepsHash = "sha256-OGYPwKrFujyj6f/mJnl8hGvRMotKrBf6tGPHuYH2BKk=";
 
   nativeBuildInputs = [
     makeWrapper
     copyDesktopItems
   ];
 
-  postPatch = ''
-    # VRCX's upstream lockfile lacks `integirty` and `resolved` fields
-    # annoying but can be trivially fixed by cloning the vrcx repo locally then
-    # regenerating the lockfile with `nix run nixpkgs#npm-lockfile-fix -- package-lock.json`
-    cp ${./package-lock.json} package-lock.json
-  '';
+  patches = [
+    # Upstream's lockfile lacks the `resolved` and `integrity` fields of some
+    # entries. To regenerate this patch, run
+    # `nix run nixpkgs#npm-lockfile-fix -- package-lock.json` in a checkout of
+    # the release, restore upstream's indentation, and diff the result.
+    ./package-lock.patch
+  ];
 
   buildPhase = ''
     runHook preBuild
