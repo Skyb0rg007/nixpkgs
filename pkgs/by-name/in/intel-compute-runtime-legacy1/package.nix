@@ -58,6 +58,10 @@ stdenv.mkDerivation (finalAttrs: {
     # The install script assumes this path is relative to CMAKE_INSTALL_PREFIX
     "-DCMAKE_INSTALL_LIBDIR=lib"
     (cmakeBool "NEO_LEGACY_PLATFORMS_SUPPORT" true)
+    # Without lld, CMakeLists.txt silently falls back to ld.gold when it is on
+    # PATH. Gold is deprecated and being removed from binutils.
+    # https://github.com/NixOS/nixpkgs/issues/450815
+    (cmakeBool "NEO_DISABLE_LD_GOLD" true)
   ];
 
   outputs = [
