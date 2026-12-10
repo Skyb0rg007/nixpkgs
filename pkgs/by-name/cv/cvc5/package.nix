@@ -62,6 +62,10 @@ stdenv.mkDerivation (finalAttrs: {
   cmakeFlags = [
     "-DBUILD_SHARED_LIBS=1"
     "-DUSE_POLY=ON"
+    # Otherwise CMakeLists.txt probes mold, lld, then ld.gold (non-aarch64) and
+    # silently uses gold since binutils ships it. Gold is deprecated and being
+    # removed from binutils. https://github.com/NixOS/nixpkgs/issues/450815
+    (lib.cmakeBool "USE_DEFAULT_LINKER" true)
     (lib.cmakeBool "BUILD_BINDINGS_JAVA" javaBindings)
   ];
 
