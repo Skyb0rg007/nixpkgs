@@ -92,6 +92,12 @@ stdenv.mkDerivation rec {
   cmakeFlags = [
     "-DAUTOUPDATE=OFF"
     "-DCLIENT=${if buildClient then "ON" else "OFF"}"
+  ]
+  # With FUSE_LD unset, CMakeLists.txt probes mold, lld, then ld.gold and
+  # silently picks gold from binutils. Gold is deprecated and being removed
+  # from binutils. https://github.com/NixOS/nixpkgs/issues/450815
+  ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [
+    (lib.cmakeFeature "FUSE_LD" "bfd")
   ];
 
   # Tests loop forever on Darwin for some reason
