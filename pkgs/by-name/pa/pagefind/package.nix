@@ -34,7 +34,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   };
 
   cargoPatches = [ ./cargo-lock.patch ]; # html-escape has the wrong version
-  cargoHash = "sha256-9fhHc1/xDMAHdv7AquFr/qgzOajy6+SDUwZkty7i2zU=";
+  cargoHash = "sha256-8iU31+fMqSJnxOZ0v0Gjr6DwAdNHYKIOi7XvJQG+JzM=";
 
   env.cargoDeps_web = rustPlatform.fetchCargoVendor {
     name = "cargo-deps-web-${finalAttrs.version}";
