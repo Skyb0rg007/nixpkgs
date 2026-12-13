@@ -15,6 +15,7 @@
   gnutls,
   bashNonInteractive,
   nix-update-script,
+  nixosTests,
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "ublksrv";
@@ -78,6 +79,7 @@ stdenv.mkDerivation (finalAttrs: {
       pkg-config = testers.hasPkgConfigModules {
         package = finalAttrs.finalPackage;
       };
+      nixos = nixosTests.ublksrv;
     };
   };
 
