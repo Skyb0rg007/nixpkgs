@@ -1967,6 +1967,7 @@ in
   tzpfms = runTest ./tzpfms.nix;
   tzupdate = runTest ./tzupdate.nix;
   ublksrv = runTest ./ublksrv.nix;
+  ublksrv-upstream = runTest ./ublksrv-upstream.nix;
   ucarp = runTest ./ucarp.nix;
   udisks2 = runTest ./udisks2.nix;
   udp-over-tcp = runTest ./udp-over-tcp.nix;
