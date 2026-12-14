@@ -61,6 +61,10 @@ let
 
       hardeningDisable = [ "all" ];
 
+      # barebox enables DT_RELR itself where its relocation code supports it
+      # (CONFIG_RELR).
+      env.NIX_DONT_PACK_RELATIVE_RELOCS = true;
+
       makeFlags = [
         "DTC=dtc"
         "CROSS_COMPILE=${stdenv.cc.targetPrefix}"

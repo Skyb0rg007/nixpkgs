@@ -1650,6 +1650,9 @@
   "bintools-wrapper": [
     "index.html#bintools-wrapper"
   ],
+  "bintools-wrapper-pack-relative-relocs": [
+    "index.html#bintools-wrapper-pack-relative-relocs"
+  ],
   "footnote-stdenv-per-platform-wrapper.__back.0": [
     "index.html#footnote-stdenv-per-platform-wrapper.__back.0"
   ],

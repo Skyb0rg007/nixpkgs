@@ -11,6 +11,7 @@ var_templates_list=(
 var_templates_bool=(
     NIX_SET_BUILD_ID
     NIX_DONT_SET_RPATH
+    NIX_DONT_PACK_RELATIVE_RELOCS
 )
 
 accumulateRoles

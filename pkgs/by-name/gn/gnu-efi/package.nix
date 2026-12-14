@@ -26,6 +26,9 @@ stdenv.mkDerivation (finalAttrs: {
 
   hardeningDisable = [ "stackprotector" ];
 
+  # The self-relocation code of EFI applications only handles REL/RELA, not DT_RELR.
+  env.NIX_DONT_PACK_RELATIVE_RELOCS = true;
+
   makeFlags = [
     "PREFIX=\${out}"
     "HOSTCC=${buildPackages.stdenv.cc.targetPrefix}cc"

@@ -23,6 +23,16 @@ let
   CC = "PATH= ${lib.getExe' stdenv.cc "${stdenv.cc.targetPrefix}cc"}";
   CXX = "PATH= ${lib.getExe' stdenv.cc "${stdenv.cc.targetPrefix}c++"}";
   READELF = "PATH= ${lib.getExe' stdenv.cc "${stdenv.cc.targetPrefix}readelf"}";
+  # ld-wrapper packs relative relocations by default where both the linker and
+  # the libc support it, which all toolchains for these platforms do.
+  packRelativeRelocsExpected =
+    stdenv.hostPlatform.isLinux
+    && !stdenv.hostPlatform.isStatic
+    && (stdenv.hostPlatform.isx86_64 || stdenv.hostPlatform.isAarch64)
+    && lib.elem stdenv.hostPlatform.libc [
+      "glibc"
+      "musl"
+    ];
   # ld-wrapper only computes an rpath for ELF shared libraries.
   rpathWorking = stdenv.hostPlatform.isElf && !stdenv.hostPlatform.isStatic;
   # A shared library in a store path of its own, so that only ld-wrapper's
@@ -135,6 +145,23 @@ stdenv.mkDerivation {
         ${emulator} ./positional/main
       ''
     }
+
+    ${lib.optionalString packRelativeRelocsExpected ''
+      # PIEs always have some relative relocations, e.g. for .init_array.
+      echo "checking whether ld-wrapper packs relative relocations... " >&2
+      ${CC} -fPIE -pie -o relr-check ${./cc-main.c}
+      ${READELF} -d relr-check | grep -F '(RELR)'
+      ${emulator} ./relr-check
+
+      echo "checking whether packing relative relocations can be disabled... " >&2
+      for flags in "NIX_DONT_PACK_RELATIVE_RELOCS=1" "NIX_LDFLAGS=-z nopack-relative-relocs"; do
+        env "$flags" ${CC} -fPIE -pie -o no-relr-check ${./cc-main.c}
+        if ${READELF} -d no-relr-check | grep -F '(RELR)'; then
+          echo "$flags did not disable DT_RELR" >&2
+          exit 1
+        fi
+      done
+    ''}
 
     echo "checking whether compiler uses NIX_CFLAGS_COMPILE... " >&2
     mkdir -p foo/include

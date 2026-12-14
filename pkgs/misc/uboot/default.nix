@@ -116,6 +116,13 @@ let
 
         hardeningDisable = [ "all" ];
 
+        # U-Boot relocates itself and only handles REL/RELA, not DT_RELR.
+        # Merged rather than overridden, as many boards pass their own `env`.
+        env = {
+          NIX_DONT_PACK_RELATIVE_RELOCS = true;
+        }
+        // args.env or { };
+
         enableParallelBuilding = true;
 
         makeFlags = [
@@ -166,6 +173,7 @@ let
         // extraMeta;
       }
       // removeAttrs args [
+        "env"
         "extraMeta"
         "pythonScriptsToInstall"
       ]
@@ -179,6 +187,8 @@ in
     defconfig = "tools-only_defconfig";
     installDir = "$out/bin";
     hardeningDisable = [ ];
+    # Only userspace tools, which can use DT_RELR.
+    env.NIX_DONT_PACK_RELATIVE_RELOCS = false;
     dontStrip = false;
     extraMeta.platforms = lib.platforms.linux;
 

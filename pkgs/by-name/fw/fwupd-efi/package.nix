@@ -34,6 +34,9 @@ stdenv.mkDerivation (finalAttrs: {
     gnu-efi
   ];
 
+  # gnu-efi's self-relocation code only handles REL/RELA, not DT_RELR.
+  env.NIX_DONT_PACK_RELATIVE_RELOCS = true;
+
   postPatch = ''
     patchShebangs \
       efi/generate_binary.py \

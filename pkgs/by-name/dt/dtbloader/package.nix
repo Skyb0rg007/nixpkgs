@@ -27,6 +27,9 @@ stdenv.mkDerivation (finalAttrs: {
   # Disable hardening which adds incompatible flags like -fPIC
   hardeningDisable = [ "all" ];
 
+  # The self-relocation code of EFI applications only handles REL/RELA, not DT_RELR.
+  env.NIX_DONT_PACK_RELATIVE_RELOCS = true;
+
   enableParallelBuilding = true;
 
   installPhase = ''

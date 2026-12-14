@@ -99,6 +99,9 @@ stdenv.mkDerivation {
   #     `e820_types'; memory.o:/build/syslinux-b404870/com32/gpllib/../gplinclude/memory.h:40: first defined here
   env.NIX_CFLAGS_COMPILE = "-fcommon";
 
+  # The COM32 module loader and gnu-efi only handle REL/RELA, not DT_RELR.
+  env.NIX_DONT_PACK_RELATIVE_RELOCS = true;
+
   makeFlags = [
     "BINDIR=$(out)/bin"
     "SBINDIR=$(out)/sbin"

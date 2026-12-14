@@ -1523,6 +1523,21 @@ A final task of the setup hook is defining a number of standard environment vari
 
 A problem with this final task is that the Bintools Wrapper is honest and defines `LD` as `ld`. Most packages, however, firstly use the C compiler for linking, secondly use `LD` anyways, defining it as the C compiler, and thirdly, only so define `LD` when it is undefined as a fallback. This triple-threat means Bintools Wrapper will break those packages, as LD is already defined as the actual linker which the package won’t override yet doesn’t want to use. The workaround is to define, just for the problematic package, `LD` as the C compiler. A good way to do this would be `preConfigure = "LD=$CC"`.
 
+#### Packed relative relocations {#bintools-wrapper-pack-relative-relocs}
+
+On Linux, the Bintools Wrapper passes `-z pack-relative-relocs` to the linker, which stores the relative relocations of position-independent executables and shared libraries in the compact `DT_RELR` format. This makes binaries smaller and speeds up their loading. It is only done when the linker supports it for the target platform (GNU ld does not for some architectures) and the libc can process `DT_RELR` relocations, which requires glibc 2.36 or musl 1.2.4. Relocatable (`-r`) and static non-PIE links are left alone, as they have no relative relocations to pack.
+
+This breaks code that applies its own relocations without understanding `DT_RELR`, for example EFI applications built with gnu-efi, or other bootloaders and firmware. Such programs typically fail at runtime, as their pointers are left unrelocated. To disable it for a package, set `NIX_DONT_PACK_RELATIVE_RELOCS`:
+
+```nix
+stdenv.mkDerivation {
+  # ...
+  env.NIX_DONT_PACK_RELATIVE_RELOCS = true;
+}
+```
+
+Like other variables of the wrappers, it can be given a role suffix, such as `NIX_DONT_PACK_RELATIVE_RELOCS_FOR_BUILD`, to only affect the linker for that platform. Passing `-z nopack-relative-relocs` to the linker explicitly also overrides it.
+
 ### CC Wrapper and hook {#cc-wrapper}
 
 The CC Wrapper wraps a C toolchain for a bunch of miscellaneous purposes. Specifically, a C compiler (GCC or Clang), wrapped binary tools, and a C standard library (glibc or Darwin’s libSystem, just for the dynamic loader) are all fed in, and dependency finding, hardening (see below), and purity checks for each are handled by the CC Wrapper. Packages typically depend on the CC Wrapper, which in turn (at run-time) depends on the Bintools Wrapper.

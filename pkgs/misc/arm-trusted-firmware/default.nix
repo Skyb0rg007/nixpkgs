@@ -104,6 +104,9 @@ let
         hardeningDisable = [ "all" ];
         dontStrip = true;
 
+        # TF-A relocates itself (with ENABLE_PIE) and only handles RELA, not DT_RELR.
+        env.NIX_DONT_PACK_RELATIVE_RELOCS = true;
+
         env.NIX_CFLAGS_COMPILE = lib.concatStringsSep " " [
           # breaks secondary CPU bringup on at least RK3588, maybe others
           "-fomit-frame-pointer"

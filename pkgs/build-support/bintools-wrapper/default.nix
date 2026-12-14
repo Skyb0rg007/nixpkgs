@@ -83,6 +83,7 @@ let
     platforms
     removePrefix
     replaceStrings
+    versionAtLeast
     ;
 
   inherit (stdenvNoCC) hostPlatform targetPlatform;
@@ -161,6 +162,19 @@ let
       "ld.so.1"
     else
       "";
+
+  # `-z pack-relative-relocs` stores relative relocations in the compact
+  # DT_RELR format. The dynamic loader (and, for static-pie, the libc's
+  # self-relocation code) has to understand it, which can't be probed from
+  # the linker, so gate on the libc. Bootstrap libcs without a real version
+  # number fail these checks and are excluded as well.
+  libcSupportsPackRelativeRelocs =
+    libc != null
+    && targetPlatform.isLinux
+    && (
+      (targetPlatform.libc == "glibc" && versionAtLeast (libc.version or "") "2.36")
+      || (targetPlatform.libc == "musl" && versionAtLeast (libc.version or "") "1.2.4")
+    );
 
 in
 
@@ -361,6 +375,19 @@ stdenvNoCC.mkDerivation {
         ln -s ${bintools.info} $info
       ''
     )
+
+    ##
+    ## DT_RELR support
+    ##
+
+    # The marker makes ld-wrapper.sh pass `-z pack-relative-relocs`, unless
+    # NIX_DONT_PACK_RELATIVE_RELOCS is set. GNU ld only warns about -z
+    # keywords it doesn't implement for the target.
+    + optionalString libcSupportsPackRelativeRelocs ''
+      if ! [[ "$($ldPath/${targetPrefix}ld -z pack-relative-relocs 2>&1 || true)" =~ un(recognized|known)\ option|unknown\ -z\ value|-z\ pack-relative-relocs\ ignored ]]; then
+        touch $out/nix-support/pack-relative-relocs
+      fi
+    ''
 
     ##
     ## Hardening support

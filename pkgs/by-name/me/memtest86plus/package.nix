@@ -21,6 +21,10 @@ stdenv.mkDerivation (finalAttrs: {
   dontPatchELF = true;
   dontStrip = true;
 
+  # The self-relocation code only handles RELA, not DT_RELR (and GNU ld 2.46
+  # segfaults when linking memtest86+ with -z pack-relative-relocs anyway).
+  env.NIX_DONT_PACK_RELATIVE_RELOCS = true;
+
   passthru.efi = "${finalAttrs.finalPackage}/mt86plus.efi";
 
   preBuild = ''

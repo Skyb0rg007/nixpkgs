@@ -106,7 +106,7 @@ fi
 #
 #   1. Find all -L... switches for rpath
 #
-#   2. Find relocatable flag for build id.
+#   2. Find relocatable flag for build id and DT_RELR.
 #
 #   3. Choose 32-bit dynamic linker if needed
 declare -a libDirs
@@ -118,7 +118,8 @@ linkerOutput="a.out"
 if
     [ "$NIX_DONT_SET_RPATH_@suffixSalt@" != 1 ] \
         || [ "$NIX_SET_BUILD_ID_@suffixSalt@" = 1 ] \
-        || [ -e @out@/nix-support/dynamic-linker-m32 ]
+        || [ -e @out@/nix-support/dynamic-linker-m32 ] \
+        || [ -e @out@/nix-support/pack-relative-relocs ]
 then
     prev=
     # Old bash thinks empty arrays are undefined, ugh.
@@ -247,6 +248,17 @@ fi
 # to SHA1.
 if [ "$NIX_SET_BUILD_ID_@suffixSalt@" = 1 ] && ! (( "$relocatable" )); then
     extraAfter+=(--build-id="${NIX_BUILD_ID_STYLE:-sha1}")
+fi
+
+# Store relative relocations in the compact DT_RELR format, if both the linker
+# and the libc support it (see default.nix). Only final links have dynamic
+# relocations, and static non-PIE executables have no relative ones. This goes
+# before the original flags, so that an explicit `-z nopack-relative-relocs`
+# overrides it.
+if [[ -e @out@/nix-support/pack-relative-relocs \
+        && "$NIX_DONT_PACK_RELATIVE_RELOCS_@suffixSalt@" != 1 \
+        && "$linkType" != static ]] && ! (( "$relocatable" )); then
+    extraBefore=(-z pack-relative-relocs ${extraBefore+"${extraBefore[@]}"})
 fi
 
 # if a ld-wrapper-hook exists, run it.
