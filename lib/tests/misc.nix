@@ -5333,6 +5333,41 @@ runTests {
     expected = true;
   };
 
+  testContainsLicensesWithLicense = {
+    expr = lib.licenses.containsLicenses [ lib.licenses.asl20 ] (
+      lib.licenses.AND [
+        lib.licenses.ncsa
+        (lib.licenses.WITH lib.licenses.asl20 lib.licenses.llvm-exception)
+      ]
+    );
+    expected = true;
+  };
+
+  testContainsLicensesWithException = {
+    expr = lib.licenses.containsLicenses [ lib.licenses.llvm-exception ] (
+      lib.licenses.AND [
+        lib.licenses.ncsa
+        (lib.licenses.WITH lib.licenses.asl20 lib.licenses.llvm-exception)
+      ]
+    );
+    expected = true;
+  };
+
+  testContainsLicensesWithUnlisted = {
+    expr = lib.licenses.containsLicenses [ lib.licenses.mit ] (
+      lib.licenses.AND [
+        lib.licenses.ncsa
+        (lib.licenses.WITH lib.licenses.asl20 lib.licenses.llvm-exception)
+      ]
+    );
+    expected = false;
+  };
+
+  testIsFreeWithUnfreeLicense = {
+    expr = lib.licenses.isFree (lib.licenses.WITH lib.licenses.unfree lib.licenses.llvm-exception);
+    expected = false;
+  };
+
   testToSPDX = {
     expr = lib.licenses.toSPDX (
       lib.licenses.AND [
