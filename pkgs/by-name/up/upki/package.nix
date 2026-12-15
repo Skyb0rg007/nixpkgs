@@ -1,6 +1,5 @@
 {
   lib,
-  fetchFromGitHub,
   rustPlatform,
   buildPackages,
   stdenv,
@@ -13,20 +12,19 @@
   openssl,
   cargo-c,
   validatePkgConfig,
-  nix-update-script,
+  libupki,
 }:
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "upki";
-  version = "1.0.5";
+  # libupki is packaged separately, since OpenSSL depends on it.
+  inherit (libupki) version src;
   __structuredAttrs = true;
 
-  src = fetchFromGitHub {
-    owner = "rustls";
-    repo = "upki";
-    tag = "v${finalAttrs.version}";
-    hash = "sha256-oelZMUw3dTAoPSf7kIXpQy5/BOb3DP20CCKb7+HCu0g=";
-  };
+  outputs = [
+    "out"
+    "dev"
+  ];
 
   cargoHash = "sha256-oEiIfbKZ6YDf63U/almypA1oMHrgMYiaAprK77oFfaQ=";
 
@@ -49,12 +47,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
     aws-lc
     openssl
   ];
+  propagatedBuildInputs = [ libupki ];
 
   postBuild = ''
-    ${buildPackages.rust.envVars.setEnv} cargo cbuild --release --frozen \
-      --package=upki \
-      --prefix=$out \
-      --target=${stdenv.hostPlatform.rust.rustcTarget}
     ${buildPackages.rust.envVars.setEnv} cargo cbuild --release --frozen \
       --package=upki-openssl \
       --prefix=$out \
@@ -70,14 +65,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   postInstall = ''
     ${buildPackages.rust.envVars.setEnv} cargo cinstall --release --frozen \
-      --package=upki \
-      --prefix=$out \
-      --target=${stdenv.hostPlatform.rust.rustcTarget}
-    ${buildPackages.rust.envVars.setEnv} cargo cinstall --release --frozen \
       --package=upki-openssl \
       --prefix=$out \
       --target=${stdenv.hostPlatform.rust.rustcTarget}
-    cp $out/include/upki/upki.h $out/include/upki_openssl/upki.h
+    cp ${lib.getDev libupki}/include/upki/upki.h $out/include/upki_openssl/upki.h
   '';
 
   nativeInstallCheckInputs = [
@@ -88,9 +79,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   doInstallCheck = true;
 
   passthru = {
-    updateScript = nix-update-script {
-      extraArgs = [ "--version=unstable" ];
-    };
+    inherit (libupki) updateScript;
     tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
   };
 
