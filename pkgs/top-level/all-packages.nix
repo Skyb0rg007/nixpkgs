@@ -575,6 +575,7 @@ with pkgs;
           };
           openssl = buildPackages.openssl.override {
             fetchurl = stdenv.fetchurlBoot;
+            libupki = null;
             buildPackages = {
               coreutils = buildPackages.coreutils.override {
                 fetchurl = stdenv.fetchurlBoot;

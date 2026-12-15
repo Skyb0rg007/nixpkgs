@@ -27,6 +27,10 @@
   testers,
   providers ? [ ], # Each provider in the format { name = "provider-name"; package = <drv>; }
   autoloadProviders ? false,
+  # Certificate revocation checking, only supported by openssl_4_1. libupki is
+  # built with rustc, so this has to be null for anything that is needed to
+  # build (or bootstrap) that.
+  libupki,
   extraINIConfig ? null, # Extra INI config in the format { section_name = { key = "value"}; }
 }:
 
@@ -46,6 +50,7 @@ let
       version,
       hash,
       patches ? [ ],
+      withUpki ? false,
       extraMeta ? { },
     }:
     stdenv.mkDerivation (finalAttrs: {
@@ -118,7 +123,8 @@ let
         lib.optional useBinaryWrapper makeBinaryWrapper
         ++ [ perl ]
         ++ lib.optionals static [ removeReferencesTo ];
-      buildInputs = lib.optional withCryptodev cryptodev ++ lib.optional withZlib zlib;
+      buildInputs =
+        lib.optional withCryptodev cryptodev ++ lib.optional withZlib zlib ++ lib.optional withUpki libupki;
 
       # TODO(@Ericson2314): Improve with mass rebuild
       configurePlatforms = [ ];
@@ -218,6 +224,12 @@ let
       # trying to build binaries statically.
       ++ lib.optional static "no-ct"
       ++ lib.optional withZlib "zlib"
+      ++ lib.optionals withUpki [
+        "enable-upki"
+        # -lupki is passed when linking any library or module, but only
+        # libcrypto uses it.
+        "-Wl,--as-needed"
+      ]
       # /dev/crypto support has been dropped in OpenBSD 5.7.
       #
       # OpenBSD's ports does this too,
@@ -435,6 +447,16 @@ in
     version = "4.1.1";
     hash = "sha256-y2oQgO3S9x/Qz3hdV99Hn+Z5mKoWYVH0B8tQ5Q24/GI=";
 
+    withUpki =
+      libupki != null
+      # On Darwin, the stdenv depends on OpenSSL, so it cannot depend on rustc.
+      && stdenv.hostPlatform.isLinux
+      && !static
+      && lib.meta.availableOn stdenv.hostPlatform libupki
+      && !libupki.meta.broken
+      # libupki contains a prebuilt libstd, which config.allowNonSource can deny
+      && libupki.meta.available;
+
     patches = [
       # Support for NIX_SSL_CERT_FILE, motivation:
       # https://github.com/NixOS/nixpkgs/commit/942dbf89c6120cb5b52fb2ab456855d1fbf2994e
@@ -446,6 +468,10 @@ in
 
       # Prefer the system CA bundle, then fall back to the default Nix profile.
       ./3.5/use-etc-ssl-certs.patch
+
+      # Support for checking certificate revocation using libupki, backported
+      # from https://github.com/openssl/openssl/pull/34422
+      ./4.1/upki.patch
     ];
   };
 }
