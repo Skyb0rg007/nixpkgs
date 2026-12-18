@@ -1,0 +1,86 @@
+From 02190d5f778a58da64b75c1332c773f0395a380b Mon Sep 17 00:00:00 2001
+From: Skye Soss <skye@soss.website>
+Date: Thu, 17 Dec 2026 23:15:27 -0600
+Subject: [PATCH] Implement rnp_key_get_version.
+
+Thunderbird 162 declares rnp_key_get_version.  If the library does
+not export it, Thunderbird fails to load the library and disables
+OpenPGP support.
+---
+ src/key.rs | 55 ++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 55 insertions(+)
+
+diff --git a/src/key.rs b/src/key.rs
+index b83b5b0..f970e8d 100644
+--- a/src/key.rs
++++ b/src/key.rs
+@@ -548,6 +548,18 @@ fn rnp_key_get_creation(key: *const RnpKey,
+     rnp_success!()
+ }
+ 
++#[no_mangle] pub unsafe extern "C"
++fn rnp_key_get_version(key: *const RnpKey,
++                       version: *mut u32)
++                       -> RnpResult {
++    rnp_function!(rnp_key_get_version, crate::TRACE);
++    let key = assert_ptr_ref!(key);
++    let version = assert_ptr_mut!(version);
++
++    *version = (*key).version().into();
++    rnp_success!()
++}
++
+ #[no_mangle] pub unsafe extern "C"
+ fn rnp_key_get_expiration(key: *mut RnpKey,
+                           expiration: *mut u32)
+@@ -2381,4 +2393,47 @@ Pnn+We1aTBhaGa86AQ==
+ 
+         Ok(())
+     }
++
++    #[test]
++    fn key_version() -> anyhow::Result<()> {
++        use openpgp::Profile;
++
++        for (profile, expected) in [(Profile::RFC4880, 4),
++                                    (Profile::RFC9580, 6)] {
++            let (cert, _) = openpgp::cert::CertBuilder::new()
++                .set_profile(profile)?
++                .add_userid("alice")
++                .add_transport_encryption_subkey()
++                .generate()?;
++
++            let mut ctx: *mut RnpContext = std::ptr::null_mut();
++            let r = unsafe {
++                rnp_ffi_create(
++                    &mut ctx as *mut *mut _,
++                    b"GPG\x00".as_ptr() as *const c_char,
++                    b"GPG\x00".as_ptr() as *const c_char)
++            };
++            assert_eq!(r, RNP_SUCCESS);
++
++            for key in cert.keys() {
++                let key = key.key().clone()
++                    .parts_into_unspecified().role_into_unspecified();
++                let rnp_key = RnpKey::without_cert(ctx, key);
++
++                let mut version = 0;
++                let r = unsafe {
++                    rnp_key_get_version(&rnp_key, &mut version)
++                };
++                assert_eq!(r, RNP_SUCCESS);
++                assert_eq!(version, expected);
++            }
++
++            let r = unsafe {
++                rnp_ffi_destroy(ctx)
++            };
++            assert_eq!(r, RNP_SUCCESS);
++        }
++
++        Ok(())
++    }
+ }
+-- 
+2.56.1
+

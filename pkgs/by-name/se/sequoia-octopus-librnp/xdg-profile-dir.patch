@@ -1,0 +1,47 @@
+From 473f9f2235839d47b7d3d5efa284af751ee83055 Mon Sep 17 00:00:00 2001
+From: Skye Soss <skye@soss.website>
+Date: Thu, 17 Dec 2026 23:34:22 -0600
+Subject: [PATCH] Look for Thunderbird profiles in
+ $XDG_CONFIG_HOME/thunderbird.
+
+Newer versions of Thunderbird create new profiles below
+$XDG_CONFIG_HOME/thunderbird (by default ~/.config/thunderbird) unless
+~/.thunderbird already exists.  If the Octopus does not find the
+profile, it does not create pubring.gpg, so Thunderbird never calls
+rnp_load_keys, and the GnuPG integration and the web of trust
+are disabled.
+---
+ src/tbprofile.rs | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
+
+diff --git a/src/tbprofile.rs b/src/tbprofile.rs
+index b82723e..cc89843 100644
+--- a/src/tbprofile.rs
++++ b/src/tbprofile.rs
+@@ -214,7 +214,23 @@ impl TBProfile {
+             }
+         }
+ 
++        // Newer versions of Thunderbird create profiles below
++        // $XDG_CONFIG_HOME/thunderbird (by default
++        // ~/.config/thunderbird) unless ~/.thunderbird already
++        // exists.  This path is absolute, so pushing it onto `base`
++        // below replaces `base`.
++        #[cfg(not(any(windows, target_os = "macos")))]
++        let xdg_config = Some(
++            std::env::var_os("XDG_CONFIG_HOME")
++                .map(PathBuf::from)
++                .filter(|p| p.is_absolute())
++                .unwrap_or_else(|| prefix.join(".config"))
++                .join("thunderbird"));
++        #[cfg(any(windows, target_os = "macos"))]
++        let xdg_config: Option<PathBuf> = None;
++
+         let dirs: Vec<_> = PROFILES_INI.iter().map(PathBuf::from)
++            .chain(xdg_config)
+             .flat_map(|suffix| -> Box<dyn Iterator<Item = PathBuf>>
+         {
+             let mut profiles_ini = base.clone();
+-- 
+2.56.1
+
