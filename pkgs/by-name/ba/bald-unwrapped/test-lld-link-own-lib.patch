@@ -16,12 +16,12 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
  1 file changed, 6 insertions(+)
 
 diff --git a/crates/bald/tests/pe/lld_link_options.rs b/crates/bald/tests/pe/lld_link_options.rs
-index 333d42747..0ea4078b8 100644
+index b9b8e562f..f3f3ac340 100644
 --- a/crates/bald/tests/pe/lld_link_options.rs
 +++ b/crates/bald/tests/pe/lld_link_options.rs
-@@ -2015,6 +2015,11 @@ fn print_search_paths_lists_lld_links_order() {
-     }
-     let t = P::new();
+@@ -1835,6 +1835,11 @@ fn stub_replaces_the_dos_program() {
+ fn print_search_paths_lists_lld_links_order() {
+     let Some(t) = P::with_tools() else { return };
      let object = t.cc("m.c", "int mainCRTStartup(void){ return 0; }\n");
 +    // The `lib` beside the reference LLD's own `bin`, wherever it is installed.
 +    let own_lib = reference_lld_path(Flavor::LldLink)
@@ -31,7 +31,7 @@ index 333d42747..0ea4078b8 100644
      let listing = |mut command: Command| {
          let output = command
              .args(["/nodefaultlib", "/subsystem:console", "/libpath:/first"])
-@@ -2030,6 +2035,7 @@ fn print_search_paths_lists_lld_links_order() {
+@@ -1850,6 +1855,7 @@ fn print_search_paths_lists_lld_links_order() {
              // lld-link also lists its own toolchain's directories, such as
              // the reference installation's `lib` (bald has none of its own).
              .filter(|line| !line.contains("clang") && !line.contains("rustlib") && !line.contains("bald-reference-lld"))

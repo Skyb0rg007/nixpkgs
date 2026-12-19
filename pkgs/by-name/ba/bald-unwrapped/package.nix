@@ -12,14 +12,14 @@
 }:
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "bald-unwrapped";
-  version = "1.0.1-unstable-2026-12-07";
+  version = "1.1.0";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "kevinheavey";
     repo = "bald";
-    rev = "46c1c5d8060b936c4e72480747683021a64b27a2";
-    hash = "sha256-5eUgBQXb2ImUOvCoXnbP6a9Cz3oiL8X0xgpjydbzzEY=";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-7zlQ/iJN14VYiC5rBHlQwnzTzozH8QlJZ9O3P+4mMvI=";
   };
 
   patches = [
@@ -31,7 +31,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     ./temporal-profile-raw-v11.patch
   ];
 
-  cargoHash = "sha256-g7xhNHTx3NOPaGDXvmNMpK2DxGM33eUGHoO4lNH8TRE=";
+  cargoHash = "sha256-nPfL+F8t9KNKSPqUcZyeCtf8u3hShy5Gu/U0WSAUvVY=";
 
   env.LLVM_CONFIG = lib.getExe' llvmPackages_23.libllvm.dev "llvm-config";
 
@@ -85,7 +85,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   '';
 
   passthru = {
-    updateScript = nix-update-script { extraArgs = [ "--version=branch" ]; };
+    updateScript = nix-update-script { };
     tests = callPackage ./tests.nix { } // {
       cargo = callPackage ./cargo-tests.nix { bald-unwrapped = finalAttrs.finalPackage; };
     };

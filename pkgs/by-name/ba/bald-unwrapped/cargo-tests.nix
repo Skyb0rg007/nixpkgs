@@ -297,7 +297,7 @@ bald-unwrapped.overrideAttrs (prevAttrs: {
     # nixpkgs' LLVM doesn't build the experimental M68k target.
     "loongarch_m68k_sh4::a34_minorarch_01_eh_frame_keeps_word_alignment_on_elfclass32"
     "plt_and_weak_repair_neighbours::gnu_plt_is_word_aligned_on_s390x_m68k_and_sh4"
-    "plt_and_weak_repair_neighbours::m68k_and_sh4_plt_calls_give_the_undefined_symbol_its_plt_address"
+    "plt_and_weak_repair_neighbours::m68k_and_sh4_plt_calls_leave_the_undefined_symbol_zero"
     "insert_at_relro_end::a34_insertrun3_05_gnu_m68k_insert_after_got_stays_writable"
     "non_x86_dynamic_structures::gnu_mode_executable_undefined_weak_words_resolve_to_zero"
     "m68k_s390x_sh4_sparc64_fields::m68k_gnu_pie_pc32_word_naming_undefined_weak_gets_a_dynamic_record"
@@ -327,7 +327,7 @@ bald-unwrapped.overrideAttrs (prevAttrs: {
     "gcc_lto_with_scripts::static_export_dynamic_keeps_lto_definitions_like_gnu_ld"
     "ir_symbol_overrides_and_visibility::defsym_and_script_aliases_override_ir_definitions"
 
-    # GNU ld 2.46 documents --discard-sframe, which bald 1.0.1 doesn't know.
+    # GNU ld 2.46 documents --discard-sframe, which bald 1.1.0 doesn't know.
     "no_documented_option_of_another_linker_is_an_unknown_flag"
 
     # The clang wrapper passes the host's -dynamic-linker to wasm-ld.

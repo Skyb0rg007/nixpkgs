@@ -13,18 +13,18 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
  1 file changed, 4 insertions(+)
 
 diff --git a/crates/bald/tests/incremental_elf/lto_null_relinks.rs b/crates/bald/tests/incremental_elf/lto_null_relinks.rs
-index 2c4df1bf5..ce78ad524 100644
+index a0ed1ca0a..623bb62bd 100644
 --- a/crates/bald/tests/incremental_elf/lto_null_relinks.rs
 +++ b/crates/bald/tests/incremental_elf/lto_null_relinks.rs
-@@ -5,6 +5,7 @@ use bald_test_support_base::{
-     bald_executable,
-     elf_core::{TestDir, output_ok},
- };
+@@ -3,6 +3,7 @@
+ #![cfg(target_os = "linux")]
+ use bald_test_support_base::{bald_executable, elf_core::TestDir};
+ use bald_test_support_drivers::{CheckedCommand, command_in};
 +use std::os::unix::fs::PermissionsExt as _;
  use std::process::Command;
  
  fn compile(t: &TestDir, name: &str, source: &str, options: &[&str]) {
-@@ -93,6 +94,9 @@ fn a_replaced_plugin_links_in_full() {
+@@ -85,6 +86,9 @@ fn a_replaced_plugin_links_in_full() {
      let found = bald_test_support_dynamic::elf_dynamic::clang_llvmgold_path().expect("clang's LLVMgold.so");
      let plugin = t.path("LLVMgold.so");
      std::fs::copy(found, &plugin).unwrap();
