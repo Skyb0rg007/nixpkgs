@@ -33,7 +33,15 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   cargoHash = "sha256-nPfL+F8t9KNKSPqUcZyeCtf8u3hShy5Gu/U0WSAUvVY=";
 
-  env.LLVM_CONFIG = lib.getExe' llvmPackages_23.libllvm.dev "llvm-config";
+  env = {
+    LLVM_CONFIG = lib.getExe' llvmPackages_23.libllvm.dev "llvm-config";
+  }
+  // lib.optionalAttrs stdenv.hostPlatform.isElf {
+    # bald ties its relink caches to its own build ID. Without one it goes by
+    # its file's size and times, and all files in the store have the same mtime.
+    "CARGO_TARGET_${stdenv.hostPlatform.rust.cargoEnvVarTarget}_RUSTFLAGS" =
+      "-C link-arg=-Wl,--build-id=sha1";
+  };
 
   # nativeBuildInputs = [
   #   pkg-config
