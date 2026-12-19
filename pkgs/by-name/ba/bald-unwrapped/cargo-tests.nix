@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  fetchpatch,
   fetchurl,
   runCommand,
   runCommandCC,
@@ -84,7 +85,9 @@ let
   # unless asked to: optimized code they check, including LTO code generated
   # by the linker, would otherwise keep the frame setup. Ubuntu's gcc, which
   # upstream's CI uses, also links with --hash-style=gnu (as clang does) and
-  # --as-needed, before the command line's own options.
+  # --as-needed, before the command line's own options. gcc itself only names
+  # the dynamic linker for executables, where the wrapper does so for shared
+  # libraries too; GNU ld ignores that, but bald gives them an interpreter.
   noFramePointers = ''
     substituteInPlace $out/nix-support/cc-cflags-before \
       --replace-fail "-fno-omit-frame-pointer -mno-omit-leaf-frame-pointer" ""
@@ -97,6 +100,8 @@ let
       + ''
         substituteInPlace $out/nix-support/cc-cflags-before --replace-fail " -mtls-dialect=gnu2" ""
         echo " -Wl,--hash-style=gnu -Wl,--as-needed" >> $out/nix-support/cc-cflags-before
+        substituteInPlace $out/bin/{gcc,g++} \
+          --replace-fail 'if [[ "$linkType" == dynamic && -n' 'if [[ "$linkType" == never && -n'
       '';
   });
 
@@ -230,6 +235,26 @@ bald-unwrapped.overrideAttrs (prevAttrs: {
     ./test-copied-plugin-writable.patch
     # Ignore the lib directory that lld-link lists beside its own bin.
     ./test-lld-link-own-lib.patch
+    # Run the ported GCC LTO suites with GCC's plugin in libexec too.
+    ./test-gcc-lto-suites-plugin.patch
+    # Read relocations as LLVM 23's llvm-readelf lists them.
+    # TODO: drop on the next release, which has this.
+    ./test-llvm-23-listings.patch
+    # Have LLVM 23 emit the relocation that a LoongArch test is about.
+    # TODO: drop on the next release, which has this.
+    (fetchpatch {
+      url = "https://github.com/kevinheavey/bald/commit/f14aedc1f49ee29d632ccdf43328b94cbb4980b6.patch";
+      hash = "sha256-Kx7gCXEqpjk2A9ldhc0wH/YORxDsVr65+pJSU1nNmqQ=";
+    })
+    # Accept LLVM 23's alignment of TLS arrays for MSVC targets.
+    ./test-llvm-23-tls-alignment.patch
+    # Accept what glibc 2.44's dynamic loader prints.
+    ./test-glibc-2.44.patch
+    # Skip a test that can't pass on x86-64-v3 CPUs without v4.
+    ./test-hwcaps-cpu-level.patch
+    # Don't assume where Debian has libstdc++ and 32-bit libraries, or that
+    # GNU ar indexes LLVM bitcode.
+    ./test-host-toolchain-layout.patch
   ];
 
   postPatch = (prevAttrs.postPatch or "") + ''
@@ -265,6 +290,10 @@ bald-unwrapped.overrideAttrs (prevAttrs: {
       # Ubuntu's GNU ld adds no RUNPATH of its own, and tests check how
       # DT_NEEDED entries are searched without one.
       export NIX_DONT_SET_RPATH=1
+      # GCC derives the names of LTO sections from its random seed. The same
+      # -frandom-seed for every object makes them collide when tests merge LTO
+      # objects with -r, which GNU ld can't link either.
+      NIX_CFLAGS_COMPILE=$(sed -E 's/ ?-frandom-seed=[^ ]+//g' <<< "$NIX_CFLAGS_COMPILE")
       # Tests pass the linkers paths outside the store, such as -rpath /opt,
       # which the wrappers would otherwise drop.
       export NIX_ENFORCE_PURITY=0
@@ -326,6 +355,11 @@ bald-unwrapped.overrideAttrs (prevAttrs: {
     "lto_shared_memory_tls::lld_partitioned_lto_accepts_an_unused_non_tls_declaration_of_a_tls_variable"
     "gcc_lto_with_scripts::static_export_dynamic_keeps_lto_definitions_like_gnu_ld"
     "ir_symbol_overrides_and_visibility::defsym_and_script_aliases_override_ir_definitions"
+
+    # LLVM 23's ThinLTO drops one of two symbols whose names differ only by a
+    # leading underscore, in ld64.lld too
+    # (https://github.com/llvm/llvm-project/issues/225513).
+    "links::lld_225513_thinlto_keeps_names_differing_by_an_underscore"
 
     # GNU ld 2.46 documents --discard-sframe, which bald 1.1.0 doesn't know.
     "no_documented_option_of_another_linker_is_an_unknown_flag"

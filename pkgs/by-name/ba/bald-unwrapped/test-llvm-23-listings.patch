@@ -1,0 +1,147 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Skye Soss <skye@soss.website>
+Date: Fri, 18 Dec 2026 23:55:28 -0600
+Subject: [PATCH] Read LLVM 23's RELR and SPARC relocation listings in tests
+
+llvm-readelf 23 prints RELR tables as bitmaps under -r, and names
+R_SPARC_IRELATIVE. List dynamic relocations with --dyn-relocations, which
+expands RELR in old and new versions, and accept the name.
+
+Backported from upstream's 58acba226 and f58d8a5c2.
+---
+ crates/bald-test-support-elf/src/elf_debug.rs | 11 ++++-
+ .../loader_matrix_across_arches.rs            |  3 +-
+ .../packed_dynamic_relocations.rs             | 43 ++++++++++++++-----
+ 3 files changed, 43 insertions(+), 14 deletions(-)
+
+diff --git a/crates/bald-test-support-elf/src/elf_debug.rs b/crates/bald-test-support-elf/src/elf_debug.rs
+index 0ba35d2cd..9b73ea5eb 100644
+--- a/crates/bald-test-support-elf/src/elf_debug.rs
++++ b/crates/bald-test-support-elf/src/elf_debug.rs
+@@ -100,9 +100,16 @@ pub fn relr_places(image: &Path) -> Vec<u64> {
+     let hex = |i: usize| u64::from_str_radix(columns[name + i], 16).unwrap() as usize;
+     let (offset, size) = (hex(3), hex(4));
+     let file = std::fs::read(image).unwrap();
++    assert_eq!(file[4], 2, "expected ELF64");
++    let (words, tail) = file[offset..offset + size].as_chunks::<8>();
++    assert!(tail.is_empty(), "partial RELR word");
+     let (mut places, mut next) = (Vec::new(), 0);
+-    for &word in file[offset..offset + size].as_chunks::<8>().0 {
+-        let word = u64::from_le_bytes(word);
++    for &word in words {
++        let word = match file[5] {
++            1 => u64::from_le_bytes(word),
++            2 => u64::from_be_bytes(word),
++            other => panic!("invalid ELF byte order {other}"),
++        };
+         if word & 1 == 0 {
+             places.push(word);
+             next = word + 8;
+diff --git a/crates/bald/tests/elf_dynamic_links/loader_matrix_across_arches.rs b/crates/bald/tests/elf_dynamic_links/loader_matrix_across_arches.rs
+index 8fd13c533..0e5e92bc0 100644
+--- a/crates/bald/tests/elf_dynamic_links/loader_matrix_across_arches.rs
++++ b/crates/bald/tests/elf_dynamic_links/loader_matrix_across_arches.rs
+@@ -290,10 +290,11 @@ fn a34_dynrunarch_04_protected_ifunc_got_slot_is_relocated() {
+         let gnu = case.dynamic_relocations("gnu.so");
+         // A protected IFUNC binds locally (GNU ld PR 33260 applied to every
+         // target): the slot may also take the resolver's result directly
+-        // through an IRELATIVE record (sparc64's has no name in readelf).
++        // through an IRELATIVE record. LLVM 18 has no name for SPARC's.
+         let relocated = gnu.lines().any(|line| {
+             line.contains(symbolic) && line.contains(" g + 0")
+                 || line.contains("_RELATIVE ")
++                || line.contains("00000000000000f9 R_SPARC_IRELATIVE")
+                 || line.contains("00000000000000f9 Unknown")
+         });
+         assert!(
+diff --git a/crates/bald/tests/elf_dynamic_links/packed_dynamic_relocations.rs b/crates/bald/tests/elf_dynamic_links/packed_dynamic_relocations.rs
+index 38731edef..1ccf7fe14 100644
+--- a/crates/bald/tests/elf_dynamic_links/packed_dynamic_relocations.rs
++++ b/crates/bald/tests/elf_dynamic_links/packed_dynamic_relocations.rs
+@@ -30,7 +30,7 @@ fn has_relr(image: &Path) -> bool {
+ }
+ 
+ /// `(section, type)` for each relocation record `llvm-readelf -r` prints
+-/// (it decodes APS2 and RELR tables).
++/// with an explicit type, including records in APS2 tables.
+ fn relocations(image: &Path) -> Vec<(String, String)> {
+     let mut section = String::new();
+     let mut out = Vec::new();
+@@ -203,18 +203,31 @@ fn lld_mode_emit_relocs_describes_relaxed_x86_sites() {
+     assert_eq!(a64, ["R_AARCH64_TLSIE_ADR_GOTTPREL_PAGE21", "R_AARCH64_TLSIE_LD64_GOTTPREL_LO12_NC"]);
+ }
+ 
+-/// `(r_offset, r_type)` of each dynamic relocation, from the raw `Info` field
+-/// (llvm-readelf 18 has no names for some of these types).
+-fn dynamic_types(image: &Path, wide: bool) -> Vec<(u64, u64)> {
+-    readelf(&["-r", "-W"], image)
++/// The dynamic view expands RELR into ordinary Offset/Info rows on both
++/// LLVM 18 and newer versions, where `-r` prints a separate bitmap table.
++/// Use Info directly because older LLVM lacks names for some relocations.
++fn dynamic_records(image: &Path, wide: bool) -> (Vec<(u64, u64)>, usize) {
++    let mut relr = false;
++    let mut packed = 0;
++    let records = readelf(&["--dyn-relocations", "-W"], image)
+         .lines()
+         .filter_map(|line| {
++            if line.starts_with('\'') {
++                relr = line.starts_with("'RELR'");
++                return None;
++            }
+             let mut fields = line.split_whitespace();
+             let offset = u64::from_str_radix(fields.next()?, 16).ok()?;
+             let info = u64::from_str_radix(fields.next()?, 16).ok()?;
++            packed += usize::from(relr);
+             Some((offset, if wide { info & 0xffff_ffff } else { info & 0xff }))
+         })
+-        .collect()
++        .collect();
++    (records, packed)
++}
++
++fn dynamic_types(image: &Path, wide: bool) -> Vec<(u64, u64)> {
++    dynamic_records(image, wide).0
+ }
+ 
+ #[test]
+@@ -240,14 +253,18 @@ fn aarch64_relr_includes_the_got_slot_for_a_symbol_plus_an_addend() {
+         let x = image.symbol("x");
+         let got = image.expect(".got");
+         let slot = got.addr + 8;
+-        let mut records = dynamic_types(&path, true);
++        let (mut records, packed) = dynamic_records(&path, true);
+         records.sort_unstable();
+         let mut expected = [slot, x, x + 8, x + 16];
+         expected.sort_unstable();
+         assert_eq!(records, expected.map(|site| (site, 1027)), "{pack}");
+         if pack == "pack-relative-relocs" {
+             assert!(has_relr(&path));
+-            assert!(relocations(&path).iter().all(|(section, _)| section == ".relr.dyn"));
++            assert_eq!(packed, expected.len());
++            assert!(image.has(".relr.dyn"));
++            let mut places = bald_test_support_elf::elf_debug::relr_places(&path);
++            places.sort_unstable();
++            assert_eq!(places, expected);
+             let value = u64::from_le_bytes(image.contents(got)[8..16].try_into().unwrap());
+             assert_eq!(value, x + 8);
+         } else {
+@@ -274,12 +291,16 @@ fn ppc64_relr_applies_only_to_whole_words() {
+                 &["-m", emulation, "-shared", "--no-apply-dynamic-relocs", "-z", pack, "mixed.o", "-o", "mixed.so"],
+             );
+             let image = dir.join("mixed.so");
+-            let mut entries = dynamic_types(&image, true);
++            let (mut entries, packed) = dynamic_records(&image, true);
+             entries.sort_unstable();
+             let base = entries[0].0;
+             assert_eq!(entries, [(base, 1), (base + 8, 22), (base + 16, 22), (base + 24, 22)], "{triple} {pack}");
+-            let count = relocations(&image).iter().filter(|(section, _)| section == ".relr.dyn").count();
+-            assert_eq!(count, if pack == "pack-relative-relocs" { 3 } else { 0 });
++            assert_eq!(packed, if pack == "pack-relative-relocs" { 3 } else { 0 });
++            if packed > 0 {
++                let mut places = bald_test_support_elf::elf_debug::relr_places(&image);
++                places.sort_unstable();
++                assert_eq!(places, [base + 8, base + 16, base + 24]);
++            }
+             let data = readelf(&["-x", ".data"], &image);
+             assert!(data.contains(&format!("00000000 {sentinel}")), "{triple} {pack}: {data}");
+         }
