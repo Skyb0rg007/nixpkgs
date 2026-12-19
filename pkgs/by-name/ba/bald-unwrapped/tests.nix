@@ -3,12 +3,14 @@
   stdenv,
   gccStdenv,
   clangStdenv,
+  runCommand,
   buildPackages,
   bald,
   useBaldLinker,
   makeRustPlatform,
   rustc,
   cargo,
+  expat,
   fd,
   hello,
 }:
@@ -84,6 +86,17 @@ lib.optionalAttrs stdenv.hostPlatform.isLinux {
       };
     };
   };
+
+  # libtool probes the linker, and quietly builds only static libraries when it
+  # doesn't recognise it.
+  adapter-libtool =
+    let
+      package = expat.override { stdenv = useBaldLinker stdenv; };
+    in
+    runCommand "bald-adapter-libtool-test" { passthru = { inherit package; }; } ''
+      test -e ${lib.getLib package}/lib/libexpat.so
+      touch $out
+    '';
 
   wrapped-gcc = wrapped "wrapped-gcc" gccStdenv "-B${bald}/bin";
   wrapped-llvm = wrapped "wrapped-llvm" clangStdenv "-fuse-ld=bald";

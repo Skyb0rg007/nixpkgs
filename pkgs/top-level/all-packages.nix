@@ -4394,7 +4394,13 @@ with pkgs;
       extraBuildCommands = ''
         wrap bald ${ldWrapper} ${lib.getExe bald-unwrapped}
         wrap ${targetPrefix}ld.bald ${ldWrapper} ${lib.getExe bald-unwrapped}
-        wrap ${targetPrefix}ld ${ldWrapper} ${lib.getExe bald-unwrapped}
+        # libtool builds no shared libraries unless `ld --help` lists ELF among
+        # the supported targets, which bald only does when run as a GNU-style
+        # linker name. Not in a bin directory, whose parent bald would take for
+        # the name of a cross target.
+        mkdir -p $out/libexec/bald
+        ln -s ${lib.getExe bald-unwrapped} $out/libexec/bald/ld
+        wrap ${targetPrefix}ld ${ldWrapper} $out/libexec/bald/ld
       ''
       + lib.optionalString (targetPrefix != "") ''
         ln -s ${targetPrefix}ld.bald $out/bin/ld.bald
