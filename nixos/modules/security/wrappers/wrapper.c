@@ -160,12 +160,17 @@ static int make_caps_ambient(const char *self_path) {
 // marked SXID_IGNORE (ignored in secure mode), so even the glibc version
 // of this wrapper would leave them intact.
 //
+// LOCALE_ARCHIVE and LOCALE_ARCHIVE_2_27 are added here as these are
+// environment variables added to glibc by nixpkgs in nix-locale-archive.patch.
+//
 // OUTPUT_CHARSET is masked here until glibc releases with a fix for CVE-2026-136270,
 // containing https://sourceware.org/git/?p=glibc.git;a=commitdiff;h=360590d3b2339f1418e82806c334a3dffc7313e7
 //
 // Python, Bash or Perl should *never* be the target of our security wrappers.
 // We mask the most common env vars here just as a precaution, this behavior should not be relied upon.
 #define UNSECURE_ENVVARS_TUNABLES \
+    "LOCALE_ARCHIVE\0" \
+    "LOCALE_ARCHIVE_2_27\0" \
     "MALLOC_CHECK_\0" \
     "MALLOC_TOP_PAD_\0" \
     "MALLOC_PERTURB_\0" \
