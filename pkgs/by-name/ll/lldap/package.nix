@@ -29,7 +29,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
     hash = "sha256-xRJ8hMuM7kBKzAEUg44iWiCAEghtHshsTEORrd3sba0=";
   };
 
-  cargoHash = "sha256-fj4l9Feb7OITvfyJWsZcMn96w5LgzBCdpR5tQiKcWEU=";
+  # Upstream did not update these yet: actix-http (HTTP request smuggling, denial of service),
+  # lettre (SMTP command injection), and others. See https://rustsec.org.
+  cargoPatches = [ ./update-vulnerable-crates.patch ];
+
+  cargoHash = "sha256-pJu74LZjsZxF+f+KlvcCLbv3Zz7Mf76PA2UHj46NT2o=";
   ## workaround for overrideAttrs on buildRustPackage
   ## see https://discourse.nixos.org/t/is-it-possible-to-override-cargosha256-in-buildrustpackage/4393/3
   cargoDeps = rustPlatform.fetchCargoVendor {
