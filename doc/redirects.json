@@ -4633,6 +4633,9 @@
   "importing-a-cargo.lock-file": [
     "index.html#importing-a-cargo.lock-file"
   ],
+  "overriding-locked-crates": [
+    "index.html#overriding-locked-crates"
+  ],
   "cargo-features": [
     "index.html#cargo-features"
   ],

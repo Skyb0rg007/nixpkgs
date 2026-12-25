@@ -1,3 +1,56 @@
+# The names and versions of the crates.io packages in a Cargo.lock
+lockedCrates() {
+    awk -F '"' '
+        /^name = / { name = $2 }
+        /^version = / { version = $2 }
+        $2 == "registry+https://github.com/rust-lang/crates.io-index" { print name, version }
+    ' "$1"
+}
+
+# The names and versions of the crates in cargoLockOverrides, with the newest version last.
+# With --all, this includes the ones that Cargo does not have to use.
+overrideCrates() {
+    local override overrides=()
+    concatTo overrides cargoLockOverrides
+    for override in "${overrides[@]}"; do
+        if [[ -e $override/Cargo.toml ]]; then
+            stripHash "$override"
+        elif [[ ${1-} == --all ]]; then
+            printf '%s\n' "$override"/*-[0-9]* | sed 's/.*\///'
+        fi
+    done | sed -E 's/\.tar\.gz$//; s/-([0-9]+\.[0-9]+\.[0-9]+.*)$/ \1/' | sortVersions
+}
+
+# Prereleases are older than the release, which sort only does with a tilde.
+sortVersions() {
+    tr - '~' | sort --version-sort "$@" | tr '~' -
+}
+
+# Cargo considers versions with the same result to be compatible: 1 for 1.2.3, 0.2 for 0.2.3
+crateSeries() {
+    [[ $1 =~ ^(0\.0\.[0-9]+|0\.[0-9]+|[0-9]+) ]]
+    echo "${BASH_REMATCH[1]}"
+}
+
+isOlderCrate() {
+    [[ $1 != "$2" && $(printf '%s\n' "$1" "$2" | sortVersions | head -1) == "$1" ]]
+}
+
+# Prints the crates in srcLockfile that are older than the ones from overrideCrates.
+outdatedCrates() {
+    local name version new
+    local -A newVersions=()
+    while read -r name version; do
+        newVersions[$name@$(crateSeries "$version")]="$version"
+    done < <(overrideCrates "$@")
+    while read -r name version; do
+        new="${newVersions[$name@$(crateSeries "$version")]-}"
+        if [[ -n $new ]] && isOlderCrate "$version" "$new"; then
+            echo "$name $version -> $new"
+        fi
+    done < <(lockedCrates "$srcLockfile")
+}
+
 cargoSetupPostUnpackHook() {
     echo "Executing cargoSetupPostUnpackHook"
 
@@ -24,6 +77,35 @@ cargoSetupPostUnpackHook() {
     else
         cargoDepsCopy="$(realpath "$(pwd)/$sourceRoot/${cargoRoot:+$cargoRoot/}${cargoVendorDir}")"
     fi
+
+    # Add the crates from cargoLockOverrides to the vendored ones from crates.io.
+    local override crate registry="$cargoDepsCopy/source-registry-0" overrides=()
+    [[ -d $registry ]] || registry="$cargoDepsCopy" # importCargoLock
+    concatTo overrides cargoLockOverrides
+    for override in "${overrides[@]}"; do
+        if [[ ! -e $override/Cargo.toml ]]; then
+            # A directory of crates
+            for crate in "$override"/*-[0-9]*; do
+                if [[ ! -e $crate/Cargo.toml ]]; then
+                    echo "ERROR: $override in cargoLockOverrides is not an unpacked crate"
+                    exit 1
+                fi
+                [[ -e $registry/${crate##*/} ]] || ln -s "$crate" "$registry"
+            done
+            continue
+        fi
+        crate="$(stripHash "$override")"
+        if [[ ! $crate =~ -[0-9]+\.[0-9]+\.[0-9]+ ]]; then
+            echo "ERROR: The name of $override in cargoLockOverrides has to be <crate>-<version>"
+            exit 1
+        fi
+        crate="$registry/${crate%.tar.gz}"
+        if [[ ! -e $crate ]]; then
+            mkdir "$crate"
+            ln -s "$override"/* "$crate"
+            echo '{"files":{}}' > "$crate/.cargo-checksum.json"
+        fi
+    done
 
     if [ ! -d .cargo ]; then
         mkdir .cargo
@@ -86,9 +168,52 @@ cargoSetupPostPatchHook() {
       exit 1
     fi
 
+    if [[ -n $(outdatedCrates) ]]; then
+      cargoSetupUpdateLockfile
+    fi
+
     unset cargoDepsCopy
 
     echo "Finished cargoSetupPostPatchHook"
+}
+
+cargoSetupUpdateLockfile() {
+    echo "Updating Cargo.lock to use cargoLockOverrides"
+
+    # Files outside of sourceRoot are read-only.
+    chmod u+w "$(dirname "$srcLockfile")"
+    if [[ -L $srcLockfile ]]; then
+        # postPatch may have symlinked it from the store.
+        cp --remove-destination --no-preserve=mode "$(realpath "$srcLockfile")" "$srcLockfile"
+    else
+        chmod u+w "$srcLockfile"
+    fi
+
+    # Cargo keeps the old version of a crate or fails if the new one needs newer dependencies.
+    # Only then, also update the dependencies that have a newer version in a directory.
+    local name version scope packages outdated
+    for scope in "" --all; do
+        packages=()
+        while read -r name version _; do
+            packages+=(--package "https://github.com/rust-lang/crates.io-index#$name@$version")
+        done < <(outdatedCrates $scope)
+
+        # The package may support older Rust versions than the new crates.
+        (
+            cd "$(dirname "$srcLockfile")" &&
+                CARGO_RESOLVER_INCOMPATIBLE_RUST_VERSIONS=allow cargo update --offline "${packages[@]}"
+        ) || [[ -z $scope ]]
+
+        outdated="$(outdatedCrates)"
+        if [[ -z $outdated ]]; then
+            return
+        fi
+    done
+
+    echo "ERROR: Cargo did not update these crates to the version in cargoLockOverrides:"
+    echo "$outdated"
+    echo "Another crate may require the old version, or the new one needs a crate that is missing."
+    exit 1
 }
 
 cargoUseSystemLibs() {

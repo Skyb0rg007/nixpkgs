@@ -218,6 +218,34 @@ rustPlatform.buildRustPackage {
 }
 ```
 
+### Overriding locked crates {#overriding-locked-crates}
+
+To use a newer compatible version of a crate than the one in `Cargo.lock`, for example because of a
+security fix, add it to `cargoLockOverrides`:
+
+```nix
+rustPlatform.buildRustPackage {
+  # ...
+  cargoLockOverrides = [
+    (fetchCrate {
+      pname = "rustls";
+      version = "0.23.5";
+      hash = "sha256-...";
+    })
+  ];
+}
+```
+
+`cargoSetupHook` adds these crates to the vendored ones, and updates `Cargo.lock` after `postPatch`
+if it has older compatible versions of them. The build fails if Cargo keeps one of the old versions.
+`cargoHash` stays the same.
+
+If a new version needs other crates that are not in `Cargo.lock`, add these as well. The list can
+also have directories with multiple crates, like the ones from `importCargoLock`. Cargo can use the
+crates from there, but does not have to.
+
+If the package requires an exact version, like `rustls = "=0.23.40"`, change this in `postPatch`.
+
 ### Cargo features {#cargo-features}
 
 You can disable default features using `buildNoDefaultFeatures`, and
