@@ -31,7 +31,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
     echo 'pub const VERSION: &str = "${finalAttrs.version}";' > crates/utils/src/version.rs
   '';
 
-  cargoHash = "sha256-7PbCiP3smT2ncdb/l0kc0hb8P0xosDsCWkKPtHBGNpg=";
+  # Upstream did not update these yet: actix-http (HTTP request smuggling, denial of service),
+  # lettre (SMTP command injection), and others. See https://rustsec.org.
+  cargoPatches = [ ./update-vulnerable-crates.patch ];
+
+  cargoHash = "sha256-ooSIeNcEq7tTeua4iqrcPYjig+QgHzK6y+t8O8qDRxc=";
 
   buildInputs = [
     aws-lc
