@@ -1,5 +1,6 @@
 {
   lib,
+  aws-lc,
   rustPlatform,
   fetchFromGitHub,
   cacert,
@@ -15,16 +16,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "qdrant";
-  version = "1.18.2";
+  version = "1.21.0";
 
   src = fetchFromGitHub {
     owner = "qdrant";
     repo = "qdrant";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-HLISCnfYM07jJ1jfER6i+zMlzYxWq+DJ2FVgpjkTytg=";
+    hash = "sha256-c6UGJ64J5S0HUnRRCK/gD9cNGqIxdqtOWglsTP26x10=";
   };
 
-  cargoHash = "sha256-QG4HMADZmOu5ilFZBqogdrwBaBegoqNP9GvsDddUYbs=";
+  cargoHash = "sha256-SEXQLGpR4gJsWH78lYU/s+yRImqpHFWIenVHpHUx8Xk=";
 
   nativeBuildInputs = [
     protobuf
@@ -33,6 +34,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   ];
 
   buildInputs = [
+    aws-lc
     openssl
     rust-jemalloc-sys
     rust-jemalloc-sys-unprefixed
