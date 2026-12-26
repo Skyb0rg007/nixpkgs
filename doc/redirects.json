@@ -4636,6 +4636,15 @@
   "overriding-locked-crates": [
     "index.html#overriding-locked-crates"
   ],
+  "rust-crates": [
+    "index.html#rust-crates"
+  ],
+  "rust-crates-outdated": [
+    "index.html#rust-crates-outdated"
+  ],
+  "rust-crates-updating": [
+    "index.html#rust-crates-updating"
+  ],
   "cargo-features": [
     "index.html#cargo-features"
   ],

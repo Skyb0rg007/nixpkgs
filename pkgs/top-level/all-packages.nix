@@ -3628,6 +3628,9 @@ with pkgs;
   rustPackages_1_100 = rust_1_100.packages.stable;
   rustPackages = rustPackages_1_100;
 
+  # These are used in nativeBuildInputs
+  rustCrates = callPackage ../development/rust-crates { };
+
   inherit (rustPackages)
     cargo
     cargo-auditable-cargo-wrapper

@@ -219,6 +219,7 @@ nixos/modules/installer/tools/nix-fallback-paths.nix  @Artturin @Ericson2314 @lo
 # Rust
 /pkgs/development/compilers/rust @NixOS/rust @alyssais
 /pkgs/build-support/rust @NixOS/rust
+/pkgs/development/rust-crates @NixOS/rust
 /pkgs/build-support/rust/fetch-cargo-vendor* @TomaSajt
 /doc/languages-frameworks/rust.section.md @NixOS/rust @NixOS/documentation-team
 

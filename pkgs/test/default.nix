@@ -188,6 +188,7 @@ in
   cargoLockOverrides = recurseIntoAttrs (
     callPackage ../build-support/rust/test/cargo-lock-overrides { }
   );
+  rustCrates = recurseIntoAttrs (callPackage ../build-support/rust/test/rust-crates { });
 
   vim = callPackage ./vim { };
 

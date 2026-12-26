@@ -246,6 +246,79 @@ crates from there, but does not have to.
 
 If the package requires an exact version, like `rustls = "=0.23.40"`, change this in `postPatch`.
 
+### Using crates from nixpkgs {#rust-crates}
+
+`rustCrates` has setup hooks for security-critical crates. They replace the version of the crate
+that a package vendors with the one from nixpkgs, so that a security update reaches all packages:
+
+```nix
+{
+  nativeBuildInputs = [ rustCrates.rustls_0_23 ];
+}
+```
+
+There are hooks for `aws-lc-rs`, `h2`, `openssl`, `quinn-proto`, `ring`, `rustls`,
+`rustls-webpki`, `webpki-root-certs` and `webpki-roots`. Their names have the versions that Cargo
+considers to be compatible: `rustls_0_23` replaces every older 0.23 version, and `webpki-roots_1`
+every older 1.x version. If a package vendors multiple incompatible versions, it needs a hook for
+each. A hook also replaces the other crates that it depends on. For example, `rustCrates.rustls_0_23`
+includes `ring_0_17`.
+
+If a package uses one of the hooks, it needs the hooks for all of these crates that it vendors.
+Otherwise, it fails to build, and the error message has the missing hooks. This way, an update of a
+crate only rebuilds the packages that use it.
+
+Add the hooks to the derivation that runs Cargo. They can not replace forks from Git, and do not work
+with `cargoVendorDir`.
+
+The hooks add the crates to [`cargoLockOverrides`](#overriding-locked-crates), which needs `cargo`
+and `cargoSetupHook`. `buildRustPackage` adds these. Other dependencies, like `libc`, are only updated
+if a new version of one of the crates needs it.
+
+Hooks that can replace `aws-lc-rs` also add `aws-lc` and `pkg-config`, because it uses the library
+from nixpkgs. They do not add it for platforms that `aws-lc` does not support, like Windows.
+
+#### Outdated crates {#rust-crates-outdated}
+
+`rustCrates` only has versions that upstream still supports. If a package vendors one without a hook,
+and it is not possible to update this dependency, list it in `allowOutdatedCrates`. Otherwise, the
+other hooks fail:
+
+```nix
+{
+  nativeBuildInputs = [ rustCrates.rustls_0_23 ];
+  allowOutdatedCrates = [
+    "rustls@0.21"
+    "rustls-webpki@0.101"
+  ];
+}
+```
+
+The error message has the missing ones. They also have to be removed once the package does not use
+them anymore. If all of the crates are outdated, use `rustCrates.checkHook`, which only
+checks the list.
+
+In rare cases, a package can not use the version from nixpkgs because of a conflict with its other
+dependencies. Then add the crate to the list as well, and explain the reason in a comment.
+
+#### Updating the crates {#rust-crates-updating}
+
+Every hook has an [update script](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#automatic-package-updates),
+which updates the crate to the newest compatible version:
+
+```ShellSession
+$ nix-shell maintainers/scripts/update.nix --argstr package rustCrates.rustls_0_23 --argstr commit true
+```
+
+With `--argstr path rustCrates` instead of `package`, it makes a commit for every crate that has an update. This rebuilds
+all packages that use a hook with the crate, so it should go to `staging`. The dependencies of the
+crates are only updated if the new version needs it.
+
+To support a new incompatible version of a crate, or to add another crate, edit `Cargo.toml` there.
+A new version does not rebuild existing packages, but remove it from `allowOutdatedCrates` in the ones
+that already use it. If it is another crate, packages that vendor it fail to build until they use its
+hook, so change them at the same time.
+
 ### Cargo features {#cargo-features}
 
 You can disable default features using `buildNoDefaultFeatures`, and
