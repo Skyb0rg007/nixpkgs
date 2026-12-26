@@ -35,18 +35,19 @@ buildPythonPackage rec {
     hash = "sha256-IyIzh+VrE9tcB604PSgLCENzAtLBX2Klr+r8klGI324=";
   };
 
+  # Cargo only reads the lockfile at the workspace root.
   postPatch = ''
-    cd crates/css-inline-python
     ln -s ${./Cargo.lock} Cargo.lock
 
     # don't rebuild std
-    rm .cargo/config.toml
+    rm crates/css-inline-python/.cargo/config.toml
   '';
+
+  buildAndTestSubdir = "crates/css-inline-python";
 
   cargoDeps = rustPlatform.fetchCargoVendor {
     inherit pname version src;
     postPatch = ''
-      cd crates/css-inline-python
       ln -s ${./Cargo.lock} Cargo.lock
     '';
     hash = "sha256-EMOdx8jpXkYaZUlJXPVLHB7WsUGnguqjXBv4U5u5OEA=";
@@ -71,6 +72,10 @@ buildPythonPackage rec {
     hypothesis
     pytestCheckHook
   ];
+
+  preCheck = ''
+    cd "$buildAndTestSubdir"
+  '';
 
   disabledTests = [
     # fails to connect to local server
