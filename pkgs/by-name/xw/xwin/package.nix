@@ -1,5 +1,6 @@
 {
   lib,
+  rustCrates,
   rustPlatform,
   fetchFromGitHub,
   openssl,
@@ -21,6 +22,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
   cargoHash = "sha256-34v/YDT0Juwjv8EbwsOsmbp/Q89Z4c+BYxcA60X7Q3A=";
 
   nativeBuildInputs = [
+    rustCrates.rustls_0_23
+    rustCrates.webpki-root-certs_1
+    rustCrates.webpki-roots_1
     pkg-config
   ];
 

@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  rustCrates,
   rustPlatform,
   fetchFromGitHub,
   fetchYarnDeps,
@@ -23,6 +24,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   };
 
   nativeBuildInputs = [
+    rustCrates.h2_0_4
     yarn
     nodejs-slim
     fixup-yarn-lock

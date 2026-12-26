@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  rustCrates,
   rustPlatform,
   fetchFromGitHub,
   cargo-tauri,
@@ -104,6 +105,8 @@ let
     };
 
     nativeBuildInputs = [
+      rustCrates.openssl_0_10
+      rustCrates.rustls_0_23
       pkg-config
     ];
 

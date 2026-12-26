@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  rustCrates,
   rustPlatform,
   fetchFromGitHub,
   buildPackages,
@@ -21,6 +22,10 @@ let
     lts-36 = {
       version = "36.0.23";
       hash = "sha256-OLZi2p67aLYw8lLajzR/vmBZ/Y+Z+jGkvpZE0GBqs6g=";
+      allowOutdatedCrates = [
+        "rustls-webpki@0.102"
+        "rustls@0.22"
+      ];
       cargoHash = "sha256-+sDjlI1XHWrXZw50B11Y4A2bJwFCgFMgnCh26i5Jpfg=";
     };
     lts-48 = {
@@ -54,6 +59,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   auditable = false;
 
   cargoHash = source.cargoHash;
+  allowOutdatedCrates = source.allowOutdatedCrates or [ ];
   cargoBuildFlags = [
     "--package"
     "wasmtime-cli"
@@ -70,6 +76,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
   __structuredAttrs = true;
 
   nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.openssl_0_10
+    rustCrates.rustls_0_23
+    rustCrates.webpki-root-certs_1
+    rustCrates.webpki-roots_1
     cmake
     pkg-config
     installShellFiles

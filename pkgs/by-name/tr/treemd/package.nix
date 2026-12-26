@@ -1,5 +1,6 @@
 {
   lib,
+  rustCrates,
   rustPlatform,
   fetchFromGitHub,
   pkg-config,
@@ -24,7 +25,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   cargoHash = "sha256-R62g2wIXjgcaI03V1WELVX6Qx+47dIo/7/d3JnKyn20=";
 
-  nativeBuildInputs = [ pkg-config ];
+  nativeBuildInputs = [
+    rustCrates.rustls_0_23
+    rustCrates.webpki-roots_1
+    pkg-config
+  ];
 
   buildInputs = [ oniguruma ];
 

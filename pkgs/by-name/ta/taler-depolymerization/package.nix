@@ -1,5 +1,6 @@
 {
   lib,
+  rustCrates,
   rustPlatform,
   fetchgit,
 }:
@@ -14,6 +15,16 @@ rustPlatform.buildRustPackage {
   };
 
   cargoHash = "sha256-P0VrXYbO4RD3cNTai2hfTksbiGldkwoYgZm+C5Jh/4Y=";
+
+  allowOutdatedCrates = [
+    "rustls@0.22"
+    "rustls-webpki@0.102"
+  ];
+
+  nativeBuildInputs = [
+    rustCrates.ring_0_17
+    rustCrates.webpki-roots_0_26
+  ];
 
   outputs = [
     "out"

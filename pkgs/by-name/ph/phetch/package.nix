@@ -2,6 +2,7 @@
   lib,
   fetchFromGitHub,
   installShellFiles,
+  rustCrates,
   rustPlatform,
   pkg-config,
   openssl,
@@ -28,6 +29,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   cargoHash = "sha256-2lbQAM3gdytXsoMFzKwLWA1hvQIJf1vBdMRpYx/VLVg=";
 
   nativeBuildInputs = [
+    rustCrates.openssl_0_10
     installShellFiles
     pkg-config
     scdoc

@@ -1,6 +1,7 @@
 {
   lib,
   clangStdenv,
+  rustCrates,
   rustPlatform,
   fetchFromGitHub,
   fetchzip,
@@ -103,6 +104,11 @@ in
   '';
 
   nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.quinn-proto_0_11
+    rustCrates.rustls_0_23
+    rustCrates.webpki-root-certs_1
+    rustCrates.webpki-roots_1
     makeBinaryWrapper
     pkg-config
     rustPlatform.bindgenHook

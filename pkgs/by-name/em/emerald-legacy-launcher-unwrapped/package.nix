@@ -2,6 +2,7 @@
   lib,
   fetchFromGitHub,
   stdenv,
+  rustCrates,
   rustPlatform,
   cargo-tauri,
   nodejs,
@@ -46,7 +47,19 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   __structuredAttrs = true;
 
+  allowOutdatedCrates = [
+    "h2@0.3"
+    "rustls@0.21"
+    "rustls@0.22"
+    "rustls-webpki@0.101"
+    "rustls-webpki@0.102"
+    "webpki-roots@0.25"
+  ];
+
   nativeBuildInputs = [
+    rustCrates.rustls_0_23
+    rustCrates.webpki-root-certs_1
+    rustCrates.webpki-roots_0_26
     cargo-tauri.hook
     nodejs
     pkg-config

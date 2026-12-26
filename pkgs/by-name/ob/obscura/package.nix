@@ -2,6 +2,7 @@
   lib,
   callPackage,
   fetchFromGitHub,
+  rustCrates,
   rustPlatform,
   openssl,
   pkg-config,
@@ -39,6 +40,10 @@ rustPlatform.buildRustPackage rec {
   ];
 
   nativeBuildInputs = [
+    rustCrates.quinn-proto_0_11
+    rustCrates.rustls_0_23
+    rustCrates.webpki-root-certs_1
+    rustCrates.webpki-roots_0_26
     pkg-config
     # Sets LIBCLANG_PATH/BINDGEN_EXTRA_CLANG_ARGS for crates using the
     # `bindgen` crate at build time (e.g. boringssl's rust bindings).

@@ -7,6 +7,7 @@
   gitMinimal,
   openssl,
   pkg-config,
+  rustCrates,
   rustPlatform,
   zstd,
 }:
@@ -27,6 +28,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
   cargoHash = "sha256-ccrQGv31gXyVQXZN4rjmYN7iriM84ZMeXmo8Tbr0EZU=";
 
   nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.quinn-proto_0_11
+    rustCrates.rustls_0_23
+    rustCrates.webpki-root-certs_1
+    rustCrates.webpki-roots_1
     clang
     cmake
     gitMinimal

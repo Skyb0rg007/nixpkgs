@@ -1,6 +1,7 @@
 {
   lib,
   rust,
+  rustCrates,
   rustPlatform,
   fetchFromGitHub,
   nix-update-script,
@@ -85,6 +86,10 @@ rustPlatform.buildRustPackage rec {
   env.RUSTFLAGS = "--cfg system_certs";
 
   nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.quinn-proto_0_11
+    rustCrates.rustls_0_23
+    rustCrates.webpki-roots_0_26
     cargo-tauri.hook
     pkg-config
     wrapGAppsHook3
@@ -107,6 +112,10 @@ rustPlatform.buildRustPackage rec {
   # Required to remove profiling arguments which conflict with this builder
   postPatch = ''
     rm .cargo/config.toml
+
+    # The patch must match a single version, but rustCrates can add a newer one.
+    substituteInPlace Cargo.toml \
+      --replace-fail 'tracing = "0.1' 'tracing = "=0.1'
     ln -s ${frontend} gui-client/dist
 
     substituteInPlace gui-client/src-tauri/tauri.conf.json \

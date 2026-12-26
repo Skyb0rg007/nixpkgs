@@ -1,6 +1,7 @@
 {
   lib,
   fetchFromGitHub,
+  rustCrates,
   rustPlatform,
   notmuch,
 }:
@@ -17,6 +18,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
   };
 
   cargoHash = "sha256-LyiJYKhoSXVf1P+nu56Wgp+z8biPpt0tWgPZQrB2NNQ=";
+
+  allowOutdatedCrates = [
+    "ring@0.16"
+    "rustls@0.20"
+    "webpki-roots@0.22"
+  ];
+
+  nativeBuildInputs = [ rustCrates.checkHook ];
 
   buildInputs = [
     notmuch

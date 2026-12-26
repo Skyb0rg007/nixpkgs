@@ -1,5 +1,6 @@
 {
   lib,
+  rustCrates,
   rustPlatform,
   fetchFromGitHub,
   fetchpatch,
@@ -34,7 +35,18 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   cargoHash = "sha256-n2STJfX1sEeSbr3v9xst3S7UgLrUIdqfokqlHLWCVzY=";
 
+  allowOutdatedCrates = [
+    "h2@0.3"
+    "rustls@0.21"
+    "rustls@0.22"
+    "rustls-webpki@0.101"
+    "rustls-webpki@0.102"
+    "webpki-roots@0.25"
+  ];
+
   nativeBuildInputs = [
+    rustCrates.ring_0_17
+    rustCrates.webpki-roots_0_26
     cmake
     pkg-config
     protobuf

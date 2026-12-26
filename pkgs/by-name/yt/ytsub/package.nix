@@ -1,6 +1,7 @@
 {
   lib,
   fetchFromGitHub,
+  rustCrates,
   rustPlatform,
   pkg-config,
   aws-lc,
@@ -21,7 +22,19 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   cargoHash = "sha256-5siJSf4NzgyPbGcqziNR6ms5eneeZSt+tvQ/EICMZ8s=";
 
-  nativeBuildInputs = [ pkg-config ];
+  postPatch = ''
+    # Upstream requires an exact version, but use the one from rustCrates
+    substituteInPlace Cargo.toml \
+      --replace-fail 'h2 = "=' 'h2 = "'
+  '';
+
+  nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.quinn-proto_0_11
+    rustCrates.rustls_0_23
+    rustCrates.webpki-root-certs_1
+    pkg-config
+  ];
 
   buildInputs = [
     aws-lc

@@ -1,5 +1,6 @@
 {
   lib,
+  rustCrates,
   rustPlatform,
   fetchFromGitHub,
   nix-update-script,
@@ -17,6 +18,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
   };
 
   cargoHash = "sha256-z/7EhCnyuhZfVhJZPBa4EDKKe0o7RppNTWYRYrp4z1o=";
+
+  nativeBuildInputs = [
+    rustCrates.quinn-proto_0_11
+    rustCrates.rustls_0_23
+    rustCrates.webpki-roots_1
+  ];
 
   # the test_project tests require internet access
   checkFlags = [ "--skip=test_project" ];

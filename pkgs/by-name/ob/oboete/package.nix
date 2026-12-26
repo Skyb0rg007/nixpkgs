@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  rustCrates,
   rustPlatform,
   fetchFromGitHub,
   just,
@@ -24,6 +25,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
   cargoHash = "sha256-36UnZny0xcFgeciQx/XG/2Ho/Jap2EDs+wFrGKlYpb4=";
 
   nativeBuildInputs = [
+    rustCrates.rustls_0_23
+    rustCrates.webpki-roots_1
     libcosmicAppHook
     just
   ];

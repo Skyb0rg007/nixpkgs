@@ -2,6 +2,7 @@
   lib,
   stdenv,
   callPackage,
+  rustCrates,
   rustPlatform,
   fetchFromGitLab,
 
@@ -25,7 +26,19 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   cargoHash = "sha256-xMeypqecqYSugmFxSuaC+ZI55XD90ouwG4IYFhS4RpQ=";
 
-  nativeBuildInputs = [ installShellFiles ];
+  postPatch = ''
+    # cargo update would choose the wrong version of hashbrown for this
+    substituteInPlace $cargoDepsCopy/*/pingora-lru-*/Cargo.toml \
+      --replace-fail $'[dependencies.hashbrown]\nversion = "0"' $'[dependencies.hashbrown]\nversion = "0.17"'
+  '';
+
+  nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.rustls_0_23
+    rustCrates.webpki-root-certs_1
+    rustCrates.webpki-roots_1
+    installShellFiles
+  ];
 
   # cross compiling for linux target
   buildInputs =

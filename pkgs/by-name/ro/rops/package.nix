@@ -1,5 +1,6 @@
 {
   lib,
+  rustCrates,
   rustPlatform,
   fetchFromGitHub,
   nix-update-script,
@@ -17,6 +18,17 @@ rustPlatform.buildRustPackage (finalAttrs: {
   };
 
   cargoHash = "sha256-cSxPt4TQULewx9UdbDHP8YS+EY2C+pRBP8k3AmfcueM=";
+
+  allowOutdatedCrates = [
+    "h2@0.3"
+    "rustls@0.21"
+    "rustls-webpki@0.101"
+  ];
+
+  nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.rustls_0_23
+  ];
 
   # will true when tests is fixed from source.
   doCheck = false;

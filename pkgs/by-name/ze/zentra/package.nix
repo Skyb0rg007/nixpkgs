@@ -7,6 +7,7 @@
   nix-update-script,
   openssl,
   pkg-config,
+  rustCrates,
   rustPlatform,
   versionCheckHook,
   writableTmpDirAsHomeHook,
@@ -27,6 +28,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
   cargoHash = "sha256-nWw0Llc8+lomBMKcf0MJ86ASqHpmIfXdWTKSAtL6K/A=";
 
   nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.openssl_0_10
+    rustCrates.rustls_0_23
     gitMinimal
     makeWrapper
     pkg-config

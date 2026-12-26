@@ -4,6 +4,7 @@
   nix-update-script,
   openssl,
   pkg-config,
+  rustCrates,
   rustPlatform,
   versionCheckHook,
   writableTmpDirAsHomeHook,
@@ -22,7 +23,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   cargoHash = "sha256-cXZvuMcNGNWU61ll2dAFxPKWujJNzXpC8aP5vxDONkY=";
 
-  nativeBuildInputs = [ pkg-config ];
+  nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.quinn-proto_0_11
+    rustCrates.rustls_0_23
+    rustCrates.webpki-roots_1
+    pkg-config
+  ];
 
   buildInputs = [ openssl ];
 

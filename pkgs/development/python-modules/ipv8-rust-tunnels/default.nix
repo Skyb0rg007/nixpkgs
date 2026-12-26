@@ -3,6 +3,7 @@
   buildPythonPackage,
   fetchPypi,
   perl,
+  rustCrates,
   rustPlatform,
   pkg-config,
   openssl,
@@ -31,6 +32,7 @@ buildPythonPackage (finalAttrs: {
   };
 
   nativeBuildInputs = with rustPlatform; [
+    rustCrates.openssl_0_10
     cargoSetupHook
     maturinBuildHook
     perl

@@ -3,6 +3,7 @@
   lib,
   nettle_3,
   nix-update-script,
+  rustCrates,
   rustPlatform,
   pkg-config,
   pcsclite,
@@ -24,7 +25,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   cargoHash = "sha256-LT2GZrz0fspYuM/NwhM4dbV2votxSou20l4TbIg2D3A=";
 
+  allowOutdatedCrates = [ "h2@0.3" ];
+
   nativeBuildInputs = [
+    rustCrates.openssl_0_10
     pkg-config
     rustPlatform.bindgenHook
   ];

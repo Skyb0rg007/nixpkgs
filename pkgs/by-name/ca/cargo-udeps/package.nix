@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  rustCrates,
   rustPlatform,
   fetchFromGitHub,
   pkg-config,
@@ -23,7 +24,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   cargoHash = "sha256-DGfAsBucFRFJkjmJkpTpNfQO79jaNa5NezXKf7hYYeM=";
 
-  nativeBuildInputs = [ pkg-config ];
+  nativeBuildInputs = [
+    rustCrates.openssl_0_10
+    pkg-config
+  ];
 
   # TODO figure out how to use provided curl instead of compiling curl from curl-sys
   buildInputs = [

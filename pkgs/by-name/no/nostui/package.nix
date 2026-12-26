@@ -1,6 +1,7 @@
 {
   lib,
   fetchFromGitHub,
+  rustCrates,
   rustPlatform,
 }:
 
@@ -23,6 +24,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
   ];
 
   cargoHash = "sha256-X5VeL9oWjqoWmXQTCINvvFLdXqCyhO01ckDU7x42Teo=";
+
+  nativeBuildInputs = [
+    rustCrates.rustls_0_23
+    rustCrates.webpki-roots_0_26
+  ];
 
   meta = {
     homepage = "https://github.com/akiomik/nostui";

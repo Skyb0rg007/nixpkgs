@@ -2,6 +2,7 @@
   lib,
   aws-lc,
   pkg-config,
+  rustCrates,
   rustPlatform,
   fetchFromGitHub,
   cacert,
@@ -24,7 +25,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   cargoHash = "sha256-wHuf+dlqAsD63gJH44w6r3+sPMJdFYxSReuqW8NCyng=";
 
-  nativeBuildInputs = [ pkg-config ];
+  nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.quinn-proto_0_11
+    rustCrates.rustls_0_23
+    rustCrates.webpki-root-certs_1
+    rustCrates.webpki-roots_1
+    pkg-config
+  ];
 
   buildInputs = [ aws-lc ];
 

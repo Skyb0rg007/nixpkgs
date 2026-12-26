@@ -1,5 +1,6 @@
 {
   lib,
+  rustCrates,
   rustPlatform,
   fetchFromGitHub,
   pkg-config,
@@ -22,7 +23,18 @@ rustPlatform.buildRustPackage (finalAttrs: {
     hash = "sha256-EiBQDMiqqDrJ+FpMbdNZW1DtKxTpVMSfibQlHXs+iLM=";
   };
 
+  allowOutdatedCrates = [
+    "h2@0.3"
+    "rustls@0.21"
+    "rustls-webpki@0.101"
+    "webpki-roots@0.25"
+  ];
+
   nativeBuildInputs = [
+    rustCrates.openssl_0_10
+    rustCrates.quinn-proto_0_11
+    rustCrates.rustls_0_23
+    rustCrates.webpki-roots_1
     pkg-config
     installShellFiles
     getconf

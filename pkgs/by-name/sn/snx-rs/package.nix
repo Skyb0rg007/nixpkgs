@@ -6,6 +6,7 @@
   lib,
   openssl,
   pkg-config,
+  rustCrates,
   rustPlatform,
   wrapGAppsHook4,
   graphene,
@@ -27,6 +28,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   passthru.updateScript = nix-update-script { };
 
   nativeBuildInputs = [
+    rustCrates.openssl_0_10
     pkg-config
     wrapGAppsHook4
   ];

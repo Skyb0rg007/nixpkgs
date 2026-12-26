@@ -1,4 +1,5 @@
 {
+  rustCrates,
   rustPlatform,
   lib,
   fetchFromGitHub,
@@ -46,7 +47,10 @@ rustPlatform.buildRustPackage rec {
     openssl
   ];
 
+  allowOutdatedCrates = [ "h2@0.3" ];
+
   nativeBuildInputs = [
+    rustCrates.openssl_0_10
     pkg-config
     protobuf
     rustPlatform.bindgenHook

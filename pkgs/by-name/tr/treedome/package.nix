@@ -10,6 +10,7 @@
   nodejs,
   openssl,
   pkg-config,
+  rustCrates,
   rustPlatform,
   webkitgtk_4_1,
   libayatana-appindicator,
@@ -42,6 +43,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   '';
 
   nativeBuildInputs = [
+    rustCrates.openssl_0_10
     cargo-tauri.hook
     nodejs
     pkg-config

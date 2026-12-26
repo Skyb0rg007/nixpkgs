@@ -1,5 +1,6 @@
 {
   lib,
+  rustCrates,
   rustPlatform,
   fetchFromGitLab,
   fetchpatch,
@@ -38,6 +39,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
   cargoHash = "sha256-xPF3HeDU6AXQ0M4utko3SCuLVBjj/qMjTCeSUT6kGmo=";
 
   nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.openssl_0_10
+    rustCrates.rustls_0_23
     gpgme
     installShellFiles
     pkg-config

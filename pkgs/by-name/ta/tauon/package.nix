@@ -29,6 +29,7 @@
   wavpack,
   ffmpeg,
   pulseaudio,
+  rustCrates,
   rustPlatform,
   withDiscordRPC ? true,
 }:
@@ -46,6 +47,10 @@ let
     inherit version;
     src = "${src}/src/lrclib-solver";
     cargoHash = "sha256-uNEf0d462W9mJHGLeAE/aLjpyzKT5orKZ7BYQ+53msY=";
+
+    nativeBuildInputs = [
+      rustCrates.ring_0_17
+    ];
 
     meta = {
       mainProgram = "lrclib-solver";

@@ -2,6 +2,7 @@
   lib,
   clangStdenv,
   fetchFromGitHub,
+  rustCrates,
   rustPlatform,
 
   meson,
@@ -47,7 +48,14 @@ clangStdenv.mkDerivation (finalAttrs: {
     hash = "sha256-LhSeLoB/0JE4u6Q5W6LQmBexKHFWSmHfoVlih0zSA2g=";
   };
 
+  allowOutdatedCrates = [ "h2@0.3" ];
+
   nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.openssl_0_10
+    rustCrates.quinn-proto_0_11
+    rustCrates.rustls_0_23
+    rustCrates.webpki-root-certs_1
     meson
     ninja
     pkg-config

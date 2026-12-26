@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  rustCrates,
   rustPlatform,
   fetchFromCodeberg,
   pkg-config,
@@ -29,7 +30,18 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   cargoHash = "sha256-PfbDod1vQDnWqbhRgXbOvidxGWIXIe7XIgqiLVbovh0=";
 
-  nativeBuildInputs = [ pkg-config ];
+  allowOutdatedCrates = [
+    "h2@0.3"
+    "rustls@0.21"
+    "rustls-webpki@0.101"
+    "webpki-roots@0.25"
+  ];
+
+  nativeBuildInputs = [
+    rustCrates.openssl_0_10
+    rustCrates.ring_0_17
+    pkg-config
+  ];
   buildInputs = (lib.optional (!stdenv.hostPlatform.isDarwin) openssl) ++ [
     sqlite
   ];

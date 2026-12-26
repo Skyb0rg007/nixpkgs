@@ -1,6 +1,7 @@
 {
   lib,
   libgit2,
+  rustCrates,
   rustPlatform,
   fetchFromGitLab,
   openssl,
@@ -34,6 +35,9 @@ rustPlatform.buildRustPackage (final: {
   ];
 
   nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.openssl_0_10
+    rustCrates.rustls_0_23
     pkg-config
     rustPlatform.bindgenHook
     installShellFiles

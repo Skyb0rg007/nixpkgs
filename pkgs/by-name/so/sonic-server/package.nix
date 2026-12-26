@@ -6,6 +6,7 @@
   nixosTests,
   pkg-config,
   rust-jemalloc-sys-unprefixed,
+  rustCrates,
   rustPlatform,
   versionCheckHook,
   zstd,
@@ -25,6 +26,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
   cargoHash = "sha256-HahfO0WcaCjGrTkfVTge/LP/H/rQN0PqrusGYp80RBY=";
 
   nativeBuildInputs = [
+    rustCrates.rustls_0_23
+    rustCrates.webpki-roots_0_26
     pkg-config
     rustPlatform.bindgenHook
   ];

@@ -1,6 +1,7 @@
 {
   lib,
   protobuf,
+  rustCrates,
   rustPlatform,
   fetchFromGitHub,
   pkgsBuildHost,
@@ -34,6 +35,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
   cargoHash = "sha256-DD8VS79jZ+YPQY1iVqDIbBh3/gtsuhA5Wj6H4CwegKQ=";
 
   nativeBuildInputs = [
+    rustCrates.quinn-proto_0_11
+    rustCrates.rustls_0_23
+    rustCrates.webpki-root-certs_1
     protobuf
     pkg-config
   ];

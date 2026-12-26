@@ -2,6 +2,7 @@
   lib,
   buildPythonPackage,
   fetchFromGitHub,
+  rustCrates,
   rustPlatform,
   pkg-config,
   pkgs,
@@ -73,6 +74,9 @@ let
       cargoRoot = "..";
 
       nativeBuildInputs = [
+        rustCrates.h2_0_4
+        rustCrates.quinn-proto_0_11
+        rustCrates.rustls_0_23
         pkg-config
         rustPlatform.cargoSetupHook
         rustPlatform.maturinBuildHook

@@ -1,5 +1,6 @@
 {
   lib,
+  rustCrates,
   rustPlatform,
   fetchFromGitHub,
   pkg-config,
@@ -17,7 +18,17 @@ rustPlatform.buildRustPackage (finalAttrs: {
   };
 
   cargoHash = "sha256-3Atv3lEQIiM5MNjdQdLUnUDb3rHICxDAhQq0yuLSgtA=";
-  nativeBuildInputs = [ pkg-config ];
+  # The dependencies require an older version of libc, which is not compatible with the current quinn-proto
+  allowOutdatedCrates = [ "quinn-proto@0.11" ];
+
+  nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.openssl_0_10
+    rustCrates.rustls_0_23
+    rustCrates.webpki-root-certs_1
+    rustCrates.webpki-roots_1
+    pkg-config
+  ];
 
   buildNoDefaultFeatures = true;
 

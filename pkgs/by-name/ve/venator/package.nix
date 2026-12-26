@@ -7,6 +7,7 @@
   nodejs,
   npmHooks,
   pkg-config,
+  rustCrates,
   rustPlatform,
   sqlite,
   stdenv,
@@ -45,6 +46,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   };
 
   nativeBuildInputs = [
+    rustCrates.h2_0_4
     cargo-tauri.hook
     nodejs
     npmHooks.npmConfigHook

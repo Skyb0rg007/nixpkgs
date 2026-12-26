@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchCrate,
+  rustCrates,
   rustPlatform,
   installShellFiles,
   pkg-config,
@@ -36,6 +37,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
   # Tests require a TTY, which the Nix sandbox does not provide.
   doCheck = false;
   nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.openssl_0_10
+    rustCrates.quinn-proto_0_11
+    rustCrates.rustls_0_23
+    rustCrates.webpki-root-certs_1
     installShellFiles
     pkg-config
   ];

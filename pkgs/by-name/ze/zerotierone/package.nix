@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  rustCrates,
   rustPlatform,
   fetchFromGitHub,
   buildPackages,
@@ -58,7 +59,12 @@ stdenv.mkDerivation {
       --replace '-mcpu=arm1176jzf-s' ""
   '';
 
+  allowOutdatedCrates = [ "h2@0.3" ];
+
   nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.openssl_0_10
+    rustCrates.rustls_0_23
     pkg-config
     ronn
     rustPlatform.cargoSetupHook

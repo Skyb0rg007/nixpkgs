@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  rustCrates,
   rustPlatform,
   perl,
   pkg-config,
@@ -33,6 +34,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   '';
 
   nativeBuildInputs = [
+    rustCrates.openssl_0_10
     perl
     pkg-config
   ];

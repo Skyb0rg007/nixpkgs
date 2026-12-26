@@ -1,5 +1,6 @@
 {
   lib,
+  rustCrates,
   rustPlatform,
   fetchFromGitHub,
   versionCheckHook,
@@ -23,7 +24,17 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   cargoHash = "sha256-hVmsLNBZLXP6fqc30Q6ZAVYlLTIJKWujNStuEPFDeYk=";
 
-  nativeBuildInputs = [ pkg-config ];
+  allowOutdatedCrates = [
+    "h2@0.3"
+    "rustls@0.21"
+    "rustls-webpki@0.101"
+    "webpki-roots@0.25"
+  ];
+
+  nativeBuildInputs = [
+    rustCrates.ring_0_17
+    pkg-config
+  ];
 
   buildInputs = [ zstd ];
 

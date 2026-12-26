@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  rustCrates,
   rustPlatform,
   fetchFromGitHub,
   callPackage,
@@ -56,6 +57,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
   cargoTestFlags = [ "--workspace" ];
 
   nativeBuildInputs = [
+    rustCrates.rustls_0_23
+    rustCrates.webpki-roots_1
     installShellFiles
     makeBinaryWrapper
     pkg-config

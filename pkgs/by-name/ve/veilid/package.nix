@@ -1,6 +1,7 @@
 {
   lib,
   fetchFromGitLab,
+  rustCrates,
   rustPlatform,
   protobuf,
   capnproto,
@@ -25,6 +26,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
   cargoHash = "sha256-AHWqH9Zb7bGJrHgI0HPf7HXNqCtuAYXs6+cNhL5bnWM=";
 
   nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.openssl_0_10
+    rustCrates.rustls_0_23
+    rustCrates.webpki-roots_1
     capnproto
     cmake
     protobuf

@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  rustCrates,
   rustPlatform,
   fetchFromGitHub,
 
@@ -32,6 +33,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   cargoHash = "sha256-X1uHKYgt9ddvr/cBDW9HaHawG5uv2sU416jyL/XTPF4=";
 
   nativeBuildInputs = [
+    rustCrates.openssl_0_10
     pkg-config
     rustPlatform.bindgenHook
   ];

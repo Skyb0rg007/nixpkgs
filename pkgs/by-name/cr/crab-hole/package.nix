@@ -1,6 +1,7 @@
 {
   lib,
   fetchFromGitHub,
+  rustCrates,
   rustPlatform,
   rust-jemalloc-sys,
 }:
@@ -17,6 +18,17 @@ rustPlatform.buildRustPackage (finalAttrs: {
   };
 
   cargoHash = "sha256-eAVsursZ19H9xyuiClQmGcqh343JP5eKfBkxXrXlM3I=";
+
+  allowOutdatedCrates = [
+    "h2@0.3"
+    "quinn-proto@0.10"
+    "ring@0.16"
+    "rustls@0.21"
+    "rustls-webpki@0.101"
+    "webpki-roots@0.25"
+  ];
+
+  nativeBuildInputs = [ rustCrates.ring_0_17 ];
 
   checkInputs = [ rust-jemalloc-sys ];
 

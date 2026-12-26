@@ -1,5 +1,6 @@
 {
   lib,
+  rustCrates,
   rustPlatform,
   fetchFromGitHub,
 }:
@@ -18,6 +19,8 @@ rustPlatform.buildRustPackage {
   };
 
   cargoHash = "sha256-H0FG3BE/iP3knosnUVzJtNXt8hQ9E8Jh/2MTmviNhfA=";
+
+  nativeBuildInputs = [ rustCrates.h2_0_4 ];
 
   meta = {
     description = "Ping Tool in Rust with Real-Time Data and Visualizations";

@@ -1,6 +1,7 @@
 {
   lib,
   fetchFromGitHub,
+  rustCrates,
   rustPlatform,
   wayland,
   libxkbcommon,
@@ -28,7 +29,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
   doCheck = false;
 
   buildInputs = [ (lib.getLib stdenv.cc.cc) ];
-  nativeBuildInputs = [ autoPatchelfHook ];
+  nativeBuildInputs = [
+    rustCrates.rustls_0_23
+    rustCrates.webpki-roots_0_26
+    autoPatchelfHook
+  ];
 
   runtimeDependencies = [
     wayland

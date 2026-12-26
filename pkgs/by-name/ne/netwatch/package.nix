@@ -4,6 +4,7 @@
   libpcap,
   nix-update-script,
   pkg-config,
+  rustCrates,
   rustPlatform,
   versionCheckHook,
 }:
@@ -23,7 +24,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   cargoHash = "sha256-DJjO8T6KtgfVufYuiuHoGw55SKrn9L+GjbJlegSKOnE=";
 
-  nativeBuildInputs = [ pkg-config ];
+  nativeBuildInputs = [
+    rustCrates.rustls_0_23
+    rustCrates.webpki-roots_1
+    pkg-config
+  ];
 
   buildInputs = [ libpcap ];
 

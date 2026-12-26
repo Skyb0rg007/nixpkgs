@@ -2,6 +2,7 @@
   lib,
   cacert,
   nixosTests,
+  rustCrates,
   rustPlatform,
   fetchFromGitHub,
   nix-update-script,
@@ -19,6 +20,14 @@ rustPlatform.buildRustPackage {
   };
 
   cargoHash = "sha256-ageSjIX0BLVYlLAjeojQq5N6/VASOIpwXNR/3msl/p4=";
+
+  allowOutdatedCrates = [
+    "h2@0.3"
+    "rustls@0.21"
+    "rustls-webpki@0.101"
+  ];
+
+  nativeBuildInputs = [ rustCrates.ring_0_17 ];
 
   postInstall = ''
     install --mode=444 -D contrib/redlib.service $out/lib/systemd/system/redlib.service

@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  rustCrates,
   rustPlatform,
   installShellFiles,
   nix-update-script,
@@ -29,6 +30,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
   checkFeatures = lib.subtractLists [ "mount" ] finalAttrs.buildFeatures; # we do not want `mount` during unit tests because it breaks rustic's test snapshots
 
   nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.quinn-proto_0_11
+    rustCrates.rustls_0_23
+    rustCrates.webpki-root-certs_1
+    rustCrates.webpki-roots_1
     installShellFiles
     pkg-config
   ];

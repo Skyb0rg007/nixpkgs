@@ -1,6 +1,7 @@
 {
   lib,
   cmake,
+  rustCrates,
   rustPlatform,
   pkg-config,
   fetchFromGitHub,
@@ -31,7 +32,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     openssl
   ];
 
+  allowOutdatedCrates = [ "h2@0.3" ];
+
   nativeBuildInputs = [
+    rustCrates.openssl_0_10
     cmake
     pkg-config
   ];

@@ -3,6 +3,7 @@
   buildPythonPackage,
   fetchPypi,
   cargo,
+  rustCrates,
   rustPlatform,
   rustc,
   nix-update-script,
@@ -23,6 +24,13 @@ buildPythonPackage (finalAttrs: {
     inherit (finalAttrs) pname version src;
     hash = "sha256-MVDCLYRu7aSFBlKRsaxck2M6k1eTR/bqcv8pFTvJoxw=";
   };
+
+  nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.quinn-proto_0_11
+    rustCrates.rustls_0_23
+    rustCrates.webpki-root-certs_1
+  ];
 
   build-system = [
     cargo

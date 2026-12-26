@@ -4,6 +4,7 @@
   libgit2,
   openssl,
   pkg-config,
+  rustCrates,
   rustPlatform,
 }:
 
@@ -18,7 +19,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   cargoHash = "sha256-cQsxRrs/pBe/xmqpp5vi1VRJo8jCAufYJrMigxs/tWY=";
 
-  nativeBuildInputs = [ pkg-config ];
+  nativeBuildInputs = [
+    rustCrates.openssl_0_10
+    rustCrates.ring_0_17
+    pkg-config
+  ];
 
   buildInputs = [
     libgit2

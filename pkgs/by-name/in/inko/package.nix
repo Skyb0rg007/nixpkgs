@@ -1,5 +1,6 @@
 {
   lib,
+  rustCrates,
   rustPlatform,
   fetchFromGitHub,
   llvm,
@@ -35,6 +36,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
   ];
 
   nativeBuildInputs = [
+    rustCrates.rustls_0_23
+    rustCrates.webpki-root-certs_1
     llvm
     makeWrapper
   ];

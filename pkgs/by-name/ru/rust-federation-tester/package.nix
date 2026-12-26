@@ -1,4 +1,5 @@
 {
+  rustCrates,
   rustPlatform,
   fetchFromGitHub,
   lib,
@@ -21,6 +22,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
   __structuredAttrs = true;
 
   cargoHash = "sha256-nTcE8eqQO0CFdeH0jjT6m1fd4qhG7e/CDpdZHkBq9f8=";
+
+  nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.quinn-proto_0_11
+    rustCrates.rustls_0_23
+    rustCrates.webpki-root-certs_1
+    rustCrates.webpki-roots_0_26
+  ];
   cargoTestFlags = finalAttrs.cargoBuildFlags;
   cargoBuildFlags = [
     "-p"

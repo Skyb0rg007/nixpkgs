@@ -5,6 +5,7 @@
   meson,
   ninja,
   pkg-config,
+  rustCrates,
   rustPlatform,
   rustc,
   cargo,
@@ -34,7 +35,16 @@ stdenv.mkDerivation rec {
     hash = "sha256-hnv4XXsx/kmhH4YUTdTvvxxjbguHBx3TnUKacGwnCTw=";
   };
 
+  allowOutdatedCrates = [
+    "h2@0.3"
+    "rustls@0.21"
+    "rustls-webpki@0.101"
+    "webpki-roots@0.25"
+  ];
+
   nativeBuildInputs = [
+    rustCrates.openssl_0_10
+    rustCrates.ring_0_17
     meson
     ninja
     pkg-config

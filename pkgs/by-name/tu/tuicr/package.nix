@@ -1,5 +1,6 @@
 {
   lib,
+  rustCrates,
   rustPlatform,
   fetchFromGitHub,
   aws-lc,
@@ -33,7 +34,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
     oniguruma
   ];
 
-  nativeBuildInputs = [ pkg-config ];
+  nativeBuildInputs = [
+    rustCrates.rustls_0_23
+    rustCrates.webpki-root-certs_1
+    rustCrates.webpki-roots_1
+    pkg-config
+  ];
 
   nativeCheckInputs = [
     gitMinimal

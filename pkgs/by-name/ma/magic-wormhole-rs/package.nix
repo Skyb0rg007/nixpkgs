@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  rustCrates,
   rustPlatform,
   libxcb,
   installShellFiles,
@@ -22,7 +23,17 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   buildInputs = lib.optionals (!stdenv.hostPlatform.isDarwin) [ libxcb ];
 
-  nativeBuildInputs = [ installShellFiles ];
+  allowOutdatedCrates = [
+    "rustls@0.21"
+    "rustls-webpki@0.101"
+    "webpki-roots@0.22"
+  ];
+
+  nativeBuildInputs = [
+    rustCrates.openssl_0_10
+    rustCrates.ring_0_17
+    installShellFiles
+  ];
 
   postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
     installShellCompletion --cmd wormhole-rs \

@@ -1,5 +1,6 @@
 {
   lib,
+  rustCrates,
   rustPlatform,
   fetchCrate,
   nix-update-script,
@@ -23,7 +24,13 @@ rustPlatform.buildRustPackage {
 
   __structuredAttrs = true;
 
-  nativeBuildInputs = [ pkg-config ];
+  nativeBuildInputs = [
+    rustCrates.openssl_0_10
+    rustCrates.rustls_0_23
+    rustCrates.webpki-root-certs_1
+    rustCrates.webpki-roots_0_26
+    pkg-config
+  ];
 
   buildInputs = [
     openssl

@@ -1,6 +1,7 @@
 {
   lib,
   fetchFromGitLab,
+  rustCrates,
   rustPlatform,
 }:
 
@@ -16,6 +17,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
   };
 
   cargoHash = "sha256-O3Pey0XwZITePTiVHrG5EVZpIp96sRWjUf1vzZ/JnCw=";
+
+  allowOutdatedCrates = [ "h2@0.3" ];
+
+  nativeBuildInputs = [ rustCrates.checkHook ];
 
   # TODO re-add these tests once they get fixed in upstream
   checkFlags = [

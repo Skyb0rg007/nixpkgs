@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  rustCrates,
   rustPlatform,
   just,
   libcosmicAppHook,
@@ -30,6 +31,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   env."CARGO_TARGET_${stdenv.hostPlatform.rust.cargoEnvVarTarget}_RUSTFLAGS" = "--cfg tokio_unstable";
 
   nativeBuildInputs = [
+    rustCrates.h2_0_4
     just
     libcosmicAppHook
   ];

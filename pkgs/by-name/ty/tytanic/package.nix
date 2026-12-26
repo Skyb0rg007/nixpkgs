@@ -5,6 +5,7 @@
   nix-update-script,
   openssl,
   pkg-config,
+  rustCrates,
   rustPlatform,
   stdenv,
   testers,
@@ -28,6 +29,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   cargoHash = "sha256-gqIsrQLwOcs+FTVhu8lgQfISiGQVVCnmMHJTCgD9fh0=";
 
   nativeBuildInputs = [
+    rustCrates.openssl_0_10
     installShellFiles
     pkg-config
   ];

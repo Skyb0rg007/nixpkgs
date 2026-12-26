@@ -5,6 +5,7 @@
   cargo,
   rustc,
   fetchFromGitHub,
+  rustCrates,
   rustPlatform,
   curl,
   pcre2,
@@ -46,6 +47,10 @@ buildPecl (finalAttrs: {
   '';
 
   nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.rustls_0_23
+    rustCrates.webpki-root-certs_1
+    rustCrates.webpki-roots_1
     cargo
     llvmPackages.llvm
     pkg-config

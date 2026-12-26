@@ -1,6 +1,7 @@
 {
   lib,
   fetchFromCodeberg,
+  rustCrates,
   rustPlatform,
   makeWrapper,
   nix-update-script,
@@ -21,7 +22,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   cargoHash = "sha256-5GpNVcnwWjxYgIXGoFkuf5CFD46kxxQwb3t0/i/2nFM=";
 
+  allowOutdatedCrates = [ "h2@0.3" ];
+
   nativeBuildInputs = [
+    rustCrates.checkHook
     makeWrapper
     pkg-config
   ];

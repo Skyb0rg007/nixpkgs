@@ -7,6 +7,7 @@
   nix-update-script,
   sqlite,
   pkg-config,
+  rustCrates,
   rustPlatform,
   vulkan-loader,
   wayland,
@@ -39,6 +40,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
   buildFeatures = lib.optional withTor "tor";
 
   nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.rustls_0_23
+    rustCrates.webpki-root-certs_1
     makeBinaryWrapper
     pkg-config
   ];

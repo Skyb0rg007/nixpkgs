@@ -4,6 +4,7 @@
   fetchurl,
   flutter341,
   replaceVars,
+  rustCrates,
   rustPlatform,
   stdenvNoCC,
 
@@ -68,6 +69,7 @@ else
       fetchFromGitHub
       flutter341
       replaceVars
+      rustCrates
       rustPlatform
       stdenvNoCC
 

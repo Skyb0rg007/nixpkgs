@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  rustCrates,
   rustPlatform,
   fetchFromCodeberg,
   makeBinaryWrapper,
@@ -38,7 +39,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
       --replace-fail 'default = ["bundled"]' 'default = []'
   '';
 
+  allowOutdatedCrates = [ "h2@0.3" ];
+
   nativeBuildInputs = [
+    rustCrates.checkHook
     makeBinaryWrapper
     pkg-config
   ];

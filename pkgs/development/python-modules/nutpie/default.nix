@@ -3,6 +3,7 @@
   stdenv,
   buildPythonPackage,
   fetchFromGitHub,
+  rustCrates,
   rustPlatform,
 
   # build-system
@@ -65,6 +66,9 @@ buildPythonPackage (finalAttrs: {
   ];
 
   nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.quinn-proto_0_11
+    rustCrates.rustls_0_23
     pkg-config
   ];
 

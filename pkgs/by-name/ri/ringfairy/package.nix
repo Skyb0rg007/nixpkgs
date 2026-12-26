@@ -1,5 +1,6 @@
 {
   lib,
+  rustCrates,
   rustPlatform,
   fetchFromGitHub,
   pkg-config,
@@ -18,7 +19,12 @@ rustPlatform.buildRustPackage {
 
   cargoHash = "sha256-Sa8vGQkE31r8hr53q46FzfEievlLJvBTvvOzqHyZEFY=";
 
-  nativeBuildInputs = [ pkg-config ];
+  allowOutdatedCrates = [ "h2@0.3" ];
+
+  nativeBuildInputs = [
+    rustCrates.openssl_0_10
+    pkg-config
+  ];
 
   buildInputs = [ openssl ];
 

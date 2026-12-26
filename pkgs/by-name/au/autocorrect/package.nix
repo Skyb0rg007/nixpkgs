@@ -1,5 +1,6 @@
 {
   lib,
+  rustCrates,
   rustPlatform,
   fetchFromGitHub,
   nix-update-script,
@@ -24,6 +25,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
   ];
 
   cargoHash = "sha256-HBzR5A0Y5XI81/LbsI20E7kwBPIikHLrrxZv6F42+Cw=";
+
+  nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.quinn-proto_0_11
+    rustCrates.rustls_0_23
+    rustCrates.webpki-roots_1
+  ];
 
   cargoBuildFlags = [
     "-p"

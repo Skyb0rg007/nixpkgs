@@ -1,5 +1,6 @@
 {
   lib,
+  rustCrates,
   rustPlatform,
   fetchFromGitea,
   pkg-config,
@@ -30,6 +31,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
   cargoHash = "sha256-QWzK8vHioKoDGaaKpbiyzZHAp30aXZXIRYJw/or72+U=";
 
   nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.quinn-proto_0_11
+    rustCrates.rustls_0_23
+    rustCrates.webpki-root-certs_1
     pkg-config
     rustPlatform.bindgenHook
   ];

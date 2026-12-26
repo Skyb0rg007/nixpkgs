@@ -1,5 +1,6 @@
 {
   lib,
+  rustCrates,
   rustPlatform,
   fetchFromGitHub,
 }:
@@ -16,6 +17,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
   };
 
   cargoLock.lockFile = ./Cargo.lock;
+
+  allowOutdatedCrates = [
+    "h2@0.3"
+    "ring@0.16"
+    "rustls@0.19"
+  ];
+
+  nativeBuildInputs = [ rustCrates.checkHook ];
 
   postPatch = ''
     ln -s ${finalAttrs.cargoDeps.lockFile} Cargo.lock

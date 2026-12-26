@@ -1,5 +1,6 @@
 {
   lib,
+  rustCrates,
   rustPlatform,
   fetchFromCodeberg,
   pkg-config,
@@ -17,7 +18,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
     hash = "sha256-xSJTwyHNqDHyH6dgwlWnvqNCzTvmFntk+XgAaxODWAY=";
   };
 
-  nativeBuildInputs = [ pkg-config ];
+  allowOutdatedCrates = [ "h2@0.3" ];
+
+  nativeBuildInputs = [
+    rustCrates.openssl_0_10
+    pkg-config
+  ];
 
   buildInputs = [ openssl ];
 

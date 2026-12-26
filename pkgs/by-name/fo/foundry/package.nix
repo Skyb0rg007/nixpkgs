@@ -9,6 +9,7 @@
   perl,
   pkg-config,
   rust-jemalloc-sys,
+  rustCrates,
   rustPlatform,
   sqlite,
   versionCheckHook,
@@ -31,6 +32,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
   cargoHash = "sha256-2spjGbWSg1NpEgojA9tBeheqrYwlYMfablZfo9pAG/E=";
 
   nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.quinn-proto_0_11
+    rustCrates.rustls_0_23
+    rustCrates.webpki-root-certs_1
+    rustCrates.webpki-roots_0_26
     # `sha3-asm`'s build script runs cryptogams perl scripts to generate
     # Keccak assembly, so perl must be available at build time.
     perl

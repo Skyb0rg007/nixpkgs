@@ -1,5 +1,6 @@
 {
   lib,
+  rustCrates,
   rustPlatform,
   fetchFromGitHub,
   pkg-config,
@@ -26,7 +27,16 @@ rustPlatform.buildRustPackage (finalAttrs: {
   env.VERGEN_GIT_SHA = finalAttrs.src.rev;
 
   # This is needed for pkg-config to find libudev. It is a part of systemd.
+  allowOutdatedCrates = [
+    "h2@0.3"
+    "webpki-roots@0.25"
+  ];
+
   nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.quinn-proto_0_11
+    rustCrates.rustls_0_23
+    rustCrates.webpki-roots_0_26
     pkg-config
     protobuf
   ];

@@ -5,6 +5,7 @@
   libopus,
   openssl,
   pkg-config,
+  rustCrates,
   rustPlatform,
   stdenv,
 }:
@@ -22,7 +23,18 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   cargoHash = "sha256-hJV78hHptCAu7A8A0qCvwhPOIcxjffowrtJDjKHJ588=";
 
+  allowOutdatedCrates = [
+    "h2@0.3"
+    "rustls@0.21"
+    "rustls-webpki@0.101"
+  ];
+
   nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.openssl_0_10
+    rustCrates.quinn-proto_0_11
+    rustCrates.rustls_0_23
+    rustCrates.webpki-root-certs_1
     cmake
     pkg-config
   ];

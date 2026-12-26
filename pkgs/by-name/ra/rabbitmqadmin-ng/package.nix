@@ -1,4 +1,5 @@
 {
+  rustCrates,
   rustPlatform,
   lib,
   fetchFromGitHub,
@@ -24,7 +25,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
     openssl
     aws-lc
   ];
-  nativeBuildInputs = [ pkg-config ];
+  nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.quinn-proto_0_11
+    rustCrates.rustls_0_23
+    rustCrates.webpki-root-certs_1
+    pkg-config
+  ];
 
   # This requires a running rabbitmq instance to communicate with that needs
   # to be set up by hand. It should be possible to run tests in the future

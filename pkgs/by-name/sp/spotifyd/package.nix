@@ -11,6 +11,7 @@
   openssl,
   pkg-config,
   portaudio,
+  rustCrates,
   rustPlatform,
   testers,
   withALSA ? stdenv.hostPlatform.isLinux,
@@ -34,6 +35,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
   cargoHash = "sha256-rv4FWyciv6vDKtD7moJppY3tOJb0B3ezE9HgCLNhIo8=";
 
   nativeBuildInputs = [
+    rustCrates.aws-lc-rs_1
+    rustCrates.h2_0_4
+    rustCrates.openssl_0_10
     cmake
     pkg-config
     rustPlatform.bindgenHook

@@ -2,6 +2,7 @@
   fetchFromGitHub,
   lib,
   openssl,
+  rustCrates,
   rustPlatform,
 }:
 rustPlatform.buildRustPackage (finalAttrs: {
@@ -17,7 +18,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   cargoHash = "sha256-z5Y/dhDEAd6JcWItlGyH+kDxHxIiyJw0KrjiTDT+Fwc=";
 
-  nativeBuildInputs = [ openssl ];
+  allowOutdatedCrates = [ "h2@0.3" ];
+
+  nativeBuildInputs = [
+    rustCrates.openssl_0_10
+    openssl
+  ];
 
   env = {
     # Needed to get openssl-sys to use pkg-config.

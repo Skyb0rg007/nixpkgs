@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  rustCrates,
   rustPlatform,
   fetchFromGitHub,
   pkg-config,
@@ -39,7 +40,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
     "walls-tray"
   ];
 
-  nativeBuildInputs = [ pkg-config ];
+  nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.quinn-proto_0_11
+    rustCrates.rustls_0_23
+    rustCrates.webpki-roots_1
+    pkg-config
+  ];
 
   nativeCheckInputs = [ writableTmpDirAsHomeHook ];
 

@@ -7,6 +7,7 @@
   protobuf,
   python3,
   rustc,
+  rustCrates,
   rustPlatform,
   versionCheckHook,
 
@@ -36,7 +37,17 @@ let
           setuptools
           setuptools-scm
         ];
+        allowOutdatedCrates = [
+          "h2@0.3"
+          "rustls@0.21"
+          "rustls-webpki@0.101"
+          "webpki-roots@0.25"
+        ];
         nativeBuildInputs = [
+          rustCrates.h2_0_4
+          rustCrates.openssl_0_10
+          rustCrates.quinn-proto_0_11
+          rustCrates.rustls_0_23
           cargo
           pkg-config
           protobuf

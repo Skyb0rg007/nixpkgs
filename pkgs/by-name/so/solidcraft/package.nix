@@ -7,6 +7,7 @@
   autoPatchelfHook,
   nix-update-script,
   versionCheckHook,
+  rustCrates,
   rustPlatform,
   wayland,
   libxkbcommon,
@@ -53,6 +54,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
   doCheck = false;
 
   nativeBuildInputs = [
+    rustCrates.rustls_0_23
+    rustCrates.webpki-root-certs_1
     pkg-config
     makeWrapper
   ]

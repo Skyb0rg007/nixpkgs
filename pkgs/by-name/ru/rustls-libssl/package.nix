@@ -2,6 +2,7 @@
   lib,
   stdenv,
   llvmPackages,
+  rustCrates,
   rustPlatform,
   fetchFromGitHub,
   pkg-config,
@@ -31,6 +32,7 @@ rustPlatform.buildRustPackage {
   cargoHash = "sha256-eVdcYJnJVduRk3zK9VQ1rE6AwjaXAG1h1g/fVHr4mqQ=";
 
   nativeBuildInputs = [
+    rustCrates.rustls_0_23
     pkg-config # for openssl-sys
     llvmPackages.lld # build.rs specifies LLD as linker
   ];

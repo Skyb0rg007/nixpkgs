@@ -8,6 +8,7 @@
   hatch-vcs,
   hatchling,
   pkg-config,
+  rustCrates,
   rustPlatform,
   rustc,
   rust-jemalloc-sys,
@@ -46,6 +47,9 @@ buildPythonPackage (finalAttrs: {
   ];
 
   nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.quinn-proto_0_11
+    rustCrates.rustls_0_23
     rustPlatform.cargoSetupHook
   ];
 

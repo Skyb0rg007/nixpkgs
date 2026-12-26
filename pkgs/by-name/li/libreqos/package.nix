@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  rustCrates,
   rustPlatform,
   fetchFromGitHub,
   fetchpatch,
@@ -128,6 +129,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
     ];
 
   nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.openssl_0_10
+    rustCrates.rustls_0_23
+    rustCrates.webpki-root-certs_1
+    rustCrates.webpki-roots_0_26
     bpftools
     esbuild
     llvmPackages.clang-unwrapped

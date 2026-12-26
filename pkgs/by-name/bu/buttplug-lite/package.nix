@@ -1,5 +1,6 @@
 {
   lib,
+  rustCrates,
   rustPlatform,
   fetchFromGitHub,
   makeDesktopItem,
@@ -40,7 +41,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
     })
   ];
 
+  allowOutdatedCrates = [ "h2@0.3" ];
+
   nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.quinn-proto_0_11
+    rustCrates.rustls_0_23
+    rustCrates.webpki-roots_1
     pkg-config
     git
     makeWrapper

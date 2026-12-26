@@ -7,6 +7,7 @@
   llvmPackages,
   pkg-config,
   protobuf,
+  rustCrates,
   rustPlatform,
 }:
 
@@ -22,6 +23,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
   };
 
   nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.quinn-proto_0_11
+    rustCrates.rustls_0_23
+    rustCrates.webpki-root-certs_0_26
+    rustCrates.webpki-roots_1
     cmake # needed by aws-lc-sys
     git # needed by neptun
     pkg-config

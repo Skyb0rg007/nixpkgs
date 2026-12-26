@@ -6,6 +6,7 @@
   meson,
   ninja,
   pkg-config,
+  rustCrates,
   rustPlatform,
   cargo,
   rustc,
@@ -41,6 +42,8 @@ stdenv.mkDerivation (finalAttrs: {
   strictDeps = true;
 
   nativeBuildInputs = [
+    rustCrates.rustls_0_23
+    rustCrates.webpki-roots_1
     meson
     ninja
     pkg-config

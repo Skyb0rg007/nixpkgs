@@ -1,6 +1,7 @@
 {
   lib,
   fetchFromGitHub,
+  rustCrates,
   rustPlatform,
   pkg-config,
   openssl,
@@ -32,7 +33,17 @@ rustPlatform.buildRustPackage (finalAttrs: {
     libgit2
   ];
 
-  nativeBuildInputs = [ pkg-config ];
+  allowOutdatedCrates = [
+    "h2@0.3"
+    "rustls@0.21"
+    "rustls-webpki@0.101"
+    "webpki-roots@0.25"
+  ];
+
+  nativeBuildInputs = [
+    rustCrates.ring_0_17
+    pkg-config
+  ];
 
   # libgit2-sys 0.16 needs libgit2 1.7, nixpkgs has 1.9: use the bundled copy
   preBuild = ''

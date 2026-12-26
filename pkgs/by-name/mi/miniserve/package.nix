@@ -1,5 +1,6 @@
 {
   lib,
+  rustCrates,
   rustPlatform,
   fetchFromGitHub,
   pkg-config,
@@ -30,7 +31,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
   # https://github.com/svenstaro/miniserve/pull/1573
   patches = [ ./0001-fix-archive-symlink-escape.patch ];
 
+  allowOutdatedCrates = [ "h2@0.3" ];
+
   nativeBuildInputs = [
+    rustCrates.rustls_0_23
+    rustCrates.webpki-root-certs_1
     pkg-config
     installShellFiles
   ];

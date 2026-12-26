@@ -6,6 +6,7 @@
   oo7-server,
   pam,
   pkg-config,
+  rustCrates,
   rustPlatform,
   rustc,
   stdenv,
@@ -23,6 +24,7 @@ stdenv.mkDerivation (finalAttrs: {
   separateDebugInfo = true;
 
   nativeBuildInputs = [
+    rustCrates.openssl_0_10
     pkg-config
     meson
     ninja

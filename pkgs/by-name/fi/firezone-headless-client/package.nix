@@ -1,5 +1,6 @@
 {
   lib,
+  rustCrates,
   rustPlatform,
   fetchFromGitHub,
   nix-update-script,
@@ -15,6 +16,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
   };
 
   cargoHash = "sha256-3V2eMxUtNcnWsh7cYA5Wf979sKmFl7bjwwrqwcfW4tI=";
+
+  nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.quinn-proto_0_11
+    rustCrates.rustls_0_23
+    rustCrates.webpki-roots_0_26
+  ];
   sourceRoot = "${finalAttrs.src.name}/rust";
   buildAndTestSubdir = "headless-client";
   env.RUSTFLAGS = "--cfg system_certs";
@@ -22,6 +30,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
   # Required to remove profiling arguments which conflict with this builder
   postPatch = ''
     rm .cargo/config.toml
+
+    # The patch must match a single version, but rustCrates can add a newer one.
+    substituteInPlace Cargo.toml \
+      --replace-fail 'tracing = "0.1' 'tracing = "=0.1'
   '';
 
   # Required to run tests

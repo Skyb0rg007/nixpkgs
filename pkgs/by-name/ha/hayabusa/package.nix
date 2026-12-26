@@ -1,5 +1,6 @@
 {
   lib,
+  rustCrates,
   rustPlatform,
   fetchFromGitHub,
   pkg-config,
@@ -22,7 +23,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   enableParallelBuilding = true;
 
+  allowOutdatedCrates = [ "h2@0.3" ];
+
   nativeBuildInputs = [
+    rustCrates.openssl_0_10
     pkg-config
   ];
 

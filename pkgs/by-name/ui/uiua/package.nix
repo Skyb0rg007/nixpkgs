@@ -3,6 +3,7 @@
 
   lib,
   stdenv,
+  rustCrates,
   rustPlatform,
   fetchFromGitHub,
   pkg-config,
@@ -50,9 +51,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
     inherit (versionInfo) tag hash;
   };
 
-  nativeBuildInputs =
-    lib.optionals (webcamSupport || stdenv.hostPlatform.isDarwin) [ rustPlatform.bindgenHook ]
-    ++ lib.optionals audioSupport [ pkg-config ];
+  nativeBuildInputs = [
+    rustCrates.rustls_0_23
+    rustCrates.webpki-roots_1
+  ]
+  ++ lib.optionals (webcamSupport || stdenv.hostPlatform.isDarwin) [ rustPlatform.bindgenHook ]
+  ++ lib.optionals audioSupport [ pkg-config ];
 
   buildInputs = [
     libffi

@@ -1,5 +1,6 @@
 {
   lib,
+  rustCrates,
   rustPlatform,
   fetchFromGitHub,
 }:
@@ -18,6 +19,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
   };
 
   cargoHash = "sha256-KYkGDyOQ7QLT9/nt9s4Y6S5kuTvpTA8Cu8qi57fi+dI=";
+
+  allowOutdatedCrates = [ "h2@0.3" ];
+
+  nativeBuildInputs = [ rustCrates.checkHook ];
 
   # The tests relies on the presence of network connection
   doCheck = false;

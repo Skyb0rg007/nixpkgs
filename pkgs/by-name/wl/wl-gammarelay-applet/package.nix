@@ -1,6 +1,7 @@
 {
   lib,
   fetchFromGitHub,
+  rustCrates,
   rustPlatform,
   stdenv,
   wayland,
@@ -23,7 +24,14 @@ rustPlatform.buildRustPackage {
 
   cargoHash = "sha256-XrU519ibku7OMKxt51gzVOZVOiqgdrBrxAJuBIcAtgc=";
 
+  allowOutdatedCrates = [
+    "rustls@0.21"
+    "rustls-webpki@0.101"
+    "webpki-roots@0.25"
+  ];
+
   nativeBuildInputs = [
+    rustCrates.ring_0_17
     pkg-config
     autoPatchelfHook
   ];

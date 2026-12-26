@@ -1,5 +1,6 @@
 {
   lib,
+  rustCrates,
   rustPlatform,
   fetchFromGitHub,
   pkg-config,
@@ -29,7 +30,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     ./fix-shapefile-build-failure.patch
   ];
 
+  allowOutdatedCrates = [ "h2@0.3" ];
+
   nativeBuildInputs = [
+    rustCrates.openssl_0_10
     pkg-config
   ];
 

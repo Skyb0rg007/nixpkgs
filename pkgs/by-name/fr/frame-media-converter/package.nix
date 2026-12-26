@@ -1,6 +1,7 @@
 {
   lib,
   fetchFromGitHub,
+  rustCrates,
   rustPlatform,
   pkg-config,
   makeWrapper,
@@ -41,6 +42,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
   cargoTestFlags = cargoFlags;
 
   nativeBuildInputs = [
+    rustCrates.quinn-proto_0_11
+    rustCrates.rustls_0_23
+    rustCrates.webpki-roots_1
     makeWrapper
     pkg-config
   ];

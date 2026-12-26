@@ -1,6 +1,7 @@
 {
   lib,
   fetchFromGitHub,
+  rustCrates,
   rustPlatform,
   cmake,
   libGL,
@@ -31,7 +32,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
   cargoHash = "sha256-jXtFBKli3R8IA+nyQIsik/V+WcevV+ReB/6X6XeuETg=";
 
   __structuredAttrs = true;
+  allowOutdatedCrates = [ "h2@0.3" ];
+
   nativeBuildInputs = [
+    rustCrates.checkHook
     cmake
     pkg-config
   ];

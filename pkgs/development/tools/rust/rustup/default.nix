@@ -4,6 +4,7 @@
   runCommand,
   patchelf,
   fetchFromGitHub,
+  rustCrates,
   rustPlatform,
   makeBinaryWrapper,
   pkg-config,
@@ -36,6 +37,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
   cargoHash = "sha256-pd3uKUuQP5qclS+ozwrFcp2kXLM+w3wWJxynKknsbuQ=";
 
   nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.openssl_0_10
+    rustCrates.rustls_0_23
+    rustCrates.webpki-root-certs_1
     makeBinaryWrapper
     pkg-config
     writableTmpDirAsHomeHook

@@ -3,6 +3,7 @@
   lib,
   openssl,
   pkg-config,
+  rustCrates,
   rustPlatform,
   sqlite,
 }:
@@ -19,7 +20,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   cargoHash = "sha256-wi36nJpShKInsZ5LpXJrE00D6V+7YCsfZLBhGIhCN2o=";
 
-  nativeBuildInputs = [ pkg-config ];
+  nativeBuildInputs = [
+    rustCrates.openssl_0_10
+    pkg-config
+  ];
 
   buildInputs = [
     openssl

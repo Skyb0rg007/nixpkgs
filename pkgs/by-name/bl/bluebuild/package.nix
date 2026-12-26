@@ -1,5 +1,6 @@
 {
   lib,
+  rustCrates,
   rustPlatform,
   fetchFromGitHub,
   pkg-config,
@@ -35,6 +36,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
   buildFeatures = [ "v1_0_0" ];
 
   nativeBuildInputs = [
+    rustCrates.quinn-proto_0_11
+    rustCrates.rustls_0_23
+    rustCrates.webpki-root-certs_1
+    rustCrates.webpki-roots_1
     pkg-config
     installShellFiles
     makeBinaryWrapper

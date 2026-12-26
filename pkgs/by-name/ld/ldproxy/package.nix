@@ -1,5 +1,6 @@
 {
   lib,
+  rustCrates,
   rustPlatform,
   fetchFromGitHub,
 }:
@@ -18,6 +19,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
   };
 
   cargoHash = "sha256-/WBhgPyd5hR3DBYvV8pd7uZb6FeD3yiDe3wOKtyFRG8=";
+
+  allowOutdatedCrates = [
+    "rustls@0.21"
+    "rustls-webpki@0.101"
+    "webpki-roots@0.25"
+  ];
+
+  nativeBuildInputs = [ rustCrates.ring_0_17 ];
 
   # However we are only interested in building the specific crate located at `/ldproxy`
   # cf: https://github.com/esp-rs/embuild/tree/v0.31.4/ldproxy

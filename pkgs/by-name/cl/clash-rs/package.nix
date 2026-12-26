@@ -1,6 +1,7 @@
 {
   lib,
   fetchFromGitHub,
+  rustCrates,
   rustPlatform,
   aws-lc,
   sqlite,
@@ -42,6 +43,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
   npmRoot = "clash-dashboard";
 
   nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.quinn-proto_0_11
+    rustCrates.rustls-webpki_0_103
+    rustCrates.webpki-root-certs_1
+    rustCrates.webpki-roots_0_26
     cmake
     pkg-config
     rustPlatform.bindgenHook

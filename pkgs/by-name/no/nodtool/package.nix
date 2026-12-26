@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  rustCrates,
   rustPlatform,
   cmake,
   pkg-config,
@@ -25,6 +26,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   cargoHash = "sha256-AxjCefkC+EQf0WM7bKF7Hn7ToCBTROsowoffxIzLREE=";
 
   nativeBuildInputs = [
+    rustCrates.openssl_0_10
     cmake
     git
     pkg-config

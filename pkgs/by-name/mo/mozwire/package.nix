@@ -1,4 +1,5 @@
 {
+  rustCrates,
   rustPlatform,
   lib,
   fetchFromGitHub,
@@ -16,6 +17,15 @@ rustPlatform.buildRustPackage (finalAttrs: {
   };
 
   cargoHash = "sha256-UEo/CSRg1hS/BIEQTEgqfwwz1LAMDdjKwV8bDyspX7o=";
+
+  allowOutdatedCrates = [
+    "h2@0.3"
+    "ring@0.16"
+    "rustls@0.20"
+    "webpki-roots@0.22"
+  ];
+
+  nativeBuildInputs = [ rustCrates.checkHook ];
 
   meta = {
     description = "MozillaVPN configuration manager giving Linux, macOS users (among others), access to MozillaVPN";

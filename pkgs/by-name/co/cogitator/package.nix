@@ -5,6 +5,7 @@
   nix-update-script,
   openssl,
   pkg-config,
+  rustCrates,
   rustPlatform,
 }:
 
@@ -37,7 +38,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
             '*const crate::integrations::linux::ffi::tcp_info'
   '';
 
-  nativeBuildInputs = [ pkg-config ];
+  nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.openssl_0_10
+    rustCrates.rustls_0_23
+    rustCrates.webpki-roots_1
+    pkg-config
+  ];
 
   buildInputs = [ openssl ];
 

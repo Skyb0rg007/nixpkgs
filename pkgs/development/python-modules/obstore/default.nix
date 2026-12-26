@@ -2,6 +2,7 @@
   lib,
   buildPythonPackage,
   fetchFromGitHub,
+  rustCrates,
   rustPlatform,
 
   # tests
@@ -33,6 +34,12 @@ buildPythonPackage (finalAttrs: {
     inherit (finalAttrs) pname version src;
     hash = "sha256-ZOYTGklsla89I1K2sI46AWy2xGfSfBVmnBcbCdSLKkg=";
   };
+
+  nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.quinn-proto_0_11
+    rustCrates.rustls_0_23
+  ];
 
   # pytest-mypy-plugins 4.0 removed --mypy-only-local-stub
   postPatch = ''

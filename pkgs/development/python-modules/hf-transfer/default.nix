@@ -6,6 +6,7 @@
   # build-system
   cargo,
   pkg-config,
+  rustCrates,
   rustPlatform,
   rustc,
 
@@ -31,6 +32,12 @@ buildPythonPackage rec {
     inherit pname version src;
     hash = "sha256-O4aKqVSShFpt8mdZkY3WV55j9CIczRSRkIMC7dJoGv0=";
   };
+
+  nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.openssl_0_10
+    rustCrates.rustls_0_23
+  ];
 
   build-system = [
     cargo

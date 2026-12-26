@@ -12,6 +12,7 @@
   gst-rtsp-server,
   python3,
   gobject-introspection,
+  rustCrates,
   rustPlatform,
   rustc,
   cargo,
@@ -58,7 +59,10 @@ stdenv.mkDerivation (finalAttrs: {
     pkg-config
   ];
 
+  allowOutdatedCrates = [ "h2@0.3" ];
+
   nativeBuildInputs = [
+    rustCrates.checkHook
     meson
     ninja
     pkg-config

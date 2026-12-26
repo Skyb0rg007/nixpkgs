@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  rustCrates,
   rustPlatform,
   fetchFromGitHub,
   protobuf,
@@ -22,7 +23,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   cargoHash = "sha256-XHL1T/+WQJKIbkYckV6qLPDq/RwP7ffXhFeO5M6WiPo=";
 
-  nativeBuildInputs = [ protobuf ];
+  nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.openssl_0_10
+    rustCrates.rustls_0_23
+    rustCrates.webpki-root-certs_1
+    rustCrates.webpki-roots_1
+    protobuf
+  ];
 
   buildInputs = [ rust-jemalloc-sys ];
 

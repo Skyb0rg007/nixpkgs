@@ -1,5 +1,6 @@
 {
   lib,
+  rustCrates,
   rustPlatform,
   fetchFromGitHub,
   pkg-config,
@@ -29,7 +30,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
       --replace-fail 'libffi = "3.2"' 'libffi = { version = "3.2", features = [ "system" ] }'
   '';
 
-  nativeBuildInputs = [ pkg-config ];
+  allowOutdatedCrates = [ "h2@0.3" ];
+
+  nativeBuildInputs = [
+    rustCrates.openssl_0_10
+    pkg-config
+  ];
 
   buildInputs = [
     libffi

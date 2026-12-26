@@ -6,6 +6,7 @@
   buildPythonPackage,
   cargo,
   pypaInstallHook,
+  rustCrates,
   rustPlatform,
 }:
 
@@ -36,6 +37,8 @@ buildPythonPackage rec {
 
   cargoBuildType = "release";
   nativeBuildInputs = [
+    rustCrates.rustls_0_23
+    rustCrates.webpki-roots_0_26
     cargo
     pypaInstallHook
     rustPlatform.cargoSetupHook

@@ -1,5 +1,6 @@
 {
   lib,
+  rustCrates,
   rustPlatform,
   makeBinaryWrapper,
   steel,
@@ -17,7 +18,14 @@ rustPlatform.buildRustPackage {
 
   env.OPENSSL_NO_VENDOR = 1;
 
+  allowOutdatedCrates = [
+    "ring@0.16"
+    "rustls@0.20"
+  ];
+
   nativeBuildInputs = [
+    rustCrates.rustls_0_23
+    rustCrates.webpki-roots_0_26
     makeBinaryWrapper
     rustPlatform.bindgenHook
   ];

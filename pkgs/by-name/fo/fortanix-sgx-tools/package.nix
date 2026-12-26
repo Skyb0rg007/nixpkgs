@@ -1,6 +1,7 @@
 {
   lib,
   fetchCrate,
+  rustCrates,
   rustPlatform,
   pkg-config,
   openssl_3_5,
@@ -10,6 +11,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   pname = "fortanix-sgx-tools";
   version = "0.6.1";
   nativeBuildInputs = [
+    rustCrates.openssl_0_10
     pkg-config
     protobuf
   ];

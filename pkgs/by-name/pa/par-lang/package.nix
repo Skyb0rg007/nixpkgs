@@ -1,5 +1,6 @@
 {
   lib,
+  rustCrates,
   rustPlatform,
   fetchFromGitHub,
   stdenv,
@@ -33,6 +34,10 @@ rustPlatform.buildRustPackage {
   cargoHash = "sha256-28C4NRrmRob/OAc5/1kNf0FpegC22i7PVgw+rH22bCI=";
 
   nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.quinn-proto_0_11
+    rustCrates.rustls_0_23
+    rustCrates.webpki-root-certs_1
     pkg-config
     copyDesktopItems
   ];

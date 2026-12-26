@@ -1,5 +1,6 @@
 {
   lib,
+  rustCrates,
   rustPlatform,
   fetchFromGitHub,
   nix-update-script,
@@ -17,6 +18,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
   };
 
   cargoHash = "sha256-PAZOenugZrKYIP7zzxozerjkauwg7VN0mAlex0WPttQ=";
+
+  allowOutdatedCrates = [ "ring@0.16" ];
+
+  nativeBuildInputs = [ rustCrates.checkHook ];
 
   passthru.updateScript = nix-update-script { };
 

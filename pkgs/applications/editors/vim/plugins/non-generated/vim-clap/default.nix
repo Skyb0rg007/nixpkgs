@@ -1,5 +1,6 @@
 {
   lib,
+  rustCrates,
   rustPlatform,
   fetchFromGitHub,
   fetchpatch2,
@@ -48,7 +49,15 @@ let
       })
     ];
 
+    allowOutdatedCrates = [
+      "h2@0.3"
+      "rustls@0.21"
+      "rustls-webpki@0.101"
+      "webpki-roots@0.25"
+    ];
+
     nativeBuildInputs = [
+      rustCrates.ring_0_17
       pkg-config
     ];
 

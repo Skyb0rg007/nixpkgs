@@ -1,5 +1,6 @@
 {
   lib,
+  rustCrates,
   rustPlatform,
   fetchFromGitHub,
   pkg-config,
@@ -31,7 +32,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   cargoHash = "sha256-l1Gp9FVtrGhzobM2Wdq110y1W7V6PNsQsJLBJ3sgOEs=";
 
-  nativeBuildInputs = [ pkg-config ];
+  allowOutdatedCrates = [ "h2@0.3" ];
+
+  nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.rustls_0_23
+    pkg-config
+  ];
 
   buildInputs = [ zstd ];
 

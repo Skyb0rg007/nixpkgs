@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  rustCrates,
   rustPlatform,
   pkg-config,
   meson,
@@ -42,7 +43,10 @@ stdenv.mkDerivation rec {
       build-aux/cargo-build.py
   '';
 
+  allowOutdatedCrates = [ "h2@0.3" ];
+
   nativeBuildInputs = [
+    rustCrates.openssl_0_10
     pkg-config
     meson
     ninja

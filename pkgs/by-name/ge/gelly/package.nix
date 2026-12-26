@@ -1,5 +1,6 @@
 {
   lib,
+  rustCrates,
   rustPlatform,
   fetchFromGitHub,
   pkg-config,
@@ -32,6 +33,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
   cargoHash = "sha256-RriOMEaidIIY61ORys2/AQh4Nx+ri6VpQqBTEHAPpqw=";
 
   nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.quinn-proto_0_11
+    rustCrates.rustls_0_23
+    rustCrates.webpki-root-certs_1
     pkg-config
     glib # for `glib-compile-schemas` and `glib-compile-resources` (used in upstream's `build.rs`)
     wrapGAppsHook4

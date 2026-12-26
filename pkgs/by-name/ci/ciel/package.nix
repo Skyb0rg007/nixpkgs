@@ -8,6 +8,7 @@
   libssh2,
   openssl,
   pkg-config,
+  rustCrates,
   rustPlatform,
   systemdLibs,
   xz,
@@ -29,6 +30,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
   cargoHash = "sha256-O2VWIP4ro249vTUWi1nlftRUTPJ2Ze8M1kmGyWaFfAI=";
 
   nativeBuildInputs = [
+    rustCrates.rustls_0_23
+    rustCrates.webpki-roots_1
     pkg-config
     installShellFiles
   ];

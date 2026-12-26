@@ -1,4 +1,5 @@
 {
+  rustCrates,
   rustPlatform,
   stdenv,
   lib,
@@ -118,6 +119,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   ];
 
   nativeBuildInputs = [
+    rustCrates.h2_0_4
     pkg-config
     protobuf
     lua54Packages.luarocks

@@ -1,6 +1,7 @@
 {
   lib,
   fetchCrate,
+  rustCrates,
   rustPlatform,
   pkg-config,
   aws-lc,
@@ -23,6 +24,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
   cargoHash = "sha256-e1l7ACtiOZ9cuUHyvcf01rkiRWKMz1qTQuvLpFfKMLQ=";
 
   nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.rustls_0_23
+    rustCrates.webpki-root-certs_1
     pkg-config
   ];
 

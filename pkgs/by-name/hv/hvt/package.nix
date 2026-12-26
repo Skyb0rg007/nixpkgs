@@ -4,6 +4,7 @@
   fetchFromGitHub,
   nix-update-script,
   pkg-config,
+  rustCrates,
   rustPlatform,
   versionCheckHook,
 }:
@@ -23,7 +24,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   cargoHash = "sha256-Dvsv8cCvtX8wLATIOZZCkEQ/imHPxyS8PVz52mn62/8=";
 
-  nativeBuildInputs = [ pkg-config ];
+  nativeBuildInputs = [
+    rustCrates.quinn-proto_0_11
+    rustCrates.rustls_0_23
+    rustCrates.webpki-root-certs_1
+    pkg-config
+  ];
 
   buildInputs = [ aws-lc ];
 

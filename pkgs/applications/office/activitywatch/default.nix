@@ -1,6 +1,7 @@
 {
   lib,
   fetchFromGitHub,
+  rustCrates,
   rustPlatform,
   makeWrapper,
   pkg-config,
@@ -165,7 +166,10 @@ rec {
 
     cargoHash = "sha256-Mep7ppAQ/nCwHKSsokjY7HKFwDtakmqK8oFoM6HtTT0=";
 
+    allowOutdatedCrates = [ "h2@0.3" ];
+
     nativeBuildInputs = [
+      rustCrates.openssl_0_10
       pkg-config
     ];
 
@@ -199,7 +203,13 @@ rec {
         --replace-fail 'option_env!("CARGO_PKG_VERSION")' 'Some("${version}")'
     '';
 
+    allowOutdatedCrates = [ "h2@0.3" ];
+
     nativeBuildInputs = [
+      rustCrates.h2_0_4
+      rustCrates.openssl_0_10
+      rustCrates.quinn-proto_0_11
+      rustCrates.rustls_0_23
       makeWrapper
       pkg-config
       perl

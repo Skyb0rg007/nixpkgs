@@ -1,6 +1,7 @@
 {
   stdenv,
   lib,
+  rustCrates,
   rustPlatform,
   fetchFromGitHub,
   cacert,
@@ -21,6 +22,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
   };
 
   cargoHash = "sha256-5WUrzkE2EaFGHgSwxU0v0F2uCiV3zY4HY21LPedUKEQ=";
+
+  nativeBuildInputs = [
+    rustCrates.quinn-proto_0_11
+    rustCrates.rustls_0_23
+    rustCrates.webpki-root-certs_1
+  ];
 
   useNextest = true;
   # The forgejo transport tests build a reqwest client, which needs a CA bundle.

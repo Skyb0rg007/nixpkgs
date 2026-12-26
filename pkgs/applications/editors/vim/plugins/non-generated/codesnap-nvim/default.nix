@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  rustCrates,
   rustPlatform,
   pkg-config,
   libuv,
@@ -26,6 +27,9 @@ let
     cargoHash = "sha256-b+S56yRtly25fW1XmOVx5D3AT6PEY186r/KXVPI13dM=";
 
     nativeBuildInputs = [
+      rustCrates.h2_0_4
+      rustCrates.openssl_0_10
+      rustCrates.rustls_0_23
       pkg-config
       rustPlatform.bindgenHook
     ];

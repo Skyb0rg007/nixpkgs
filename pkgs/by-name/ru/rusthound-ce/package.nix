@@ -4,6 +4,7 @@
   libkrb5,
   nix-update-script,
   pkg-config,
+  rustCrates,
   rustPlatform,
   versionCheckHook,
 }:
@@ -20,6 +21,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
   cargoHash = "sha256-4/+3umKanmzVJqwXfp2uFgjexcHPEjUX+k+B8mDp8q4=";
 
   nativeBuildInputs = [
+    rustCrates.quinn-proto_0_11
+    rustCrates.rustls_0_23
+    rustCrates.webpki-roots_1
     pkg-config
     rustPlatform.bindgenHook
   ];

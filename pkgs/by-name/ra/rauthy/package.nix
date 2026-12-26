@@ -3,6 +3,7 @@
   fetchurl,
   fetchFromGitHub,
   fetchNpmDeps,
+  rustCrates,
   rustPlatform,
   npmHooks,
   nodejs,
@@ -28,7 +29,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
     hash = "sha256-xjFe4P1YY2s87a65d44AQCTcLSBSjVeOxtgon8TCFuk=";
   };
 
+  allowOutdatedCrates = [ "h2@0.3" ];
+
   nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.quinn-proto_0_11
+    rustCrates.rustls_0_23
+    rustCrates.webpki-root-certs_1
+    rustCrates.webpki-roots_1
     binaryen
     lld
     nodejs

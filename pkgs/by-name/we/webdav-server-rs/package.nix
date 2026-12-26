@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  rustCrates,
   rustPlatform,
   libtirpc,
   pam,
@@ -24,7 +25,16 @@ rustPlatform.buildRustPackage {
   cargoHash = "sha256-0Ee0L3gKNP1O3SFkImBzQrT1fgnWFrrW8owxEM1dUYQ=";
 
   buildInputs = [ libtirpc ] ++ lib.optional enablePAM pam;
-  nativeBuildInputs = [ rpcsvc-proto ];
+  allowOutdatedCrates = [
+    "h2@0.3"
+    "ring@0.16"
+    "rustls@0.19"
+  ];
+
+  nativeBuildInputs = [
+    rustCrates.checkHook
+    rpcsvc-proto
+  ];
 
   buildNoDefaultFeatures = true;
   buildFeatures = [ "quota" ] ++ lib.optional enablePAM "pam";

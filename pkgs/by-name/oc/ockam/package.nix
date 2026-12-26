@@ -2,6 +2,7 @@
   lib,
   fetchFromGitHub,
   fetchurl,
+  rustCrates,
   rustPlatform,
   git,
   nix-update-script,
@@ -41,6 +42,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
   # system SQLite every pooled connection gets its own empty database.
   # https://github.com/launchbadge/sqlx/pull/3289
   postPatch = ''
+    # Upstream requires an exact version, but use the one from rustCrates
+    substituteInPlace implementations/rust/ockam/ockam_vault/Cargo.toml \
+      --replace-fail 'aws-lc-rs = { version = "=' 'aws-lc-rs = { version = "'
+
     substituteInPlace $cargoDepsCopy/*/sqlx-sqlite-*/src/connection/establish.rs \
       --replace-fail 'flags |= SQLITE_OPEN_MEMORY;' 'flags |= SQLITE_OPEN_MEMORY | libsqlite3_sys::SQLITE_OPEN_URI;'
 
@@ -62,7 +67,17 @@ rustPlatform.buildRustPackage (finalAttrs: {
     sed -i '1i #![recursion_limit = "256"]' implementations/rust/ockam/ockam_command/src/lib.rs
   '';
 
+  allowOutdatedCrates = [
+    "h2@0.3"
+    "rustls@0.21"
+    "rustls-webpki@0.101"
+  ];
+
   nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.quinn-proto_0_11
+    rustCrates.rustls_0_23
+    rustCrates.webpki-roots_0_26
     git
     pkg-config
   ];

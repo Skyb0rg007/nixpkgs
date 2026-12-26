@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  rustCrates,
   rustPlatform,
   fetchFromGitHub,
   callPackage,
@@ -34,6 +35,8 @@ let
     cargoHash = "sha256-eD+NQYY9QnCBZ+SiOCQbcLZ2p3uX0u/nEnft2f6NfU0=";
 
     nativeBuildInputs = [
+      rustCrates.rustls_0_23
+      rustCrates.webpki-roots_1
       installShellFiles
       writableTmpDirAsHomeHook
     ];

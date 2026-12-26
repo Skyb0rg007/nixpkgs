@@ -1,5 +1,6 @@
 {
   lib,
+  rustCrates,
   rustPlatform,
   fetchFromGitHub,
 }:
@@ -16,6 +17,15 @@ rustPlatform.buildRustPackage (finalAttrs: {
   };
 
   cargoHash = "sha256-v6Om9lnFKMuLFdxhU3qmyZLV/f+C3vCMp9luU0jZBEQ=";
+
+  allowOutdatedCrates = [
+    "ring@0.16"
+    "rustls@0.21"
+    "rustls-webpki@0.100"
+    "webpki-roots@0.23"
+  ];
+
+  nativeBuildInputs = [ rustCrates.checkHook ];
 
   meta = {
     description = "Set the system timezone based on IP geolocation";

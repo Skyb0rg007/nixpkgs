@@ -1,6 +1,7 @@
 {
   lib,
   fetchFromGitHub,
+  rustCrates,
   rustPlatform,
 }:
 
@@ -16,6 +17,8 @@ rustPlatform.buildRustPackage {
   };
 
   cargoHash = "sha256-G6YVZf2TxtIvEEeUtHWDITQfUayhEjS2QtXNSsvwg2M=";
+
+  nativeBuildInputs = [ rustCrates.ring_0_17 ];
 
   meta = {
     description = "DNS tool that aims to replace dig and nsupdate";

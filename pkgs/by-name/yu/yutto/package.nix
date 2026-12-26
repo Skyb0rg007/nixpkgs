@@ -2,6 +2,7 @@
   lib,
   python3Packages,
   fetchFromGitHub,
+  rustCrates,
   rustPlatform,
   ffmpeg,
 }:
@@ -31,6 +32,12 @@ python3Packages.buildPythonApplication (finalAttrs: {
       ;
     hash = "sha256-qiLjCAUrRe8vm0uZuToA1AbfJjF/Yhs1V+lUC6hLNCM=";
   };
+
+  nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.rustls_0_23
+    rustCrates.webpki-root-certs_1
+  ];
 
   build-system = with rustPlatform; [
     cargoSetupHook

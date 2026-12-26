@@ -3,6 +3,7 @@
   stdenv,
   fetchFromGitHub,
   fetchpatch,
+  rustCrates,
   rustPlatform,
   pkg-config,
   alsa-lib,
@@ -49,9 +50,17 @@ rustPlatform.buildRustPackage (finalAttrs: {
     substituteInPlace src/lib.rs --replace-fail '#![feature(concat_idents)]' ""
   '';
 
-  nativeBuildInputs =
-    lib.optionals stdenv.hostPlatform.isLinux [ pkg-config ]
-    ++ lib.optionals stdenv.hostPlatform.isDarwin [ rustPlatform.bindgenHook ];
+  allowOutdatedCrates = [
+    "ring@0.16"
+    "rustls@0.20"
+    "webpki-roots@0.22"
+  ];
+
+  nativeBuildInputs = [
+    rustCrates.checkHook
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isLinux [ pkg-config ]
+  ++ lib.optionals stdenv.hostPlatform.isDarwin [ rustPlatform.bindgenHook ];
 
   buildInputs = lib.optionals stdenv.hostPlatform.isLinux [ alsa-lib ];
 

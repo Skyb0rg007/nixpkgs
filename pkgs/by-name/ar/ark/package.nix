@@ -1,5 +1,6 @@
 {
   lib,
+  rustCrates,
   rustPlatform,
   fetchFromGitHub,
   cmake,
@@ -25,7 +26,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   # The amalthea crate bundles libzmq via the zeromq-src crate, which builds it
   # with CMake.
+  allowOutdatedCrates = [ "h2@0.3" ];
+
   nativeBuildInputs = [
+    rustCrates.rustls_0_23
+    rustCrates.webpki-roots_1
     cmake
     makeBinaryWrapper
     pkg-config

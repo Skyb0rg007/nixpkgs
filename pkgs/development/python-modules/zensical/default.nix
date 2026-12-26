@@ -5,6 +5,7 @@
   hatchling,
   nix-update,
   nix,
+  rustCrates,
   rustPlatform,
   versionCheckHook,
   writeShellApplication,
@@ -40,6 +41,8 @@ buildPythonPackage (finalAttrs: {
   };
 
   nativeBuildInputs = with rustPlatform; [
+    rustCrates.rustls_0_23
+    rustCrates.webpki-roots_1
     maturinBuildHook
     cargoSetupHook
   ];

@@ -4,6 +4,7 @@
   fetchFromGitHub,
 
   # rust
+  rustCrates,
   rustPlatform,
   protobuf,
   rust-jemalloc-sys,
@@ -68,6 +69,21 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   sourceRoot = "${src.name}/quickwit";
   cargoHash = "sha256-nLZ3xTkp075qHzmPe4Zpdsn7MBxDHD0RGNkvQgmxAq8=";
+
+  allowOutdatedCrates = [
+    "h2@0.3"
+    "rustls@0.21"
+    "rustls-webpki@0.101"
+  ];
+
+  nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.openssl_0_10
+    rustCrates.quinn-proto_0_11
+    rustCrates.rustls_0_23
+    rustCrates.webpki-root-certs_1
+    rustCrates.webpki-roots_0_26
+  ];
 
   # matches workflow for building docker images closest
   cargoBuildFlags = [

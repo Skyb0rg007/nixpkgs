@@ -1,6 +1,7 @@
 {
   lib,
   fetchFromGitHub,
+  rustCrates,
   rustPlatform,
   openssl,
   pkg-config,
@@ -28,7 +29,19 @@ rustPlatform.buildRustPackage (finalAttrs: {
     "eludris"
   ];
   buildInputs = [ openssl ];
-  nativeBuildInputs = [ pkg-config ];
+  allowOutdatedCrates = [
+    "h2@0.3"
+    "ring@0.16"
+    "rustls@0.20"
+    "rustls@0.21"
+    "rustls-webpki@0.100"
+    "webpki-roots@0.22"
+  ];
+
+  nativeBuildInputs = [
+    rustCrates.openssl_0_10
+    pkg-config
+  ];
 
   meta = {
     description = "Simple CLI to help you with setting up and managing your Eludris instance";

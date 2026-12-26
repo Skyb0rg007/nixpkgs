@@ -2,6 +2,7 @@
   lib,
   coreutils,
   fetchFromGitHub,
+  rustCrates,
   rustPlatform,
   pkg-config,
   kdePackages,
@@ -47,7 +48,15 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   cargoHash = "sha256-JFXCsTV9DAIP5T3QouQ2bzSlVVa+LIgQBOE68Z7UVe4=";
 
+  allowOutdatedCrates = [
+    "h2@0.3"
+    "ring@0.16"
+    "rustls@0.20"
+    "webpki-roots@0.22"
+  ];
+
   nativeBuildInputs = [
+    rustCrates.openssl_0_10
     kdePackages.extra-cmake-modules
     pkg-config
     makeBinaryWrapper

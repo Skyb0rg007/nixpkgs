@@ -1,5 +1,6 @@
 {
   lib,
+  rustCrates,
   rustPlatform,
   fetchCrate,
 }:
@@ -14,6 +15,16 @@ rustPlatform.buildRustPackage (finalAttrs: {
   };
 
   cargoHash = "sha256-QjkUiPwjG25NsvAXM3jqQVtJzYiXhzVqFaDN1b7DXDE=";
+
+  allowOutdatedCrates = [
+    "h2@0.3"
+    "ring@0.16"
+    "rustls@0.21"
+    "rustls-webpki@0.101"
+    "webpki-roots@0.22"
+  ];
+
+  nativeBuildInputs = [ rustCrates.checkHook ];
 
   # some examples fail to compile
   cargoTestFlags = [ "--tests" ];

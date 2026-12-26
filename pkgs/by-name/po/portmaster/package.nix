@@ -17,6 +17,7 @@
   nixosTests,
   openssl,
   pkg-config,
+  rustCrates,
   rustPlatform,
   stdenv,
   unzip,
@@ -98,7 +99,16 @@ let
           "${libayatana-appindicator}/lib/libayatana-appindicator3.so.1"
     '';
 
+    allowOutdatedCrates = [
+      "rustls-webpki@0.102"
+      "rustls@0.22"
+    ];
+
     nativeBuildInputs = [
+      rustCrates.h2_0_4
+      rustCrates.openssl_0_10
+      rustCrates.rustls_0_23
+      rustCrates.webpki-roots_0_26
       cargo-tauri.hook
       pkg-config
       wrapGAppsHook3

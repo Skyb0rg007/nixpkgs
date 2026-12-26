@@ -2,6 +2,7 @@
   lib,
   fetchFromGitHub,
   nix-update-script,
+  rustCrates,
   rustPlatform,
   versionCheckHook,
 }:
@@ -19,6 +20,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
   };
 
   cargoHash = "sha256-aVRXceO6t7z4FfHu5L/gl2I+LngmFvuQqW7gLoUs1bA=";
+
+  nativeBuildInputs = [ rustCrates.rustls_0_23 ];
 
   nativeInstallCheckInputs = [ versionCheckHook ];
 

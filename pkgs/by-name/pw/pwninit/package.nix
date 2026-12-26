@@ -1,6 +1,7 @@
 {
   lib,
   fetchFromGitHub,
+  rustCrates,
   rustPlatform,
   openssl,
   elfutils,
@@ -26,7 +27,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     xz
     zstd
   ];
+  allowOutdatedCrates = [ "h2@0.3" ];
+
   nativeBuildInputs = [
+    rustCrates.openssl_0_10
     pkg-config
     makeBinaryWrapper
   ];

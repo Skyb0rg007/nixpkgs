@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromCodeberg,
+  rustCrates,
   rustPlatform,
 
   # nativeBuildInputs
@@ -61,6 +62,11 @@ stdenv.mkDerivation (finalAttrs: {
   strictDeps = true;
 
   nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.openssl_0_10
+    rustCrates.quinn-proto_0_11
+    rustCrates.rustls_0_23
+    rustCrates.webpki-roots_1
     cargo
     gettext # msgfmt
     meson

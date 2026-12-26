@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  rustCrates,
   rustPlatform,
   fetchCrate,
   rust-cbindgen,
@@ -20,7 +21,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   env.GIT_HASH = "000000000000000000000000000000000000000000000000000";
 
-  nativeBuildInputs = [ rust-cbindgen ];
+  nativeBuildInputs = [
+    rustCrates.ring_0_17
+    rust-cbindgen
+  ];
 
   outputs = [
     "out"

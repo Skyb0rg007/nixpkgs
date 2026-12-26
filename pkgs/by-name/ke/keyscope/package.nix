@@ -4,6 +4,7 @@
   gitUpdater,
   openssl,
   pkg-config,
+  rustCrates,
   rustPlatform,
 }:
 
@@ -20,7 +21,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   cargoHash = "sha256-Oi/F89uRuwqWTa7E/PDVdj/VAnYYeG0BSs+pM41AXCU=";
 
-  nativeBuildInputs = [ pkg-config ];
+  allowOutdatedCrates = [ "h2@0.3" ];
+
+  nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.openssl_0_10
+    pkg-config
+  ];
 
   buildInputs = [ openssl ];
 

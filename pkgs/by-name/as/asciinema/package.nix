@@ -3,6 +3,7 @@
   fetchFromGitHub,
   installShellFiles,
   python3,
+  rustCrates,
   rustPlatform,
   versionCheckHook,
 }:
@@ -23,7 +24,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
   env.ASCIINEMA_GEN_DIR = "gendir";
 
   nativeCheckInputs = [ python3 ];
-  nativeBuildInputs = [ installShellFiles ];
+  nativeBuildInputs = [
+    rustCrates.quinn-proto_0_11
+    rustCrates.rustls_0_23
+    installShellFiles
+  ];
 
   postInstall = ''
     installManPage gendir/man/*

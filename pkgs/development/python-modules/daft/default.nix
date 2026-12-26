@@ -5,6 +5,7 @@
   fetchFromGitHub,
 
   # cargoDeps
+  rustCrates,
   rustPlatform,
 
   # nativeBuildInputs
@@ -108,6 +109,12 @@ buildPythonPackage (finalAttrs: {
         'version = "0.3.0-dev0"' \
         'version = "${finalAttrs.version}"'
   ''
+  # Upstream requires exact versions, but use the ones from rustCrates
+  + ''
+    substituteInPlace Cargo.toml \
+      --replace-fail 'aws-lc-rs = "=' 'aws-lc-rs = "' \
+      --replace-fail 'aws-lc-sys = "=0.40.0"' 'aws-lc-sys = "*"'
+  ''
   # ArrayChunks::into_remainder() returns IntoIter<_, N> on current stable
   # rustc but Option<IntoIter<_, N>> on the nightly upstream pins.
   + ''
@@ -123,6 +130,11 @@ buildPythonPackage (finalAttrs: {
   '';
 
   nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.quinn-proto_0_11
+    rustCrates.rustls_0_23
+    rustCrates.webpki-root-certs_1
+    rustCrates.webpki-roots_1
     cargo
     pkg-config
     rustPlatform.bindgenHook

@@ -4,6 +4,7 @@
   perl,
   pkg-config,
   openssl,
+  rustCrates,
   rustPlatform,
   nix-update-script,
 }:
@@ -21,7 +22,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   cargoHash = "sha256-2T3/9DtW43OwjMTeqmR4Bg8miu245DhAS+pQbx85k24=";
 
+  allowOutdatedCrates = [ "h2@0.3" ];
+
   nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.openssl_0_10
+    rustCrates.rustls_0_23
+    rustCrates.webpki-root-certs_1
     pkg-config
     perl
   ];

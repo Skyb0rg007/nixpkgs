@@ -11,6 +11,7 @@
   nix-update-script,
   openssl,
   pkg-config,
+  rustCrates,
   rustPlatform,
   webkitgtk_4_1,
   wrapGAppsHook3,
@@ -75,6 +76,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
   '';
 
   nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.openssl_0_10
+    rustCrates.rustls_0_23
     cargo-tauri.hook
     pkg-config
   ]

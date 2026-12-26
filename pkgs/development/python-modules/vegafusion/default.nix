@@ -2,6 +2,7 @@
   lib,
   buildPythonPackage,
   fetchFromGitHub,
+  rustCrates,
   rustPlatform,
   pytestCheckHook,
   # system libs
@@ -57,12 +58,19 @@ buildPythonPackage rec {
     pkgsHostTarget.zstd
   ];
 
-  nativeBuildInputs =
-    (with rustPlatform; [
-      cargoSetupHook
-      maturinBuildHook
-    ])
-    ++ [ pkg-config ];
+  allowOutdatedCrates = [ "h2@0.3" ];
+
+  nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.quinn-proto_0_11
+    rustCrates.rustls_0_23
+    rustCrates.webpki-roots_1
+  ]
+  ++ (with rustPlatform; [
+    cargoSetupHook
+    maturinBuildHook
+  ])
+  ++ [ pkg-config ];
 
   dependencies = [
     arro3-core

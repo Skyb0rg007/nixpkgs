@@ -1,6 +1,7 @@
 {
   lib,
   fetchFromGitHub,
+  rustCrates,
   rustPlatform,
   cmake,
   pkg-config,
@@ -23,6 +24,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
   cargoHash = "sha256-6pjLSwn+otrLDegu6oitnQxJbdaW32jcqbUpFmb+yfE=";
 
   nativeBuildInputs = [
+    rustCrates.rustls_0_23
+    rustCrates.webpki-roots_0_26
     cmake
     pkg-config
   ];

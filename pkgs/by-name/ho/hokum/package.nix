@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  rustCrates,
   rustPlatform,
   fetchFromGitHub,
   autoPatchelfHook,
@@ -32,6 +33,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
   cargoHash = "sha256-r3vn64VQ0CezL+j8VUckrdNkhPxPs4Z9Q/J0jOtqNLo=";
 
   nativeBuildInputs = [
+    rustCrates.rustls_0_23
+    rustCrates.webpki-roots_1
     autoPatchelfHook
     copyDesktopItems
     pkg-config

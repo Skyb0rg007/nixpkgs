@@ -1,6 +1,7 @@
 {
   stdenv,
   lib,
+  rustCrates,
   rustPlatform,
   fetchFromGitLab,
   cargo,
@@ -41,6 +42,9 @@ stdenv.mkDerivation (finalAttrs: {
   };
 
   nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.openssl_0_10
+    rustCrates.rustls_0_23
     meson
     ninja
     pkg-config

@@ -1,4 +1,5 @@
 {
+  rustCrates,
   rustPlatform,
   lib,
   stdenv,
@@ -29,6 +30,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
   cargoHash = "sha256-mbGMStrC2GRMpL0+yr5WpLLZRT+vNDwjufymoRZwuIk=";
 
   nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.openssl_0_10
+    rustCrates.rustls_0_23
     makeBinaryWrapper
     pkg-config
   ];

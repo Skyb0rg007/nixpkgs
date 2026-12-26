@@ -1,5 +1,6 @@
 {
   lib,
+  rustCrates,
   rustPlatform,
   fetchFromGitHub,
   pkg-config,
@@ -50,7 +51,24 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   cargoHash = "sha256-KR6BmYj3q9w0yGHFq9+l1x989XjiG3mkaZiyDGCYWPA=";
 
+  postPatch = ''
+    # The version of ring in rustCrates needs a newer version of cc
+    sed -i 's/"~1\.0/"1.0/' $cargoDepsCopy/*/tree-sitter-*/Cargo.toml
+  '';
+
+  allowOutdatedCrates = [
+    "h2@0.3"
+    "rustls@0.21"
+    "rustls@0.22"
+    "rustls-webpki@0.101"
+    "rustls-webpki@0.102"
+    "webpki-roots@0.25"
+  ];
+
   nativeBuildInputs = [
+    rustCrates.openssl_0_10
+    rustCrates.ring_0_17
+    rustCrates.webpki-roots_0_26
     pkg-config
     cmake
     perl

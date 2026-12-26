@@ -3,6 +3,7 @@
   stdenv,
   fetchFromGitHub,
   makeWrapper,
+  rustCrates,
   rustPlatform,
   pkg-config,
   openssl,
@@ -21,7 +22,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
     hash = "sha256-Cv0LKDRHaWlpbOmEouSLhSOexDWK7RA3HaFvaKrvufQ=";
   };
 
+  allowOutdatedCrates = [
+    "h2@0.3"
+    "rustls@0.21"
+    "rustls-webpki@0.101"
+  ];
+
   nativeBuildInputs = [
+    rustCrates.ring_0_17
     rustPlatform.bindgenHook
     pkg-config
     makeWrapper

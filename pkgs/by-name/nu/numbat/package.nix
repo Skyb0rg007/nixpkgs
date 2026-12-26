@@ -1,6 +1,7 @@
 {
   lib,
   fetchFromGitHub,
+  rustCrates,
   rustPlatform,
   tzdata,
   versionCheckHook,
@@ -19,6 +20,16 @@ rustPlatform.buildRustPackage (finalAttrs: {
   };
 
   cargoHash = "sha256-Lz5S4GT3cUaeKj7js0E6XSwkg3LnGiVplKzTlN54td8=";
+
+  allowOutdatedCrates = [
+    "rustls@0.22"
+    "rustls-webpki@0.102"
+  ];
+
+  nativeBuildInputs = [
+    rustCrates.ring_0_17
+    rustCrates.webpki-roots_0_26
+  ];
 
   env.NUMBAT_SYSTEM_MODULE_PATH = "${placeholder "out"}/share/numbat/modules";
 

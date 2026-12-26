@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitLab,
+  rustCrates,
   rustPlatform,
   meson,
   ninja,
@@ -251,7 +252,20 @@ stdenv.mkDerivation (finalAttrs: {
   __structuredAttrs = true;
   strictDeps = true;
 
+  allowOutdatedCrates = [
+    "h2@0.3"
+    "rustls@0.21"
+    "rustls@0.22"
+    "rustls-webpki@0.101"
+    "rustls-webpki@0.102"
+  ];
+
   nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.quinn-proto_0_11
+    rustCrates.rustls_0_23
+    rustCrates.webpki-root-certs_1
+    rustCrates.webpki-roots_0_26
     rustPlatform.cargoSetupHook
     meson
     ninja

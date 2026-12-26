@@ -3,6 +3,7 @@
   stdenv,
   fetchFromGitHub,
   fetchFromGitLab,
+  rustCrates,
   rustPlatform,
   systemdMinimal,
   symlinkJoin,
@@ -158,6 +159,8 @@ stdenv.mkDerivation (finalAttrs: {
     };
 
   nativeBuildInputs = [
+    rustCrates.rustls_0_23
+    rustCrates.webpki-roots_1
     cmake
     addDriverRunpath
     blueprint-compiler

@@ -1,5 +1,6 @@
 {
   lib,
+  rustCrates,
   rustPlatform,
   fetchFromGitHub,
   cmake,
@@ -30,7 +31,18 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   cargoHash = "sha256-RGpIsz7/1/VQ6Octf09pvEmryVRu8VMDsKAcaNiWebI=";
 
+  postPatch = ''
+    # Upstream requires an exact version, but use the one from rustCrates
+    substituteInPlace $cargoDepsCopy/*/rustls-ffi-*/Cargo.toml \
+      --replace-fail '"=0.23.46"' '"0.23.46"'
+  '';
+
   nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.openssl_0_10
+    rustCrates.quinn-proto_0_11
+    rustCrates.rustls_0_23
+    rustCrates.webpki-root-certs_1
     cmake
     pkg-config
     installShellFiles

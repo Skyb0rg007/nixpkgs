@@ -1,5 +1,6 @@
 {
   lib,
+  rustCrates,
   rustPlatform,
   fetchFromGitHub,
   rust-jemalloc-sys,
@@ -22,6 +23,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
   cargoHash = "sha256-AReQq3QsbcNrL+lMG8yIHWazASmqTIIRoxCI1UAp7+Y=";
 
   nativeBuildInputs = [
+    rustCrates.rustls_0_23
+    rustCrates.webpki-roots_0_26
     rustPlatform.bindgenHook
 
     # Required to build the custom tree-sitter grammar

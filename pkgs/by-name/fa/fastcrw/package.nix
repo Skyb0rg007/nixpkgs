@@ -1,5 +1,6 @@
 {
   lib,
+  rustCrates,
   rustPlatform,
   fetchFromGitHub,
   cacert,
@@ -24,6 +25,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
   cargoHash = "sha256-kdRBnCYKja4XIAkRCIzp09dGrgF/l/ZccSsmvHbXojo=";
 
   nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.quinn-proto_0_11
+    rustCrates.rustls_0_23
+    rustCrates.webpki-root-certs_1
     rustPlatform.bindgenHook
     pkg-config
   ];

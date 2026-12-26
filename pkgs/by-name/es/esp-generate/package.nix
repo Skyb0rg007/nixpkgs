@@ -2,6 +2,7 @@
   lib,
   fetchFromGitHub,
   gitMinimal,
+  rustCrates,
   rustPlatform,
 }:
 
@@ -17,6 +18,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
   };
 
   cargoHash = "sha256-I6Cw+6E3FtWdIoPr8iiZoJfFqRczObyXLIIM036Pwpk=";
+
+  nativeBuildInputs = [
+    rustCrates.quinn-proto_0_11
+    rustCrates.rustls_0_23
+    rustCrates.webpki-roots_1
+  ];
 
   nativeCheckInputs = [ gitMinimal ];
 

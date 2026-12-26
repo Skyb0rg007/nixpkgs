@@ -14,6 +14,7 @@
   nix-update-script,
   nodejs,
   pkg-config,
+  rustCrates,
   rustPlatform,
   sdl3,
   util-linux,
@@ -66,6 +67,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
   '';
 
   nativeBuildInputs = [
+    rustCrates.quinn-proto_0_11
+    rustCrates.rustls_0_23
+    rustCrates.webpki-roots_1
     cargo-tauri.hook
     pkg-config
   ]

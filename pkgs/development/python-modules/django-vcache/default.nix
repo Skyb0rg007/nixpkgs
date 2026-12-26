@@ -9,6 +9,7 @@
   pkg-config,
   pythonOlder,
   pyzstd,
+  rustCrates,
   rustPlatform,
 }:
 
@@ -38,6 +39,7 @@ buildPythonPackage (finalAttrs: {
   ++ lib.optional (pythonOlder "3.14") pyzstd;
 
   nativeBuildInputs = [
+    rustCrates.rustls_0_23
     pkg-config
     rustPlatform.cargoSetupHook
     rustPlatform.maturinBuildHook

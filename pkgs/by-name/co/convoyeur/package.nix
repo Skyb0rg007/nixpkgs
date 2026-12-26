@@ -1,5 +1,6 @@
 {
   lib,
+  rustCrates,
   rustPlatform,
   fetchFromCodeberg,
   nix-update-script,
@@ -17,6 +18,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
   };
 
   cargoHash = "sha256-KvPwyyEK3qI77KDhrqMwcFH4Vq0PF5pRMkFsZggtWS4=";
+
+  nativeBuildInputs = [
+    rustCrates.quinn-proto_0_11
+    rustCrates.rustls_0_23
+    rustCrates.webpki-roots_1
+  ];
 
   passthru.updateScript = nix-update-script { };
 

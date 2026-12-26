@@ -1,6 +1,7 @@
 {
   lib,
   fetchgit,
+  rustCrates,
   rustPlatform,
   pkg-config,
   openssl,
@@ -26,7 +27,10 @@ rustPlatform.buildRustPackage {
     openssl
     systemdLibs
   ];
-  nativeBuildInputs = [ pkg-config ];
+  nativeBuildInputs = [
+    rustCrates.openssl_0_10
+    pkg-config
+  ];
 
   meta = {
     description = "Log forwarder from journald to Stackdriver Logging";

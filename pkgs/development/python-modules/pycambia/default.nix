@@ -5,6 +5,7 @@
   openssl,
   pkg-config,
   pytestCheckHook,
+  rustCrates,
   rustPlatform,
 }:
 buildPythonPackage (finalAttrs: {
@@ -27,6 +28,9 @@ buildPythonPackage (finalAttrs: {
   buildInputs = [ openssl ];
 
   nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.openssl_0_10
+    rustCrates.rustls_0_23
     pkg-config
     rustPlatform.cargoSetupHook
     rustPlatform.maturinBuildHook

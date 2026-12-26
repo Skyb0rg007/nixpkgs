@@ -1,6 +1,7 @@
 {
   lib,
   fetchFromGitHub,
+  rustCrates,
   rustPlatform,
   pkg-config,
   libevdev,
@@ -22,7 +23,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   cargoHash = "sha256-2vioqALLeLFFmdZPwdTXCWJJkpQMWdi7KQ7mxO0Sviw=";
 
+  allowOutdatedCrates = [
+    "rustls@0.21"
+    "rustls-webpki@0.101"
+  ];
+
   nativeBuildInputs = [
+    rustCrates.ring_0_17
     pkg-config
     rustPlatform.bindgenHook
     makeWrapper

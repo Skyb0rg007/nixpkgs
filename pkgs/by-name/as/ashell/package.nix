@@ -1,6 +1,7 @@
 {
   fetchFromGitHub,
   lib,
+  rustCrates,
   rustPlatform,
   autoPatchelfHook,
   pkg-config,
@@ -28,6 +29,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
   cargoHash = "sha256-sw1Y6Xw9QbX2S0+qpjh5jaX9+wBlg3BdzfHac1f+7NQ=";
 
   nativeBuildInputs = [
+    rustCrates.quinn-proto_0_11
+    rustCrates.rustls_0_23
+    rustCrates.webpki-root-certs_1
     pkg-config
     autoPatchelfHook
     rustPlatform.bindgenHook

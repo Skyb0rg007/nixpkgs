@@ -1,5 +1,6 @@
 {
   lib,
+  rustCrates,
   rustPlatform,
   fetchFromCodeberg,
   pkg-config,
@@ -26,6 +27,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   cargoHash = "sha256-MH6rjuGruKeUz+DzYdsuYlMWYS4kMgtqL4eTOkuEPQA=";
 
   nativeBuildInputs = [
+    rustCrates.openssl_0_10
     pkg-config
     installShellFiles
     asciidoctor

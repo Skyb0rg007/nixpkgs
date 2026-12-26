@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  rustCrates,
   rustPlatform,
   versionCheckHook,
   fetchFromGitHub,
@@ -67,7 +68,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
   # Darwin builders lack AppKit/GPU setup for lightcraft-cli snapshot integration tests (nixpkgs-review aarch64-darwin).
   doCheck = !stdenv.hostPlatform.isDarwin;
 
+  allowOutdatedCrates = [ "rustls-webpki@0.102" ];
+
   nativeBuildInputs = [
+    rustCrates.rustls_0_23
+    rustCrates.webpki-root-certs_1
+    rustCrates.webpki-roots_1
     pkg-config
   ];
 

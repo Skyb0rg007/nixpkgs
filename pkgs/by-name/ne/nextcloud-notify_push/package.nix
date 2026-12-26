@@ -2,6 +2,7 @@
   lib,
   fetchFromGitHub,
   nixosTests,
+  rustCrates,
   rustPlatform,
   pkg-config,
   aws-lc,
@@ -29,6 +30,10 @@ rustPlatform.buildRustPackage rec {
   cargoHash = "sha256-3L5x7FHxkSVojDU/6MouHIDxDki+0Kul1xlxdLpT+SE=";
 
   nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.rustls_0_23
+    rustCrates.webpki-root-certs_1
+    rustCrates.webpki-roots_1
     pkg-config
   ];
 
@@ -60,6 +65,13 @@ rustPlatform.buildRustPackage rec {
       inherit src version;
 
       buildAndTestSubdir = "test_client";
+
+      nativeBuildInputs = [
+        rustCrates.h2_0_4
+        rustCrates.rustls_0_23
+        rustCrates.webpki-root-certs_1
+        rustCrates.webpki-roots_1
+      ];
 
       cargoHash = "sha256-3L5x7FHxkSVojDU/6MouHIDxDki+0Kul1xlxdLpT+SE=";
 

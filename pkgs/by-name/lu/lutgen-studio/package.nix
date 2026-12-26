@@ -1,6 +1,7 @@
 {
   lib,
   fetchFromGitHub,
+  rustCrates,
   rustPlatform,
   makeWrapper,
 
@@ -39,7 +40,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
     "lutgen-studio"
   ];
 
-  nativeBuildInputs = [ makeWrapper ];
+  nativeBuildInputs = [
+    rustCrates.rustls_0_23
+    rustCrates.webpki-roots_1
+    makeWrapper
+  ];
 
   postInstall =
     let

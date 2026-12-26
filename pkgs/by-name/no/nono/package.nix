@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  rustCrates,
   rustPlatform,
   fetchFromGitHub,
 
@@ -29,7 +30,18 @@ rustPlatform.buildRustPackage (finalAttrs: {
   };
   cargoHash = "sha256-ZrejWtUt1NKX4CFGHDqVBAOR8rugScy6uzmtGF1TZ+g=";
 
+  postPatch = ''
+    # Upstream pins an older version, because newer ones deprecate the ring provider
+    substituteInPlace Cargo.toml \
+      --replace-fail 'rustls = { version = "=' 'rustls = { version = "'
+  '';
+
   nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.quinn-proto_0_11
+    rustCrates.rustls_0_23
+    rustCrates.webpki-root-certs_1
+    rustCrates.webpki-roots_1
     pkg-config
     installShellFiles
   ];

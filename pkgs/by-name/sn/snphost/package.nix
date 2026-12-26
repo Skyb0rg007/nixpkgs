@@ -1,5 +1,6 @@
 {
   lib,
+  rustCrates,
   rustPlatform,
   fetchFromGitHub,
   curl,
@@ -27,6 +28,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   cargoHash = "sha256-GpH0DI7yl8R0IX2JYm+tgBbMCcaW8X/EgEhovr3O3QY=";
 
   nativeBuildInputs = [
+    rustCrates.openssl_0_10
     asciidoctor
     findutils
     installShellFiles

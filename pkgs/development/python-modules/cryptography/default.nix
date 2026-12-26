@@ -16,6 +16,7 @@
   pretend,
   pytest-xdist,
   pytestCheckHook,
+  rustCrates,
   rustPlatform,
 }:
 
@@ -35,6 +36,8 @@ buildPythonPackage rec {
     inherit pname version src;
     hash = "sha256-OUfcs3MIoEwUx1BQV1ZYnAx9IDEbQUWEaeddwK0LLmQ=";
   };
+
+  nativeBuildInputs = [ rustCrates.openssl_0_10 ];
 
   postPatch = ''
     substituteInPlace pyproject.toml \

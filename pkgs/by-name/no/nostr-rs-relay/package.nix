@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  rustCrates,
   rustPlatform,
   openssl,
   pkg-config,
@@ -30,7 +31,17 @@ rustPlatform.buildRustPackage (finalAttrs: {
     libiconv
   ];
 
+  allowOutdatedCrates = [
+    "h2@0.3"
+    "ring@0.16"
+    "rustls@0.20"
+    "rustls@0.21"
+    "rustls-webpki@0.101"
+    "webpki-roots@0.22"
+  ];
+
   nativeBuildInputs = [
+    rustCrates.ring_0_17
     pkg-config # for openssl
     protobuf
   ];

@@ -1,5 +1,6 @@
 {
   fetchFromGitHub,
+  rustCrates,
   rustPlatform,
   lib,
   libgit2,
@@ -28,7 +29,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   buildAndTestSubdir = "goldboot";
 
-  nativeBuildInputs = [ pkg-config ];
+  allowOutdatedCrates = [ "h2@0.3" ];
+
+  nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.openssl_0_10
+    rustCrates.rustls_0_23
+    pkg-config
+  ];
   buildInputs = [
     libgit2
     zstd

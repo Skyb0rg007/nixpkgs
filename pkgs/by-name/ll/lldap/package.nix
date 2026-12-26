@@ -8,6 +8,7 @@
   sqlite,
   zstd,
   nixosTests,
+  rustCrates,
   rustPlatform,
   rustc,
   wasm-bindgen-cli_0_2_120,
@@ -47,7 +48,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
     "lldap_set_password"
   ];
 
+  allowOutdatedCrates = [ "h2@0.3" ];
+
   nativeBuildInputs = [
+    rustCrates.quinn-proto_0_11
+    rustCrates.rustls_0_23
+    rustCrates.webpki-roots_0_26
     makeWrapper
     pkg-config
   ];
@@ -73,7 +79,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
         patches
         ;
       pname = finalAttrs.pname + "-frontend";
+      allowOutdatedCrates = [ "h2@0.3" ];
+
       nativeBuildInputs = [
+        rustCrates.quinn-proto_0_11
+        rustCrates.rustls_0_23
+        rustCrates.webpki-roots_0_26
         wasm-pack
         wasm-bindgen-cli_0_2_120
         binaryen

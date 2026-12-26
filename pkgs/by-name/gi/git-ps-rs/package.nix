@@ -1,6 +1,7 @@
 {
   lib,
   fetchgit,
+  rustCrates,
   rustPlatform,
   pkg-config,
   dbus,
@@ -22,7 +23,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   cargoHash = "sha256-MZwKDqUGbzRzwiTzYqzVqaAWTNq991gG9TRJubD68Cs=";
 
-  nativeBuildInputs = [ pkg-config ];
+  nativeBuildInputs = [
+    rustCrates.rustls_0_23
+    rustCrates.webpki-roots_1
+    pkg-config
+  ];
 
   buildInputs = [
     libgit2

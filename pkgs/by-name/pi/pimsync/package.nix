@@ -1,5 +1,6 @@
 {
   lib,
+  rustCrates,
   rustPlatform,
   fetchFromSourcehut,
   pkg-config,
@@ -28,6 +29,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
   env.PIMSYNC_VERSION = finalAttrs.version;
 
   nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.rustls_0_23
     pkg-config
     makeWrapper
     installShellFiles

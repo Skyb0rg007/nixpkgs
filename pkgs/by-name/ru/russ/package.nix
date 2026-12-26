@@ -2,6 +2,7 @@
   lib,
   fetchFromGitHub,
   pkg-config,
+  rustCrates,
   rustPlatform,
   sqlite,
 }:
@@ -19,7 +20,16 @@ rustPlatform.buildRustPackage {
 
   cargoHash = "sha256-G2s/IggPXfi7FXOoM5s9I9PEphYHjEdg9W1LCAxIk1M=";
 
-  nativeBuildInputs = [ pkg-config ];
+  allowOutdatedCrates = [
+    "rustls@0.22"
+    "rustls-webpki@0.102"
+  ];
+
+  nativeBuildInputs = [
+    rustCrates.ring_0_17
+    rustCrates.webpki-roots_0_26
+    pkg-config
+  ];
 
   buildInputs = [ sqlite ];
 

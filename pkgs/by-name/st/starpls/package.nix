@@ -1,4 +1,5 @@
 {
+  rustCrates,
   rustPlatform,
   lib,
   testers,
@@ -24,7 +25,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
   # would otherwise leak into $out/bin.
   cargoBuildFlags = [ "--package=starpls" ];
 
+  allowOutdatedCrates = [ "h2@0.3" ];
+
   nativeBuildInputs = [
+    rustCrates.checkHook
     protobuf
   ];
 

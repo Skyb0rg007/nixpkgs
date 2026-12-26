@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromCodeberg,
+  rustCrates,
   rustPlatform,
   pkg-config,
   wrapGAppsHook4,
@@ -35,7 +36,12 @@ stdenv.mkDerivation (finalAttrs: {
 
   strictDeps = true;
 
+  allowOutdatedCrates = [ "h2@0.3" ];
+
   nativeBuildInputs = [
+    rustCrates.openssl_0_10
+    rustCrates.quinn-proto_0_11
+    rustCrates.rustls_0_23
     pkg-config
     wrapGAppsHook4
     meson

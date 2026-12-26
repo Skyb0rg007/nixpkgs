@@ -1,6 +1,7 @@
 {
   stdenv,
   lib,
+  rustCrates,
   rustPlatform,
   fetchFromGitHub,
   pkg-config,
@@ -32,6 +33,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
   cargoHash = "sha256-BYKVRD7H2uEE0oxyAn21tb0a6Qkx6nwrImh/Nk8zZDM=";
 
   nativeBuildInputs = [
+    rustCrates.rustls_0_23
+    rustCrates.webpki-roots_1
     pkg-config
     makeWrapper
   ];

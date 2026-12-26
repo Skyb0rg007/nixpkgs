@@ -2,6 +2,7 @@
   fetchFromGitHub,
   lib,
   nixosTests,
+  rustCrates,
   rustPlatform,
   openssl,
   pkg-config,
@@ -21,7 +22,19 @@ rustPlatform.buildRustPackage (finalAttrs: {
   cargoHash = "sha256-yGeE36oeCF2TxVQt+2xU1Kb9ux4yMiGFJdeiRbYN6kI=";
 
   buildInputs = [ openssl ];
-  nativeBuildInputs = [ pkg-config ];
+  allowOutdatedCrates = [
+    "h2@0.3"
+    "ring@0.16"
+    "rustls@0.21"
+    "rustls-webpki@0.101"
+    "webpki-roots@0.22"
+  ];
+
+  nativeBuildInputs = [
+    rustCrates.openssl_0_10
+    rustCrates.ring_0_17
+    pkg-config
+  ];
 
   meta = {
     description = "Obtains certificates from Let's Encrypt using DNS-01 without the need for API access to the DNS provider";

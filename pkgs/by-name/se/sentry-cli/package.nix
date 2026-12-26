@@ -1,4 +1,5 @@
 {
+  rustCrates,
   rustPlatform,
   fetchFromGitHub,
   lib,
@@ -61,6 +62,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   __darwinAllowLocalNetworking = true;
 
   nativeBuildInputs = [
+    rustCrates.h2_0_4
     installShellFiles
     pkg-config
   ]

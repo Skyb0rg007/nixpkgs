@@ -4,6 +4,7 @@
   cmake,
   openssl,
   pkg-config,
+  rustCrates,
   rustPlatform,
   zstd,
 }:
@@ -24,7 +25,16 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   cargoHash = "sha256-PA7Hvn+vYBD80thkIamwOhw4lJWAmU/TQBnwJro4r7c=";
 
+  allowOutdatedCrates = [
+    "h2@0.3"
+    "rustls@0.21"
+    "rustls-webpki@0.101"
+  ];
+
   nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.openssl_0_10
+    rustCrates.ring_0_17
     cmake
     pkg-config
   ];

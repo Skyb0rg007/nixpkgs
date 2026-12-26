@@ -4,6 +4,7 @@
   zstd,
   libgit2,
   pkg-config,
+  rustCrates,
   rustPlatform,
   fetchFromGitHub,
 }:
@@ -27,7 +28,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
     libgit2
   ];
 
-  nativeBuildInputs = [ pkg-config ];
+  allowOutdatedCrates = [ "h2@0.3" ];
+
+  nativeBuildInputs = [
+    rustCrates.openssl_0_10
+    pkg-config
+  ];
 
   meta = {
     description = "Modern smart contract platform for Cardano";

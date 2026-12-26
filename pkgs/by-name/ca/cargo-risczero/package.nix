@@ -2,6 +2,7 @@
   lib,
   fetchCrate,
   fetchurl,
+  rustCrates,
   rustPlatform,
   pkg-config,
   openssl,
@@ -35,6 +36,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
   cargoHash = "sha256-D2TtmGvjffWDesHm1/lnNTZHRB3INfNp2RI/PfHMo2o=";
 
   nativeBuildInputs = [
+    rustCrates.openssl_0_10
+    rustCrates.quinn-proto_0_11
+    rustCrates.rustls_0_23
+    rustCrates.webpki-roots_1
     pkg-config
   ];
 

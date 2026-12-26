@@ -1,6 +1,7 @@
 {
   lib,
   fetchFromGitHub,
+  rustCrates,
   rustPlatform,
   cacert,
   buildPythonPackage,
@@ -46,6 +47,8 @@ buildPythonPackage rec {
   };
 
   nativeBuildInputs = with rustPlatform; [
+    rustCrates.h2_0_4
+    rustCrates.rustls_0_23
     cargoSetupHook
     maturinBuildHook
   ];

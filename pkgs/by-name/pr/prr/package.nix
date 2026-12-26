@@ -1,5 +1,6 @@
 {
   lib,
+  rustCrates,
   rustPlatform,
   fetchFromGitHub,
   libgit2,
@@ -25,7 +26,15 @@ rustPlatform.buildRustPackage (finalAttrs: {
     openssl
   ];
 
-  nativeBuildInputs = [ pkg-config ];
+  allowOutdatedCrates = [
+    "rustls@0.22"
+    "rustls-webpki@0.102"
+  ];
+
+  nativeBuildInputs = [
+    rustCrates.ring_0_17
+    pkg-config
+  ];
 
   env.SSL_CERT_FILE = "${cacert}/etc/ssl/certs/ca-bundle.crt";
 

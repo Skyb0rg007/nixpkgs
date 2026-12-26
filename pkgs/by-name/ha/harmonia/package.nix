@@ -5,6 +5,7 @@
   zstd,
   sqlite,
   pkg-config,
+  rustCrates,
   rustPlatform,
   nix-update-script,
   nixosTests,
@@ -27,7 +28,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   doCheck = false;
 
-  nativeBuildInputs = [ pkg-config ];
+  allowOutdatedCrates = [ "h2@0.3" ];
+
+  nativeBuildInputs = [
+    rustCrates.rustls_0_23
+    pkg-config
+  ];
   buildInputs = [
     openssl
     zstd

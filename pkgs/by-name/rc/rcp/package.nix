@@ -1,4 +1,5 @@
 {
+  rustCrates,
   lib,
   pkgsStatic,
   fetchFromGitHub,
@@ -33,6 +34,8 @@ pkgsStatic.rustPlatform.buildRustPackage (finalAttrs: {
   dontUseCargoParallelTests = true;
 
   nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.rustls_0_23
     pkg-config
   ];
 

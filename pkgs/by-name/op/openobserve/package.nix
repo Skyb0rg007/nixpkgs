@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  rustCrates,
   rustPlatform,
   fetchFromGitHub,
   fetchurl,
@@ -171,6 +172,11 @@ else
       cargoHash = "sha256-kWOqMZmgBxu8v8aCDV2d2c9U7uaTLDjzCMrYqnl/ttY=";
 
       nativeBuildInputs = [
+        rustCrates.h2_0_4
+        rustCrates.quinn-proto_0_11
+        rustCrates.rustls_0_23
+        rustCrates.webpki-root-certs_1
+        rustCrates.webpki-roots_0_26
         pkg-config
         protobuf
       ];

@@ -6,6 +6,7 @@
   nix-update-script,
   openssl,
   pkg-config,
+  rustCrates,
   rustPlatform,
   sqlite,
   versionCheckHook,
@@ -28,6 +29,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
   cargoHash = "sha256-A2ex+4xuT/CcIZfsyad3RLmmiuwKzDvUkZIfmGgQHKY=";
 
   nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.openssl_0_10
+    rustCrates.quinn-proto_0_11
+    rustCrates.rustls_0_23
+    rustCrates.webpki-root-certs_1
     krb5
     pkg-config
     rustPlatform.bindgenHook

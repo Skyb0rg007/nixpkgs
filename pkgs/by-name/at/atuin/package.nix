@@ -8,6 +8,7 @@
   zstd,
   sqlite,
   pkg-config,
+  rustCrates,
   rustPlatform,
   stdenv,
 }:
@@ -39,6 +40,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
   ];
 
   nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.openssl_0_10
+    rustCrates.ring_0_17
     installShellFiles
     pkg-config
   ];

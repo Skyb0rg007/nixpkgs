@@ -1,5 +1,6 @@
 {
   lib,
+  rustCrates,
   rustPlatform,
   steamcmd,
   fetchFromGitHub,
@@ -24,7 +25,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   cargoHash = "sha256-/39MrHCdJGTBTZplQcwYk6zpaVFYHpRKHhZC1GTNysY=";
 
+  allowOutdatedCrates = [ "h2@0.3" ];
+
   nativeBuildInputs = [
+    rustCrates.openssl_0_10
     openssl
     pkg-config
   ];

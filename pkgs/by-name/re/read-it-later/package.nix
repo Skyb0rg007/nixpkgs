@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitLab,
+  rustCrates,
   rustPlatform,
   meson,
   ninja,
@@ -37,6 +38,7 @@ stdenv.mkDerivation rec {
   };
 
   nativeBuildInputs = [
+    rustCrates.openssl_0_10
     meson
     ninja
     pkg-config

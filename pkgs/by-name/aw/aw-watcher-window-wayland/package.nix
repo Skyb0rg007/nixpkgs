@@ -3,6 +3,7 @@
   lib,
   openssl,
   pkg-config,
+  rustCrates,
   rustPlatform,
   unstableGitUpdater,
   wayland,
@@ -22,7 +23,10 @@ rustPlatform.buildRustPackage {
 
   passthru.updateScript = unstableGitUpdater { };
 
+  allowOutdatedCrates = [ "h2@0.3" ];
+
   nativeBuildInputs = [
+    rustCrates.openssl_0_10
     pkg-config
   ];
 

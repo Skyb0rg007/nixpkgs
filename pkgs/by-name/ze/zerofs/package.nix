@@ -8,6 +8,7 @@
   zstd,
   pkg-config,
   nix-update-script,
+  rustCrates,
   rustPlatform,
   versionCheckHook,
 }:
@@ -28,6 +29,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
   cargoHash = "sha256-djeu78G0T44mULNieHlC4Dx/Zdrwcyf9DXG1Ia9dTao=";
 
   nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.quinn-proto_0_11
+    rustCrates.rustls_0_23
+    rustCrates.webpki-root-certs_1
     cmake
     pkg-config
   ];

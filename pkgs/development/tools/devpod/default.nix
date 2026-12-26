@@ -2,6 +2,7 @@
   lib,
   stdenv,
   buildGoModule,
+  rustCrates,
   rustPlatform,
   fetchFromGitHub,
   fetchYarnDeps,
@@ -118,7 +119,17 @@ let
         --replace-fail "libayatana-appindicator3.so.1" "${libayatana-appindicator}/lib/libayatana-appindicator3.so.1"
     '';
 
+    allowOutdatedCrates = [
+      "h2@0.3"
+      "rustls@0.22"
+      "rustls-webpki@0.102"
+    ];
+
     nativeBuildInputs = [
+      rustCrates.h2_0_4
+      rustCrates.openssl_0_10
+      rustCrates.ring_0_17
+      rustCrates.webpki-roots_0_26
       cargo-tauri.hook
       jq
       moreutils

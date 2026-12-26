@@ -5,6 +5,7 @@
   openssl,
   pkg-config,
   rust-jemalloc-sys,
+  rustCrates,
   rustPlatform,
   sqlite,
   stdenv,
@@ -25,7 +26,19 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   cargoHash = "sha256-LC5rrL+1HrxadsoSJ+3uvi3Wraud/mzCraIFZGFyk0o=";
 
+  allowOutdatedCrates = [
+    "h2@0.3"
+    "rustls@0.22"
+    "rustls-webpki@0.102"
+  ];
+
   nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.openssl_0_10
+    rustCrates.quinn-proto_0_11
+    rustCrates.rustls_0_23
+    rustCrates.webpki-root-certs_0_26
+    rustCrates.webpki-roots_0_26
     pkg-config
     rustPlatform.bindgenHook
   ];

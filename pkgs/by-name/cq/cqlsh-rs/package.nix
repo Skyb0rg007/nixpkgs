@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  rustCrates,
   rustPlatform,
   fetchFromGitHub,
   testers,
@@ -22,7 +23,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   __structuredAttrs = true;
 
-  nativeBuildInputs = [ installShellFiles ];
+  nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.rustls_0_23
+    installShellFiles
+  ];
 
   env = lib.optionalAttrs stdenv.hostPlatform.isDarwin {
     # Ensure deterministic Mach-O UUID on Darwin.

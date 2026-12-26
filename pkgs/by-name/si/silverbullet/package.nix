@@ -2,6 +2,7 @@
   lib,
   fetchFromGitHub,
   buildNpmPackage,
+  rustCrates,
   rustPlatform,
   replaceVars,
   versionCheckHook,
@@ -19,6 +20,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
   };
 
   cargoHash = "sha256-v0CJqq3Rz2dMyl8mA1hj1brnvbRc8rVo8UhOIQnNWFo=";
+
+  nativeBuildInputs = [
+    rustCrates.quinn-proto_0_11
+    rustCrates.rustls_0_23
+    rustCrates.webpki-roots_1
+  ];
 
   cargoBuildFlags = [
     "-p"

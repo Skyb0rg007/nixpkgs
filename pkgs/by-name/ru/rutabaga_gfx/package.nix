@@ -7,6 +7,7 @@
   ninja,
   pkg-config,
   rustc,
+  rustCrates,
   rustPlatform,
   aemu,
   gfxstream,
@@ -29,6 +30,7 @@ stdenv.mkDerivation (finalAttrs: {
   separateDebugInfo = true;
 
   nativeBuildInputs = [
+    rustCrates.openssl_0_10
     cargo
     meson
     ninja

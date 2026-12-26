@@ -1,5 +1,6 @@
 {
   lib,
+  rustCrates,
   rustPlatform,
   python3,
   fetchFromGitHub,
@@ -29,6 +30,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   env.OPENSSL_NO_VENDOR = 1;
 
   nativeBuildInputs = [
+    rustCrates.openssl_0_10
     python3
     pkg-config
   ];

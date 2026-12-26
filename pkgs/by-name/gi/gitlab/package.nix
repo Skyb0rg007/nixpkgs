@@ -21,6 +21,7 @@
   buildRubyGem,
   cargo,
   rustc,
+  rustCrates,
   rustPlatform,
 
   # gitlab-glaz
@@ -86,6 +87,9 @@ let
           dontBuild = false;
 
           nativeBuildInputs = [
+            rustCrates.rustls_0_23
+            rustCrates.webpki-root-certs_1
+            rustCrates.webpki-roots_1
             cargo
             rustc
             rustPlatform.cargoSetupHook

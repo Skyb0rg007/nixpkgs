@@ -15,6 +15,7 @@
   nodejs_24,
   pkg-config,
   rustc,
+  rustCrates,
   rustPlatform,
   stdenv,
   sqlite,
@@ -91,6 +92,9 @@ buildNpmPackage (finalAttrs: {
   env.ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
 
   nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.rustls_0_23
+    rustCrates.webpki-root-certs_1
     cargo
     dart-sass
     jq

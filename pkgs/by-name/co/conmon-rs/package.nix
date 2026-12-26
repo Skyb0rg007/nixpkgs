@@ -3,6 +3,7 @@
   lib,
   fetchFromGitHub,
   protobuf,
+  rustCrates,
   rustPlatform,
 }:
 
@@ -18,6 +19,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   };
 
   nativeBuildInputs = [
+    rustCrates.h2_0_4
     capnproto
     protobuf
   ];

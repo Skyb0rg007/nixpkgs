@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  rustCrates,
   rustPlatform,
   cargo,
   python3Packages,
@@ -32,6 +33,10 @@ stdenv.mkDerivation (finalAttrs: {
   # error: linker `aarch64-linux-gnu-gcc` not found
   postPatch = ''
     rm .cargo/config.toml
+
+    # This is only used on Windows, and needs an exact version of aws-lc-sys
+    substituteInPlace src/uucore/Cargo.toml \
+      --replace-fail 'features = ["aws-lc"]' 'features = []'
   '';
 
   cargoDeps = rustPlatform.fetchCargoVendor {
@@ -44,6 +49,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   nativeBuildInputs = [
+    rustCrates.openssl_0_10
     cargo
     rustPlatform.bindgenHook
     rustPlatform.cargoSetupHook

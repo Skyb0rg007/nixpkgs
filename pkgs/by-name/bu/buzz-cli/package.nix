@@ -6,6 +6,7 @@
   nix-update-script,
   pkg-config,
   runCommand,
+  rustCrates,
   rustPlatform,
   stdenv,
 }:
@@ -28,7 +29,15 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   cargoHash = "sha256-UQ8qNqoeDwkwhmVZebi++gb2GP61dr1Zv2QU9mJ6KJ8=";
 
-  nativeBuildInputs = [ pkg-config ];
+  nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.openssl_0_10
+    rustCrates.quinn-proto_0_11
+    rustCrates.rustls_0_23
+    rustCrates.webpki-root-certs_1
+    rustCrates.webpki-roots_0_26
+    pkg-config
+  ];
   buildInputs = [ aws-lc ];
 
   cargoBuildFlags = [ "--package=buzz-cli" ];

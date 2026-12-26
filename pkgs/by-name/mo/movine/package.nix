@@ -1,5 +1,6 @@
 {
   lib,
+  rustCrates,
   rustPlatform,
   fetchCrate,
   pkg-config,
@@ -17,7 +18,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   cargoHash = "sha256-sdyx2W9VUp1cBl19fFL2JDS+uS12zaC50yYzHaLOnHs=";
 
+  allowOutdatedCrates = [
+    "ring@0.16"
+    "rustls@0.19"
+  ];
+
   nativeBuildInputs = [
+    rustCrates.openssl_0_10
     pkg-config
   ];
 

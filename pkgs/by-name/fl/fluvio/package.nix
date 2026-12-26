@@ -1,6 +1,7 @@
 {
   lib,
   fetchFromGitHub,
+  rustCrates,
   rustPlatform,
   perl,
   kubernetes-helm,
@@ -24,7 +25,17 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   cargoHash = "sha256-OAw/nftF63WyE3E+zaVCYYXh37p6HB0ib7WModfXKBA=";
 
+  allowOutdatedCrates = [
+    "h2@0.3"
+    "rustls@0.22"
+    "rustls-webpki@0.102"
+  ];
+
   nativeBuildInputs = [
+    rustCrates.openssl_0_10
+    rustCrates.quinn-proto_0_11
+    rustCrates.rustls_0_23
+    rustCrates.webpki-roots_0_26
     # Necessary because of a hard dependency to the openssl-src rust crate
     perl
     kubernetes-helm

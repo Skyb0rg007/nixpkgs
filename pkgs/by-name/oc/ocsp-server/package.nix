@@ -1,5 +1,6 @@
 {
   lib,
+  rustCrates,
   rustPlatform,
   fetchFromGitHub,
   pkg-config,
@@ -33,7 +34,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
     "--skip=test::checkconfig"
   ];
 
+  allowOutdatedCrates = [ "h2@0.3" ];
+
   nativeBuildInputs = [
+    rustCrates.openssl_0_10
+    rustCrates.ring_0_17
     pkg-config
     perl
     libmysqlclient

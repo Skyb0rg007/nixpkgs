@@ -1,6 +1,7 @@
 {
   lib,
   kubectl,
+  rustCrates,
   rustPlatform,
   fetchFromGitHub,
   installShellFiles,
@@ -23,6 +24,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   cargoHash = "sha256-XKXULsdB4t5CPZVrkoT5H8Aj0AFhhnF31bR4s4dqe3A=";
 
   nativeBuildInputs = [
+    rustCrates.rustls_0_23
     installShellFiles
     makeWrapper
   ];

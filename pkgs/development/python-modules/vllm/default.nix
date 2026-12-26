@@ -10,6 +10,7 @@
 
   # nativeBuildInputs
   which,
+  rustCrates,
   rustPlatform,
   cargo,
   rustc,
@@ -522,6 +523,9 @@ buildPythonPackage.override { stdenv = torch.stdenv; } (finalAttrs: {
     '';
 
   nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.openssl_0_10
+    rustCrates.rustls_0_23
     which
     rustPlatform.cargoSetupHook
     cargo

@@ -1,6 +1,7 @@
 {
   lib,
   fetchFromCodeberg,
+  rustCrates,
   rustPlatform,
   nixosTests,
   stdenvNoCC,
@@ -23,7 +24,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
   };
   cargoHash = "sha256-cixgj/kInHafBsy5Idk96tAxmiRkZRajc4DGy6QAjB4=";
 
-  nativeBuildInputs = [ pkg-config ];
+  nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.quinn-proto_0_11
+    rustCrates.rustls_0_23
+    rustCrates.webpki-roots_1
+    pkg-config
+  ];
 
   buildInputs = [
     rust-jemalloc-sys

@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  rustCrates,
   rustPlatform,
   fetchFromGitHub,
   makeWrapper,
@@ -76,6 +77,7 @@ rustPlatform.buildRustPackage {
   ];
 
   nativeBuildInputs = [
+    rustCrates.h2_0_4
     cmake
     git
     yq-go

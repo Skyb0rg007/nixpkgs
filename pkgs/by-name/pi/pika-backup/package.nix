@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitLab,
+  rustCrates,
   rustPlatform,
   replaceVars,
   cargo,
@@ -50,6 +51,7 @@ stdenv.mkDerivation (finalAttrs: {
   '';
 
   nativeBuildInputs = [
+    rustCrates.openssl_0_10
     desktop-file-utils
     git
     itstool

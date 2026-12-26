@@ -1,6 +1,7 @@
 {
   lib,
   fetchFromGitHub,
+  rustCrates,
   rustPlatform,
 }:
 
@@ -16,6 +17,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
   };
 
   cargoHash = "sha256-IPJJ9kv7gf5l7Y2JLCLjkNFao42h/VmkTd3LF5BCMLU=";
+
+  allowOutdatedCrates = [ "h2@0.3" ];
+
+  nativeBuildInputs = [ rustCrates.checkHook ];
 
   meta = {
     homepage = "https://github.com/robertohuertasm/microserver";

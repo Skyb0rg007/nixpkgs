@@ -3,6 +3,7 @@
   pkgs,
   buildPythonPackage,
   fetchFromGitHub,
+  rustCrates,
   rustPlatform,
   pkg-config,
   pytestCheckHook,
@@ -57,6 +58,9 @@ let
       cargoRoot = "..";
 
       nativeBuildInputs = with rustPlatform; [
+        rustCrates.h2_0_4
+        rustCrates.quinn-proto_0_11
+        rustCrates.rustls_0_23
         cargoSetupHook
         maturinBuildHook
         pkg-config

@@ -1,6 +1,7 @@
 {
   lib,
   fetchFromGitHub,
+  rustCrates,
   rustPlatform,
   pkg-config,
   openssl,
@@ -16,7 +17,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
     openssl
     zstd
   ];
-  nativeBuildInputs = [ pkg-config ];
+  nativeBuildInputs = [
+    rustCrates.openssl_0_10
+    rustCrates.rustls_0_23
+    rustCrates.webpki-root-certs_1
+    rustCrates.webpki-roots_0_26
+    pkg-config
+  ];
   src = fetchFromGitHub {
     owner = "cloudflare";
     repo = "workers-rs";

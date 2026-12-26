@@ -6,6 +6,7 @@
   mitmproxy,
   mitmproxy-linux,
   mitmproxy-macos,
+  rustCrates,
   rustPlatform,
 }:
 
@@ -29,6 +30,8 @@ buildPythonPackage rec {
   };
 
   nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.ring_0_17
     rustPlatform.cargoSetupHook
     rustPlatform.maturinBuildHook
   ];

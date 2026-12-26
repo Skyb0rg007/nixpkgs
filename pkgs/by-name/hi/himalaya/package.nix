@@ -10,6 +10,7 @@
   libgit2,
   openssl,
   pkg-config,
+  rustCrates,
   rustPlatform,
   sqlite,
   stdenv,
@@ -39,6 +40,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
   env.OPENSSL_NO_VENDOR = 1;
 
   nativeBuildInputs = [
+    rustCrates.openssl_0_10
+    rustCrates.rustls_0_23
+    rustCrates.webpki-root-certs_1
     pkg-config
     installShellFiles
   ];

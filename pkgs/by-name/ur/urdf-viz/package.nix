@@ -1,6 +1,7 @@
 {
   autoPatchelfHook,
   fetchFromGitHub,
+  rustCrates,
   rustPlatform,
   stdenv,
   libGL,
@@ -37,7 +38,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
     };
 
   # Add all buildtime dependencies
-  nativeBuildInputs = lib.optionals stdenv.hostPlatform.isLinux [ autoPatchelfHook ];
+  nativeBuildInputs = [
+    rustCrates.rustls_0_23
+    rustCrates.webpki-roots_0_26
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isLinux [ autoPatchelfHook ];
 
   # Add all runtime dependencies
   buildInputs = [

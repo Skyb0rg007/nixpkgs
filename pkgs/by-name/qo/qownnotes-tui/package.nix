@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  rustCrates,
   rustPlatform,
   fetchFromGitHub,
   installShellFiles,
@@ -26,6 +27,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
   cargoHash = "sha256-mtRzOt4az2HY+jPcK7j+nqGuDefDVkzB8GdKZdgIups=";
 
   nativeBuildInputs = [
+    rustCrates.rustls_0_23
+    rustCrates.webpki-roots_1
     installShellFiles
     pkg-config
   ];

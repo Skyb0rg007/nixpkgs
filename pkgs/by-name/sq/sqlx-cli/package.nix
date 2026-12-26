@@ -1,6 +1,7 @@
 {
   stdenv,
   lib,
+  rustCrates,
   rustPlatform,
   fetchCrate,
   installShellFiles,
@@ -37,6 +38,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
   ];
 
   nativeBuildInputs = [
+    rustCrates.openssl_0_10
+    rustCrates.rustls_0_23
+    rustCrates.webpki-roots_1
     installShellFiles
     pkg-config
   ];

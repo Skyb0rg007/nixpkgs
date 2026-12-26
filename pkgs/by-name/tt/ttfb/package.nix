@@ -1,6 +1,7 @@
 {
   fetchCrate,
   lib,
+  rustCrates,
   rustPlatform,
 }:
 
@@ -14,6 +15,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
   };
 
   cargoHash = "sha256-8CIXk7OvSRmtWP/P5teJLSW9tBPHIyhW2A/NjCC6lTo=";
+
+  nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.quinn-proto_0_11
+    rustCrates.rustls_0_23
+    rustCrates.webpki-roots_1
+  ];
 
   # The bin feature activates all dependencies of the binary. Otherwise,
   # only the library is build.

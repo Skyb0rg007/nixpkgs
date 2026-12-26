@@ -10,6 +10,7 @@
   pytest-asyncio,
   pytest-mock,
   pytest9_1CheckHook,
+  rustCrates,
   rustPlatform,
   stdenv,
 }:
@@ -32,6 +33,8 @@ buildPythonPackage (finalAttrs: {
   };
 
   nativeBuildInputs = [
+    rustCrates.rustls_0_23
+
     cmake
     pkg-config
     rustPlatform.bindgenHook

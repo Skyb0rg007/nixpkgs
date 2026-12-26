@@ -5,6 +5,7 @@
 {
   lib,
   stdenv,
+  rustCrates,
   rustPlatform,
   fetchFromGitHub,
   libcosmicAppHook,
@@ -31,6 +32,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
   env.VERGEN_GIT_SHA = finalAttrs.src.tag;
 
   nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.openssl_0_10
+    rustCrates.rustls_0_23
     libcosmicAppHook
     just
   ];

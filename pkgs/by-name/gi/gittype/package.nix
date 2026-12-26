@@ -1,5 +1,6 @@
 {
   lib,
+  rustCrates,
   rustPlatform,
   stdenvNoCC,
   fetchFromGitHub,
@@ -26,7 +27,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   cargoHash = "sha256-C3idJ/7wdX838fqhARWBrMNHlPKf53bM4661kGxh9XE=";
 
-  nativeBuildInputs = [ pkg-config ];
+  nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.quinn-proto_0_11
+    rustCrates.rustls_0_23
+    rustCrates.webpki-root-certs_1
+    pkg-config
+  ];
 
   buildInputs = [
     openssl

@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  rustCrates,
   rustPlatform,
   buildPackages,
   fetchPnpmDeps,
@@ -149,6 +150,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
   };
 
   nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.quinn-proto_0_11
+    rustCrates.rustls_0_23
+    rustCrates.webpki-root-certs_1
+    rustCrates.webpki-roots_0_26
     makeBinaryWrapper
     nodejs
     pnpm_10
@@ -197,6 +203,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
   '';
 
   postPatch = ''
+    # Upstream requires an exact version, but use the one from rustCrates
+    substituteInPlace tools/xtask/Cargo.toml \
+      --replace-fail 'rustls = { version = "=' 'rustls = { version = "'
+
     # Upstream's cargo config routes builds through sccache and its own linker drivers.
     rm .cargo/config.toml
   '';

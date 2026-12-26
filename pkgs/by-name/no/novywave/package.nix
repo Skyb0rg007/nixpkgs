@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  rustCrates,
   rustPlatform,
   fetchFromGitHub,
   replaceVars,
@@ -58,7 +59,19 @@ rustPlatform.buildRustPackage (finalAttrs: {
       --replace-fail '#!/usr/bin/env bash' '#!${stdenv.shell}'
   '';
 
+  allowOutdatedCrates = [
+    "h2@0.3"
+    "rustls@0.21"
+    "rustls-webpki@0.101"
+    "webpki-roots@0.25"
+  ];
+
   nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.openssl_0_10
+    rustCrates.quinn-proto_0_11
+    rustCrates.rustls_0_23
+    rustCrates.webpki-roots_0_26
     binaryen # provides wasm-opt for optimization
     cargo-tauri.hook
     lld

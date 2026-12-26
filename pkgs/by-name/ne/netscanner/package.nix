@@ -1,5 +1,6 @@
 {
   lib,
+  rustCrates,
   rustPlatform,
   fetchFromGitHub,
   makeWrapper,
@@ -10,7 +11,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
   pname = "netscanner";
   version = "0.6.43";
 
-  nativeBuildInputs = [ makeWrapper ];
+  nativeBuildInputs = [
+    rustCrates.openssl_0_10
+    makeWrapper
+  ];
 
   src = fetchFromGitHub {
     owner = "Chleba";

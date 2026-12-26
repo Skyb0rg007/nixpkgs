@@ -1,6 +1,7 @@
 {
   lib,
   fetchFromGitHub,
+  rustCrates,
   rustPlatform,
   versionCheckHook,
 }:
@@ -19,6 +20,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
   };
 
   cargoHash = "sha256-VqZho8cboaKQ7CQqnl0NZuKa0BOkpCJbUoMn8U0F/AI=";
+
+  nativeBuildInputs = [ rustCrates.ring_0_17 ];
 
   # Tests require network access
   doCheck = false;

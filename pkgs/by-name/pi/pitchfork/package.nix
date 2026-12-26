@@ -7,6 +7,7 @@
   pnpm_10,
   pnpmConfigHook,
   pkg-config,
+  rustCrates,
   rustPlatform,
   sqlite,
   stdenv,
@@ -78,7 +79,12 @@ rustPlatform.buildRustPackage (
       hash = "sha256-9BlYgqms+apXzsvHROJVoPn1Rf4cc4AS/LarLTvvRSk=";
     };
 
-    nativeBuildInputs = [ pkg-config ];
+    nativeBuildInputs = [
+      rustCrates.h2_0_4
+      rustCrates.rustls_0_23
+      rustCrates.webpki-root-certs_1
+      pkg-config
+    ];
     buildInputs = [ sqlite ];
 
     preBuild = ''

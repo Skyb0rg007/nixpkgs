@@ -1,6 +1,7 @@
 {
   lib,
   fetchgit,
+  rustCrates,
   rustPlatform,
   pkgconf,
   openssl,
@@ -132,6 +133,9 @@ rustPlatform.buildRustPackage {
   doCheck = false;
 
   nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.openssl_0_10
+    rustCrates.webpki-root-certs_1
     pkgconf
     rustPlatform.bindgenHook
     installShellFiles

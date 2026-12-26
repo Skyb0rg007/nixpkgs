@@ -10,6 +10,7 @@
   pkg-config,
   polkit,
   rustc,
+  rustCrates,
   rustPlatform,
   wrapGAppsHook4,
   gdk-pixbuf,
@@ -40,6 +41,7 @@ stdenv.mkDerivation (finalAttrs: {
   strictDeps = true;
 
   nativeBuildInputs = [
+    rustCrates.openssl_0_10
     meson
     ninja
     pkg-config

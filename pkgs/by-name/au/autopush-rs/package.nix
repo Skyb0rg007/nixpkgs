@@ -3,6 +3,7 @@
   pkgs,
   nixosTests,
   fetchFromGitHub,
+  rustCrates,
   rustPlatform,
   stdenv,
   pkg-config,
@@ -67,7 +68,19 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   cargoHash = "sha256-UAdDTy2zHJHFreqKp0njt/3Pml4K1ZFlhhi5SI4dHh8=";
 
+  allowOutdatedCrates = [
+    "h2@0.3"
+    "rustls@0.22"
+    "rustls-webpki@0.102"
+  ];
+
   nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.openssl_0_10
+    rustCrates.quinn-proto_0_11
+    rustCrates.rustls_0_23
+    rustCrates.webpki-root-certs_1
+    rustCrates.webpki-roots_0_26
     pkg-config
     rustPlatform.bindgenHook
     cmake

@@ -3,6 +3,7 @@
   stdenv,
   fetchFromGitHub,
   fetchpatch,
+  rustCrates,
   rustPlatform,
   nodejs,
   which,
@@ -32,7 +33,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   cargoHash = "sha256-NKZc/3zjtRZYKUwyUSarwULL21FTRfrS1wXQPp1cZqI=";
 
+  allowOutdatedCrates = [ "ring@0.16" ];
+
   nativeBuildInputs = [
+    rustCrates.rustls_0_23
+    rustCrates.webpki-roots_0_26
     which
     nodejs
     pkg-config

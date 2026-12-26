@@ -2,6 +2,7 @@
   lib,
   stdenv,
   callPackage,
+  rustCrates,
   rustPlatform,
   fetchFromGitHub,
   nixosTests,
@@ -36,7 +37,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
   # used for "Server Installed" version in admin panel
   env.VW_VERSION = finalAttrs.version;
 
-  nativeBuildInputs = [ pkg-config ];
+  nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.rustls_0_23
+    rustCrates.webpki-root-certs_1
+    pkg-config
+  ];
   buildInputs = [
     aws-lc
     zstd

@@ -8,6 +8,7 @@
   protobuf,
   rocksdb,
   rust-jemalloc-sys-unprefixed,
+  rustCrates,
   rustPlatform,
   rustc,
   stdenv,
@@ -48,7 +49,21 @@ rustPlatform.buildRustPackage (finalAttrs: {
   buildType = "production";
   buildAndTestSubdir = "polkadot";
 
+  allowOutdatedCrates = [
+    "h2@0.3"
+    "ring@0.16"
+    "rustls@0.21"
+    "rustls-webpki@0.101"
+    "webpki-roots@0.25"
+  ];
+
   nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.openssl_0_10
+    rustCrates.quinn-proto_0_11
+    rustCrates.rustls_0_23
+    rustCrates.webpki-root-certs_0_26
+    rustCrates.webpki-roots_0_26
     pkg-config
     rustPlatform.bindgenHook
     rustc

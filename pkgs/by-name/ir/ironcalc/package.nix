@@ -3,6 +3,7 @@
   callPackage,
   fetchFromGitHub,
 
+  rustCrates,
   rustPlatform,
 
   pkg-config,
@@ -54,7 +55,17 @@ let
     strictDeps = true;
     __structuredAttrs = true;
 
-    nativeBuildInputs = [ pkg-config ];
+    allowOutdatedCrates = [
+      "h2@0.3"
+      "rustls-webpki@0.101"
+      "rustls@0.21"
+      "webpki-roots@0.25"
+    ];
+
+    nativeBuildInputs = [
+      rustCrates.ring_0_17
+      pkg-config
+    ];
     buildInputs = [
       bzip2
       sqlite

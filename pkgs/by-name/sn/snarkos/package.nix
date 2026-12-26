@@ -2,6 +2,7 @@
   stdenv,
   fetchFromGitHub,
   lib,
+  rustCrates,
   rustPlatform,
   curl,
   pkg-config,
@@ -22,7 +23,18 @@ rustPlatform.buildRustPackage rec {
 
   # buildAndTestSubdir = "cli";
 
-  nativeBuildInputs = lib.optionals stdenv.hostPlatform.isLinux [
+  allowOutdatedCrates = [
+    "h2@0.3"
+    "rustls@0.21"
+    "rustls-webpki@0.101"
+    "webpki-roots@0.25"
+  ];
+
+  nativeBuildInputs = [
+    rustCrates.openssl_0_10
+    rustCrates.ring_0_17
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isLinux [
     pkg-config
     rustPlatform.bindgenHook
   ];

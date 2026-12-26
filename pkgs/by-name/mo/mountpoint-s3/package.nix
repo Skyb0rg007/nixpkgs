@@ -2,6 +2,7 @@
   lib,
   aws-lc,
   fetchFromGitHub,
+  rustCrates,
   rustPlatform,
   cmake,
   fuse3,
@@ -29,6 +30,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
   auditable = false;
 
   nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.rustls_0_23
     cmake
     pkg-config
     rustPlatform.bindgenHook

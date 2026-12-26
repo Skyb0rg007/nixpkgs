@@ -1,6 +1,7 @@
 {
   lib,
   fetchFromGitHub,
+  rustCrates,
   rustPlatform,
   stdenv,
   libiconv,
@@ -18,6 +19,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
   };
 
   cargoHash = "sha256-zNwlQ2CsDHQnFog59jKFAxVaNK0/8hUts6NRkFVKCGk=";
+
+  allowOutdatedCrates = [ "h2@0.3" ];
+
+  nativeBuildInputs = [ rustCrates.h2_0_4 ];
 
   buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
     libiconv

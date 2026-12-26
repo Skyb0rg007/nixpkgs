@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  rustCrates,
   rustPlatform,
   fetchFromGitHub,
   pkg-config,
@@ -36,7 +37,15 @@ rustPlatform.buildRustPackage (finalAttrs: {
   # and causes a rebuild that fails on read-only cargoArtifacts files.
   updateAutotoolsGnuConfigScriptsPhase = "true";
 
+  allowOutdatedCrates = [
+    "h2@0.3"
+    "rustls@0.21"
+    "rustls-webpki@0.101"
+    "webpki-roots@0.25"
+  ];
+
   nativeBuildInputs = [
+    rustCrates.ring_0_17
     pkg-config
     rustPlatform.bindgenHook # for mupdf-sys bindgen
     gperf # for mupdf vendored Makefile

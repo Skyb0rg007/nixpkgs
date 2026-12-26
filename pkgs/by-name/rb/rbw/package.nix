@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  rustCrates,
   rustPlatform,
   fetchFromGitHub,
   openssl,
@@ -33,6 +34,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
   cargoHash = "sha256-0sTDFBICWTucpUQqWUT1G6lFL8eH+n23aY1lKjmxRAk=";
 
   nativeBuildInputs = [
+    rustCrates.quinn-proto_0_11
+    rustCrates.rustls_0_23
     installShellFiles
   ]
   ++ lib.optionals stdenv.hostPlatform.isLinux [ pkg-config ];

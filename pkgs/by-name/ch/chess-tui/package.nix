@@ -2,6 +2,7 @@
   stdenv,
   lib,
   fetchFromGitHub,
+  rustCrates,
   rustPlatform,
   aws-lc,
   openssl,
@@ -39,7 +40,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
   # bindgenHook is required for coreaudio-sys on darwin
   ++ lib.optionals stdenv.hostPlatform.isDarwin [ rustPlatform.bindgenHook ];
 
-  nativeBuildInputs = [ pkg-config ];
+  nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.quinn-proto_0_11
+    rustCrates.rustls_0_23
+    rustCrates.webpki-root-certs_1
+    pkg-config
+  ];
 
   passthru.updateScript = nix-update-script { };
 

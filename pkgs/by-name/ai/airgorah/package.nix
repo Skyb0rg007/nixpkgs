@@ -12,6 +12,7 @@
   makeDesktopItem,
   pango,
   pkg-config,
+  rustCrates,
   rustPlatform,
   wireshark-cli,
   wrapGAppsHook4,
@@ -31,6 +32,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
   cargoHash = "sha256-y9akyXjNHaqSJIvFOiYbg+AygSV9KTWJ2pBlgGaJFOs=";
 
   nativeBuildInputs = [
+    rustCrates.rustls_0_23
+    rustCrates.webpki-roots_1
     pkg-config
     copyDesktopItems
     wrapGAppsHook4

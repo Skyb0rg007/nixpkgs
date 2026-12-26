@@ -2,6 +2,7 @@
   lib,
   stdenv,
   buildPackages,
+  rustCrates,
   rustPlatform,
   fetchFromGitHub,
   nix-update-script,
@@ -24,6 +25,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   cargoHash = "sha256-J0U1vSjiqMMFhSJTJlOmV/9BY8Bzc/ijG2HRcgSqm+w=";
 
   nativeBuildInputs = [
+    rustCrates.rustls_0_23
     pkg-config
     installShellFiles
   ];

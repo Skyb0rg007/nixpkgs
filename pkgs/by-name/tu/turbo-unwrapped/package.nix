@@ -10,6 +10,7 @@
   llvmPackages,
   pkg-config,
   protobuf,
+  rustCrates,
   rustPlatform,
   xcbuild,
   zig_0_17,
@@ -39,6 +40,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
   cargoHash = "sha256-9chjITucKCVIY+WFDOwKKSbsaZFRyGvZ4EoYYvzX7xI=";
 
   nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.openssl_0_10
+    rustCrates.quinn-proto_0_11
+    rustCrates.rustls_0_23
+    rustCrates.webpki-roots_0_26
     capnproto
     installShellFiles
     pkg-config

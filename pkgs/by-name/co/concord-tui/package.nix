@@ -1,4 +1,5 @@
 {
+  rustCrates,
   rustPlatform,
   fetchFromGitHub,
   cacert,
@@ -39,6 +40,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
     mesa
   ];
   nativeBuildInputs = [
+    rustCrates.rustls_0_23
+    rustCrates.webpki-root-certs_1
     cmake
     git
     pkg-config

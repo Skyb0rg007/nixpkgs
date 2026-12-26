@@ -1,6 +1,7 @@
 {
   lib,
   fetchFromSourcehut,
+  rustCrates,
   rustPlatform,
   pkg-config,
   wrapGAppsHook3,
@@ -26,6 +27,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   cargoHash = "sha256-6X3qZZ1iKXYtl59aGAnd4RzY/kBI4Q8zmX+JYMlKwJU=";
 
   nativeBuildInputs = [
+    rustCrates.openssl_0_10
     pkg-config
     wrapGAppsHook3
   ];

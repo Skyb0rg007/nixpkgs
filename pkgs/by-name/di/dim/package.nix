@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  rustCrates,
   rustPlatform,
   fetchFromGitHub,
   buildNpmPackage,
@@ -79,7 +80,18 @@ rustPlatform.buildRustPackage (finalAttrs: {
     export CARGO_TARGET_DIR=$(pwd)/target
   '';
 
+  allowOutdatedCrates = [
+    "h2@0.3"
+    "ring@0.16"
+    "rustls@0.19"
+    "rustls@0.21"
+    "rustls-webpki@0.101"
+    "webpki-roots@0.21"
+    "webpki-roots@0.25"
+  ];
+
   nativeBuildInputs = [
+    rustCrates.ring_0_17
     makeWrapper
     pkg-config
     git

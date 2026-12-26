@@ -2,6 +2,7 @@
   fetchFromGitHub,
   lib,
   nix-update-script,
+  rustCrates,
   rustPlatform,
   pkg-config,
   sqlite,
@@ -21,6 +22,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
   cargoHash = "sha256-FDIM5myGO8Dw6ITE/A9XbIhtsI73dZRTsSQb4Y4vYJQ=";
 
   nativeBuildInputs = [
+    rustCrates.rustls_0_23
+    rustCrates.webpki-roots_1
     pkg-config
   ];
 

@@ -8,6 +8,7 @@
   libsigrokdecode,
   nix-update-script,
   pkg-config,
+  rustCrates,
   rustPlatform,
   versionCheckHook,
 }:
@@ -28,6 +29,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
   cargoHash = "sha256-Z1ojN1de/f4xTIjAlYK1nlp5uL+hH7oPFY3emq13epc=";
 
   nativeBuildInputs = [
+    rustCrates.rustls_0_23
+    rustCrates.webpki-root-certs_1
     pkg-config
     rustPlatform.bindgenHook
   ];

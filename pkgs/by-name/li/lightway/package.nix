@@ -5,6 +5,7 @@
   autoconf,
   automake,
   libtool,
+  rustCrates,
   rustPlatform,
 }:
 
@@ -39,6 +40,7 @@ rustPlatform.buildRustPackage {
 
   # For wolfSSL.
   nativeBuildInputs = [
+    rustCrates.aws-lc-rs_1
     autoconf
     automake
     libtool

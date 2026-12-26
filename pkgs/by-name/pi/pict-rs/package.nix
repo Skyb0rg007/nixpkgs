@@ -1,6 +1,7 @@
 {
   lib,
   fetchFromGitea,
+  rustCrates,
   rustPlatform,
   makeWrapper,
   protobuf,
@@ -30,7 +31,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
     PROTOC_INCLUDE = "${protobuf}/include";
   };
 
-  nativeBuildInputs = [ makeWrapper ];
+  nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.rustls_0_23
+    rustCrates.webpki-root-certs_1
+    rustCrates.webpki-roots_1
+    makeWrapper
+  ];
 
   postInstall = ''
     wrapProgram "$out/bin/pict-rs" \

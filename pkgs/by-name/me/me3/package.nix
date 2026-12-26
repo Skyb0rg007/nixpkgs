@@ -4,6 +4,7 @@
   makeWrapper,
   pkgsCross,
   replaceVars,
+  rustCrates,
   rustPlatform,
   steam,
   symlinkJoin,
@@ -30,6 +31,13 @@ let
   me3-cli = rustPlatform.buildRustPackage (final: {
     inherit cargoHash version src;
     pname = "me3-cli";
+
+    nativeBuildInputs = [
+      rustCrates.h2_0_4
+      rustCrates.openssl_0_10
+      rustCrates.rustls_0_23
+      rustCrates.webpki-root-certs_1
+    ];
 
     # Wrap the compat tool subprocess to support proton's pressure vessel
     patches = [
@@ -58,6 +66,13 @@ let
   me3-windows = pkgsCross.mingw-msvcrt-x86_64.rustPlatform.buildRustPackage (final: {
     inherit cargoHash version src;
     pname = "me3-windows";
+
+    nativeBuildInputs = with pkgsCross.mingw-msvcrt-x86_64.buildPackages.rustCrates; [
+      h2_0_4
+      openssl_0_10
+      rustls_0_23
+      webpki-root-certs_1
+    ];
 
     CARGO_TARGET_X86_64_PC_WINDOWS_GNU_RUSTFLAGS = "-Clink-arg=-lmcfgthread";
     RUSTC_BOOTSTRAP = 1;

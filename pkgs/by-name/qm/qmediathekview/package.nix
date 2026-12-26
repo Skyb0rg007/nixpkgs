@@ -7,6 +7,7 @@
   cargo,
   pkg-config,
   qt6Packages,
+  rustCrates,
   rustPlatform,
   sqlite,
 }:
@@ -45,6 +46,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   nativeBuildInputs = [
+    rustCrates.openssl_0_10
     qt6Packages.qmake
     cargo
     pkg-config

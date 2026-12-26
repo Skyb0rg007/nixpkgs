@@ -12,6 +12,7 @@
   nodejs-slim,
   pkg-config,
   rustc,
+  rustCrates,
   rustPlatform,
   webkitgtk_4_1,
 
@@ -66,6 +67,10 @@ stdenv.mkDerivation (finalAttrs: {
   dontUseCmakeConfigure = true;
 
   nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.openssl_0_10
+    rustCrates.rustls_0_23
+    rustCrates.webpki-root-certs_1
     cargo
     cargo-tauri.hook
     cmake

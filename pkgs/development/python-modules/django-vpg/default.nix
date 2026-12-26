@@ -15,6 +15,7 @@
   pytest-asyncio,
   pytest-postgresql,
   pytestCheckHook,
+  rustCrates,
   rustPlatform,
 }:
 
@@ -45,6 +46,7 @@ buildPythonPackage (finalAttrs: {
   ];
 
   nativeBuildInputs = [
+    rustCrates.rustls_0_23
     pkg-config
     rustPlatform.cargoSetupHook
     rustPlatform.maturinBuildHook

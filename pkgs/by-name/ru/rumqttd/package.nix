@@ -1,6 +1,7 @@
 {
   lib,
   fetchFromGitHub,
+  rustCrates,
   rustPlatform,
   versionCheckHook,
   nix-update-script,
@@ -21,6 +22,17 @@ rustPlatform.buildRustPackage (finalAttrs: {
   cargoPatches = [ ./bump-metrics.patch ];
 
   cargoHash = "sha256-rVJBYOleIHFNwWNrz0JU8rwiMv9E1QfPjDvtrfXvWlQ=";
+
+  allowOutdatedCrates = [
+    "rustls@0.22"
+    "rustls-webpki@0.102"
+  ];
+
+  nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.openssl_0_10
+    rustCrates.rustls_0_23
+  ];
 
   buildAndTestSubdir = "rumqttd";
 

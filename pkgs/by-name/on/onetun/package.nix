@@ -1,5 +1,6 @@
 {
   lib,
+  rustCrates,
   rustPlatform,
   fetchFromGitHub,
 }:
@@ -16,6 +17,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
   };
 
   cargoHash = "sha256-VC7q2ZTdbBmvZ9l70uQz59paFIi8HXp5CPxfQC6cVmk=";
+
+  allowOutdatedCrates = [ "ring@0.16" ];
+
+  nativeBuildInputs = [ rustCrates.checkHook ];
 
   meta = {
     description = "Cross-platform, user-space WireGuard port-forwarder that requires no root-access or system network configurations";

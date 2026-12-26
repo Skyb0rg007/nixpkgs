@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  rustCrates,
   rustPlatform,
   xcodebuild,
   protobuf,
@@ -35,6 +36,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
     '';
 
   nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.rustls_0_23
+    rustCrates.webpki-root-certs_1
     protobuf
     rustPlatform.bindgenHook
   ]

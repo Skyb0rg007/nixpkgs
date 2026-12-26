@@ -1,4 +1,5 @@
 {
+  rustCrates,
   lib,
   fetchFromGitHub,
   aws-lc,
@@ -37,6 +38,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
   };
 
   nativeBuildInputs = [
+    rustCrates.openssl_0_10
+    rustCrates.rustls_0_23
+    rustCrates.webpki-root-certs_1
+    rustCrates.webpki-roots_1
     makeBinaryWrapper
     pkg-config
   ];

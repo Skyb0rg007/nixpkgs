@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  rustCrates,
   rustPlatform,
   fetchFromGitHub,
   pkg-config,
@@ -29,6 +30,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
   cargoHash = "sha256-1caMFh6gWxVoyE4w/guRUt3W0aEq9GyGG7Rw8U7I2PI=";
 
   nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.openssl_0_10
+    rustCrates.quinn-proto_0_11
+    rustCrates.rustls_0_23
+    rustCrates.webpki-root-certs_0_26
     pkg-config
     installShellFiles
     makeBinaryWrapper

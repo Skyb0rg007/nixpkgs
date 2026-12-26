@@ -1,4 +1,5 @@
 {
+  rustCrates,
   rustPlatform,
   fetchFromGitHub,
   pkg-config,
@@ -24,7 +25,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   env.SODIUM_USE_PKG_CONFIG = true;
 
-  nativeBuildInputs = [ pkg-config ];
+  allowOutdatedCrates = [ "h2@0.3" ];
+
+  nativeBuildInputs = [
+    rustCrates.openssl_0_10
+    pkg-config
+  ];
 
   buildInputs = [
     libsodium

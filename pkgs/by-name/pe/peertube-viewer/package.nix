@@ -1,6 +1,7 @@
 {
   lib,
   fetchFromGitLab,
+  rustCrates,
   rustPlatform,
 }:
 
@@ -16,6 +17,11 @@ rustPlatform.buildRustPackage {
   };
 
   cargoHash = "sha256-Pf8Jj8XGYbNOAyYEBdAysOK92S3S7bZHerQh/2UlrbQ=";
+
+  nativeBuildInputs = [
+    rustCrates.rustls_0_23
+    rustCrates.webpki-roots_0_26
+  ];
 
   meta = {
     description = "Simple CLI browser for the peertube federated video platform";

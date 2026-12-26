@@ -1,5 +1,6 @@
 {
   lib,
+  rustCrates,
   rustPlatform,
   fetchFromGitHub,
   cmake,
@@ -25,7 +26,19 @@ rustPlatform.buildRustPackage (finalAttrs: {
   # Skip tests because they download bitcoin-core and electrs zip files, and then fail
   doCheck = false;
 
+  allowOutdatedCrates = [
+    "h2@0.3"
+    "rustls-webpki@0.101"
+    "rustls@0.21"
+    "webpki-roots@0.25"
+  ];
+
   nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.openssl_0_10
+    rustCrates.quinn-proto_0_11
+    rustCrates.rustls_0_23
+    rustCrates.webpki-roots_1
     cmake
     llvmPackages.clang
     rustPlatform.bindgenHook

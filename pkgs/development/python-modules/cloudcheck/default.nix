@@ -10,6 +10,7 @@
   pytest-asyncio,
   pytestCheckHook,
   requests,
+  rustCrates,
   rustPlatform,
 }:
 
@@ -31,6 +32,9 @@ buildPythonPackage (finalAttrs: {
   };
 
   nativeBuildInputs = with rustPlatform; [
+    rustCrates.h2_0_4
+    rustCrates.openssl_0_10
+    rustCrates.rustls_0_23
     cargoSetupHook
     maturinBuildHook
     perl

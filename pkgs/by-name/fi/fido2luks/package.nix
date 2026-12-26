@@ -1,5 +1,6 @@
 {
   lib,
+  rustCrates,
   rustPlatform,
   fetchFromGitHub,
   cryptsetup,
@@ -21,7 +22,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     ./0002-cargo-update.patch
   ];
 
+  allowOutdatedCrates = [ "ring@0.13" ];
+
   nativeBuildInputs = [
+    rustCrates.checkHook
     pkg-config
     rustPlatform.bindgenHook
   ];

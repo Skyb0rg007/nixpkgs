@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  rustCrates,
   rustPlatform,
   fetchFromCodeberg,
   pkg-config,
@@ -29,6 +30,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
   cargoHash = "sha256-8SM2aqws/Q2ynf2IlUj7NBrVA4AaVrDeZ7+WtoHXfk0=";
 
   nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.quinn-proto_0_11
+    rustCrates.rustls_0_23
+    rustCrates.webpki-root-certs_1
     pkg-config
     installShellFiles
     writableTmpDirAsHomeHook # Needed for shell completions

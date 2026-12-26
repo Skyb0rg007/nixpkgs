@@ -6,6 +6,7 @@
   lib,
   nix-update-script,
   nixosTests,
+  rustCrates,
   rustPlatform,
   versionCheckHook,
 }:
@@ -21,6 +22,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
   };
 
   cargoHash = "sha256-dsU3wuONqGhMG4tyb3GRO5Kinu95OqiiRJjP+tYwRfg=";
+
+  nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.quinn-proto_0_11
+    rustCrates.rustls_0_23
+    rustCrates.webpki-root-certs_1
+    rustCrates.webpki-roots_1
+  ];
 
   buildFeatures = [
     "blocklist"

@@ -3,6 +3,7 @@
   buildPythonPackage,
 
   # build-system
+  rustCrates,
   rustPlatform,
 
   # optional-dependencies
@@ -22,6 +23,8 @@ buildPythonPackage (finalAttrs: {
   pyproject = true;
 
   nativeBuildInputs = with rustPlatform; [
+    rustCrates.rustls_0_23
+    rustCrates.webpki-roots_1
     cargoSetupHook
     maturinBuildHook
   ];

@@ -19,6 +19,7 @@
   libxrandr,
   pkg-config,
   protobuf,
+  rustCrates,
   rustc,
   rustPlatform,
   stripJavaArchivesHook,
@@ -71,9 +72,8 @@ stdenv.mkDerivation (finalAttrs: {
       --replace-fail 'org.gradle.jvmargs=-Xmx8g' 'org.gradle.jvmargs=-Xmx4g'
 
     # point cargo at the vendored crates
-    mkdir -p .cargo util/crypto/.cargo
-    sed "s|@vendor@|${rootCargoVendor}|" \
-      ${rootCargoVendor}/.cargo/config.toml > .cargo/config.toml
+    # (cargoSetupHook does this for the root)
+    mkdir -p util/crypto/.cargo
     sed "s|@vendor@|${cryptoCargoVendor}|" \
       ${cryptoCargoVendor}/.cargo/config.toml > util/crypto/.cargo/config.toml
   '';
@@ -127,7 +127,11 @@ stdenv.mkDerivation (finalAttrs: {
     useBwrap = false;
   };
 
+  cargoDeps = rootCargoVendor;
+
   nativeBuildInputs = [
+    rustCrates.rustls_0_23
+    rustPlatform.cargoSetupHook
     autoPatchelfHook
     cargo
     cmake

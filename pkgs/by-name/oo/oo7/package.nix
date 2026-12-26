@@ -4,6 +4,7 @@
   nix-update-script,
   oo7,
   pkg-config,
+  rustCrates,
   rustPlatform,
   testers,
 }:
@@ -25,7 +26,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   cargoHash = "sha256-CNbfgR+E0haWjuYyd8ChQNrBuEE5TzKAEW17aQRWgt8=";
 
-  nativeBuildInputs = [ pkg-config ];
+  nativeBuildInputs = [
+    rustCrates.openssl_0_10
+    pkg-config
+  ];
 
   passthru = {
     tests.testVersion = testers.testVersion { package = oo7; };

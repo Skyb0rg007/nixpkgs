@@ -1,5 +1,6 @@
 {
   lib,
+  rustCrates,
   rustPlatform,
   fetchFromGitHub,
   stdenv,
@@ -20,6 +21,10 @@ let
     pname = "jupyter-api-nvim-lib";
 
     cargoHash = "sha256-Oe6NnnNBY2nzYkNYucPpR6iV/8a6/9ZUytKpdHWY+So=";
+
+    nativeBuildInputs = [
+      rustCrates.ring_0_17
+    ];
 
     env = {
       # Allow undefined symbols on Darwin - they will be provided by Neovim's LuaJIT runtime

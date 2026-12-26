@@ -24,6 +24,7 @@
   procps,
   pulseaudio,
   replaceVars,
+  rustCrates,
   rustPlatform,
   shaderc,
   stdenv,
@@ -56,6 +57,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
   cargoHash = "sha256-Wjfx3mwxqVgg0Vv+w6hVFXoW9cgll2wSjy+vjM78Eas=";
 
   nativeBuildInputs = [
+    rustCrates.rustls_0_23
+    rustCrates.webpki-roots_1
     pkg-config
     rustPlatform.bindgenHook
     autoPatchelfHook

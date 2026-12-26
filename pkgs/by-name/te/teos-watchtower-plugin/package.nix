@@ -1,5 +1,6 @@
 {
   lib,
+  rustCrates,
   rustPlatform,
   teos,
   pkg-config,
@@ -17,7 +18,15 @@ rustPlatform.buildRustPackage {
 
   buildAndTestSubdir = "watchtower-plugin";
 
+  allowOutdatedCrates = [
+    "h2@0.2"
+    "h2@0.3"
+    "ring@0.16"
+    "rustls@0.19"
+  ];
+
   nativeBuildInputs = [
+    rustCrates.openssl_0_10
     pkg-config
     protobuf
     rustfmt

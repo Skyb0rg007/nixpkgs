@@ -7,6 +7,7 @@
   openssh,
   openssl,
   pkg-config,
+  rustCrates,
   rustPlatform,
   stdenv,
   versionCheckHook,
@@ -30,6 +31,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
   cargoHash = "sha256-tlCIuawrraqxMbD4LYv8oyrPwCM4dJ82OUgU4s70ql8=";
 
   nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.openssl_0_10
+    rustCrates.rustls_0_23
+    rustCrates.webpki-root-certs_1
+    rustCrates.webpki-roots_1
     installShellFiles
     makeWrapper
     pkg-config

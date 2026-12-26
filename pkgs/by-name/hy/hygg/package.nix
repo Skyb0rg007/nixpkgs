@@ -2,6 +2,7 @@
   lib,
   pkgs,
   fetchFromGitHub,
+  rustCrates,
   rustPlatform,
   nix-update-script,
   versionCheckHook,
@@ -24,6 +25,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
   cargoHash = "sha256-AUkwjgF/LwOvbhOWcrK8ayvL2/MSc7GFh+/bfdZ28/8=";
 
   nativeBuildInputs = [
+    rustCrates.rustls_0_23
+    rustCrates.webpki-roots_1
     writableTmpDirAsHomeHook
   ];
 

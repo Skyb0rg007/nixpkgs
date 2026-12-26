@@ -1,5 +1,6 @@
 {
   lib,
+  rustCrates,
   rustPlatform,
   fetchFromCodeberg,
   versionCheckHook,
@@ -32,7 +33,16 @@ rustPlatform.buildRustPackage (finalAttrs: {
     OPENSSL_LIB_DIR = "${lib.getLib openssl}/lib";
   };
 
+  allowOutdatedCrates = [
+    "h2@0.3"
+    "rustls@0.21"
+    "rustls-webpki@0.101"
+    "webpki-roots@0.25"
+  ];
+
   nativeBuildInputs = [
+    rustCrates.openssl_0_10
+    rustCrates.ring_0_17
     pkg-config
   ];
 

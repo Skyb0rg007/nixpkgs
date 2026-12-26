@@ -5,6 +5,7 @@
   zstd,
   sqlite,
   pkg-config,
+  rustCrates,
   rustPlatform,
 }:
 
@@ -24,10 +25,21 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   cargoHash = "sha256-zLl2ErsCTXZVShPFLH94GLJ0q2FrMnfnecnfKD7VDL4=";
 
+  postPatch = ''
+    # cargo update would choose the wrong version of getrandom for this
+    substituteInPlace $cargoDepsCopy/*/cuid{-1,1,2}*/Cargo.toml \
+      --replace-fail 'version = "0"' 'version = "0.2"'
+  '';
+
   # Use system openssl.
   env.OPENSSL_NO_VENDOR = 1;
 
-  nativeBuildInputs = [ pkg-config ];
+  nativeBuildInputs = [
+    rustCrates.openssl_0_10
+    rustCrates.rustls_0_23
+    rustCrates.webpki-roots_0_26
+    pkg-config
+  ];
 
   buildInputs = [
     openssl

@@ -13,6 +13,7 @@
   pkg-config,
   portaudio,
   python3,
+  rustCrates,
   rustPlatform,
   versionCheckHook,
   withALSA ? stdenv.hostPlatform.isLinux,
@@ -42,7 +43,15 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   cargoHash = "sha256-a0ajUAB7SaIhGLJcyVa9irrd6ZhJTlXmgM2YR1X8440=";
 
-  nativeBuildInputs = [ pkg-config ] ++ lib.optional withClipboard python3;
+  nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.openssl_0_10
+    rustCrates.quinn-proto_0_11
+    rustCrates.rustls_0_23
+    rustCrates.webpki-root-certs_1
+    pkg-config
+  ]
+  ++ lib.optional withClipboard python3;
 
   buildInputs = [
     aws-lc

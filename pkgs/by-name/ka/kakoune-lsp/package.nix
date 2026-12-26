@@ -1,5 +1,6 @@
 {
   lib,
+  rustCrates,
   rustPlatform,
   fetchFromGitHub,
   replaceVars,
@@ -20,6 +21,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
   patches = [ (replaceVars ./Hardcode-perl.patch { inherit perl; }) ];
 
   cargoHash = "sha256-QL2uE0hZtrZFJm3KpnTDXACjPY4gNefP76QjD0ZOLMo=";
+
+  nativeBuildInputs = [ rustCrates.openssl_0_10 ];
 
   meta = {
     description = "Kakoune Language Server Protocol Client";

@@ -1,5 +1,6 @@
 {
   lib,
+  rustCrates,
   rustPlatform,
   fetchFromGitHub,
   gettext,
@@ -29,7 +30,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
       --replace-fail "/bin/cat" "cat"
   '';
 
+  allowOutdatedCrates = [ "h2@0.3" ];
+
   nativeBuildInputs = [
+    rustCrates.openssl_0_10
     gettext
     installShellFiles
     pkg-config

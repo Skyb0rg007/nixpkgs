@@ -1,5 +1,6 @@
 {
   lib,
+  rustCrates,
   rustPlatform,
   fetchFromGitHub,
   # Dependencies
@@ -29,6 +30,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
   cargoBuildFlags = [ "--all-features" ];
 
   nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.rustls_0_23
     protobuf
   ];
 

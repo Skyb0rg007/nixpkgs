@@ -1,6 +1,7 @@
 {
   lib,
   fetchFromGitHub,
+  rustCrates,
   rustPlatform,
   libseccomp,
   libsodium,
@@ -24,7 +25,18 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   cargoHash = "sha256-nDgWNm5HTvFEMQhUUnU7o2Rpzl3/bGwyB0N9Z1KorDs=";
 
+  allowOutdatedCrates = [
+    "h2@0.1"
+    "ring@0.16"
+    "rustls@0.16"
+    "rustls@0.18"
+    "webpki-roots@0.17"
+    "webpki-roots@0.18"
+    "webpki-roots@0.21"
+  ];
+
   nativeBuildInputs = [
+    rustCrates.openssl_0_10
     pkg-config
     installShellFiles
   ];

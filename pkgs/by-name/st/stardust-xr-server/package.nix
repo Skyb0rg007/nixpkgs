@@ -1,6 +1,7 @@
 {
   lib,
   fetchFromGitHub,
+  rustCrates,
   rustPlatform,
   alsa-lib,
   libGL,
@@ -40,6 +41,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   __structuredAttrs = true;
   nativeBuildInputs = [
+    rustCrates.h2_0_4
     pkg-config
   ];
   buildInputs = [

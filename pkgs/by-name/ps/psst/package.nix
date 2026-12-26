@@ -13,6 +13,7 @@
   nix-update-script,
   pango,
   pkg-config,
+  rustCrates,
   rustPlatform,
   stdenv,
 }:
@@ -51,7 +52,21 @@ rustPlatform.buildRustPackage {
     LIBCLANG_PATH = "${lib.getLib libclang}/lib";
   };
 
-  nativeBuildInputs = [ pkg-config ];
+  allowOutdatedCrates = [
+    "h2@0.3"
+    "ring@0.16"
+    "rustls@0.19"
+    "rustls@0.21"
+    "rustls-webpki@0.101"
+    "webpki-roots@0.21"
+    "webpki-roots@0.25"
+  ];
+
+  nativeBuildInputs = [
+    rustCrates.rustls_0_23
+    rustCrates.webpki-roots_0_26
+    pkg-config
+  ];
 
   buildInputs = [
     atk

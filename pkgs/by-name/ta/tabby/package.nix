@@ -1,6 +1,7 @@
 {
   config,
   lib,
+  rustCrates,
   rustPlatform,
   fetchFromGitHub,
   nix-update-script,
@@ -143,7 +144,18 @@ rustPlatform.buildRustPackage {
   ];
   doInstallCheck = true;
 
+  allowOutdatedCrates = [
+    "ring@0.16"
+    "rustls@0.20"
+    "rustls@0.22"
+    "rustls-webpki@0.102"
+  ];
+
   nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.openssl_0_10
+    rustCrates.rustls_0_23
+    rustCrates.webpki-roots_0_26
     git
     pkg-config
     protobuf

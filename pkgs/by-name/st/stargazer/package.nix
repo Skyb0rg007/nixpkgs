@@ -1,6 +1,7 @@
 {
   lib,
   fetchFromSourcehut,
+  rustCrates,
   rustPlatform,
   installShellFiles,
   scdoc,
@@ -27,6 +28,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   };
 
   nativeBuildInputs = [
+    rustCrates.rustls_0_23
     installShellFiles
     scdoc
   ];

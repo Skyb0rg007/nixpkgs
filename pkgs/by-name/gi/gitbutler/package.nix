@@ -23,6 +23,7 @@
   pnpmConfigHook,
   pnpm_10,
   rust,
+  rustCrates,
   rustPlatform,
   sqlite,
   turbo,
@@ -78,6 +79,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
   };
 
   nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.quinn-proto_0_11
+    rustCrates.rustls_0_23
+    rustCrates.webpki-root-certs_1
     cacert # Required by turbo
     cargo-tauri.hook
     cmake # Required by `zlib-sys` crate

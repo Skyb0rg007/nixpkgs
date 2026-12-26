@@ -3,6 +3,7 @@
   stdenv,
   buildPythonPackage,
   fetchPypi,
+  rustCrates,
   rustPlatform,
   libiconv,
   cffi,
@@ -29,6 +30,9 @@ buildPythonPackage (finalAttrs: {
   };
 
   nativeBuildInputs = with rustPlatform; [
+    rustCrates.openssl_0_10
+    rustCrates.rustls_0_23
+    rustCrates.webpki-roots_0_26
     cargoSetupHook
     maturinBuildHook
   ];

@@ -14,6 +14,7 @@
   pnpm_10,
   pnpmConfigHook,
   python3,
+  rustCrates,
   rustPlatform,
   stdenv,
   webkitgtk_4_1,
@@ -50,7 +51,17 @@ rustPlatform.buildRustPackage (finalAttrs: {
       --replace-fail libayatana-appindicator3.so.1 '${libayatana-appindicator}/lib/libayatana-appindicator3.so.1'
   '';
 
+  allowOutdatedCrates = [
+    "h2@0.3"
+    "rustls-webpki@0.102"
+  ];
+
   nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.openssl_0_10
+    rustCrates.quinn-proto_0_11
+    rustCrates.rustls_0_23
+    rustCrates.webpki-roots_0_26
     cargo-tauri.hook
     nodejs
     perl

@@ -13,6 +13,7 @@
   nixosTests,
   pkg-config,
   python3Packages,
+  rustCrates,
   rustPlatform,
   stress-ng,
   versionCheckHook,
@@ -38,6 +39,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
   '';
 
   nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.rustls_0_23
     addDriverRunpath
     installShellFiles
     pkg-config

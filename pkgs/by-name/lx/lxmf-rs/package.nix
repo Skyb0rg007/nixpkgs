@@ -1,6 +1,7 @@
 {
   stdenv,
   lib,
+  rustCrates,
   rustPlatform,
   fetchFromGitHub,
   pkg-config,
@@ -33,6 +34,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   cargoTestFlags = finalAttrs.cargoBuildFlags;
 
   nativeBuildInputs = [
+    rustCrates.rustls_0_23
     pkg-config
   ];
 

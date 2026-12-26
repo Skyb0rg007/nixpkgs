@@ -1,5 +1,6 @@
 {
   lib,
+  rustCrates,
   rustPlatform,
   bashInteractive,
   cacert,
@@ -55,6 +56,10 @@ let
     ];
 
     nativeBuildInputs = [
+      rustCrates.h2_0_4
+      rustCrates.quinn-proto_0_11
+      rustCrates.rustls_0_23
+      rustCrates.webpki-root-certs_1
       cargo-tauri.hook
       gst_all_1.gstreamer
       gst_all_1.gst-plugins-base

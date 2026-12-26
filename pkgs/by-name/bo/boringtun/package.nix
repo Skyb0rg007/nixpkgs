@@ -1,6 +1,7 @@
 {
   lib,
   fetchFromGitHub,
+  rustCrates,
   rustPlatform,
 }:
 
@@ -16,6 +17,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
   };
 
   cargoHash = "sha256-Sm46l+/6QBa54PdTCNcWltRM9bMkzASYbEvuKsM6zHk=";
+
+  nativeBuildInputs = [ rustCrates.ring_0_17 ];
 
   # Testing this project requires sudo, Docker and network access, etc.
   doCheck = false;

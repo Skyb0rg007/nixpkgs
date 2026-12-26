@@ -10,6 +10,7 @@
   pytest-asyncio,
   pytestCheckHook,
   rustc,
+  rustCrates,
   rustPlatform,
 }:
 
@@ -27,6 +28,11 @@ buildPythonPackage (finalAttrs: {
     inherit (finalAttrs) pname version src;
     hash = "sha256-Im1/ews/hPh3dcub80m2k1RICD/5Jfnl+e/VM1Btk44=";
   };
+
+  nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.openssl_0_10
+  ];
 
   postPatch = ''
     # The bundled .cargo/config.toml sets OPENSSL_DIR to a relative path

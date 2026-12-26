@@ -2,6 +2,7 @@
   lib,
   fetchFromCodeberg,
   installShellFiles,
+  rustCrates,
   rustPlatform,
   versionCheckHook,
   withRuntimeRules ? true,
@@ -39,7 +40,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
   ++ lib.optional withRuntimeRules "--package=pay-respects-module-runtime-rules"
   ++ lib.optional withRequestAi "--package=pay-respects-module-request-ai";
 
-  nativeBuildInputs = [ installShellFiles ];
+  nativeBuildInputs = [
+    rustCrates.quinn-proto_0_11
+    rustCrates.rustls_0_23
+    rustCrates.webpki-roots_1
+    installShellFiles
+  ];
 
   postInstall = ''
     installManPage man/*

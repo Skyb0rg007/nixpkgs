@@ -14,6 +14,7 @@
   openssl,
   perl,
   pkg-config,
+  rustCrates,
   rustPlatform,
   versionCheckHook,
   zstd,
@@ -41,6 +42,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
   doInstallCheck = true;
 
   nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.openssl_0_10
+    rustCrates.rustls_0_23
+    rustCrates.webpki-roots_0_26
     installShellFiles
     makeWrapper
     perl

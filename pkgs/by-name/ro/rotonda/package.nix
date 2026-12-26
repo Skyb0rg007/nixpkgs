@@ -1,5 +1,6 @@
 {
   lib,
+  rustCrates,
   rustPlatform,
   fetchFromGitHub,
   stdenv,
@@ -20,6 +21,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
   };
 
   cargoHash = "sha256-Iuxm1Y+k00uvDedHucBRZkBGyEKoMM4feI4mvf3tzHM=";
+
+  nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.ring_0_17
+  ];
 
   checkFlags = [
     # Broken in sandbox:

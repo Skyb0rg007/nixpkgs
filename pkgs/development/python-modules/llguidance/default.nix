@@ -8,6 +8,7 @@
   # nativeBuildInputs
   cargo,
   pkg-config,
+  rustCrates,
   rustPlatform,
   rustc,
 
@@ -39,6 +40,10 @@ buildPythonPackage (finalAttrs: {
   };
 
   nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.openssl_0_10
+    rustCrates.rustls_0_23
+    rustCrates.webpki-roots_0_26
     cargo
     pkg-config
     rustPlatform.cargoSetupHook

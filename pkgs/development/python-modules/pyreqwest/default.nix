@@ -13,6 +13,7 @@
   pytest-asyncio,
   pytestCheckHook,
   requests-toolbelt,
+  rustCrates,
   rustPlatform,
   starlette,
   syrupy,
@@ -38,12 +39,24 @@ buildPythonPackage (finalAttrs: {
     hash = "sha256-G21os2Z4BL+cOAyIfcMQJiOrFkBRppPtHHIhMqpyYWw=";
   };
 
+  postPatch = ''
+    # Upstream requires an exact version, but use the one from rustCrates
+    substituteInPlace Cargo.toml \
+      --replace-fail 'rustls = "=' 'rustls = "'
+  '';
+
   build-system = [
     rustPlatform.cargoSetupHook
     rustPlatform.maturinBuildHook
   ];
 
-  nativeBuildInputs = [ pkg-config ];
+  nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.quinn-proto_0_11
+    rustCrates.rustls_0_23
+    rustCrates.webpki-root-certs_1
+    pkg-config
+  ];
 
   buildInputs = [
     aws-lc

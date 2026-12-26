@@ -1,5 +1,6 @@
 {
   lib,
+  rustCrates,
   rustPlatform,
   fetchFromGitHub,
   pkg-config,
@@ -23,7 +24,10 @@ rustPlatform.buildRustPackage {
 
   cargoHash = "sha256-8EJ/lHE8Y9+TX8ne6bRmJEEcubjaQsZ8VsBklTv/B/Y=";
 
-  nativeBuildInputs = [ pkg-config ];
+  nativeBuildInputs = [
+    rustCrates.openssl_0_10
+    pkg-config
+  ];
   buildInputs = [ openssl ];
 
   # Let libgit2-sys use its bundled libgit2 because nixpkgs' libgit2 is newer

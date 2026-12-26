@@ -3,6 +3,7 @@
   stdenv,
   fetchFromGitHub,
   pkg-config,
+  rustCrates,
   rustPlatform,
   curl,
   openssl,
@@ -25,7 +26,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
   # The tests need a GitHub API token.
   doCheck = false;
 
-  nativeBuildInputs = [ pkg-config ];
+  allowOutdatedCrates = [ "h2@0.3" ];
+
+  nativeBuildInputs = [
+    rustCrates.openssl_0_10
+    pkg-config
+  ];
 
   buildInputs = [
     openssl

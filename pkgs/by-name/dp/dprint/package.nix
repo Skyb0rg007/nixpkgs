@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  rustCrates,
   rustPlatform,
   buildPackages,
   makeBinaryWrapper,
@@ -30,7 +31,17 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   cargoHash = "sha256-UJSjER/1ySptDHXtSm8Ycu7z8qqF5wfn3xEKH4Npuxo=";
 
+  postPatch = ''
+    # Upstream requires exact versions, but use the ones from rustCrates
+    substituteInPlace crates/dprint/Cargo.toml \
+      --replace-fail 'rustls = { version = "=' 'rustls = { version = "' \
+      --replace-fail 'webpki-roots = "=' 'webpki-roots = "'
+  '';
+
   nativeBuildInputs = [
+    rustCrates.rustls_0_23
+    rustCrates.webpki-root-certs_1
+    rustCrates.webpki-roots_1
     makeBinaryWrapper
     installShellFiles
     pkg-config

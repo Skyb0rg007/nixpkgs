@@ -15,6 +15,7 @@
   ninja,
   openssl,
   pkg-config,
+  rustCrates,
   rustPlatform,
   rustc,
   wrapGAppsHook4,
@@ -43,6 +44,8 @@ stdenv.mkDerivation rec {
   '';
 
   nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.openssl_0_10
     appstream
     desktop-file-utils
     meson

@@ -8,6 +8,7 @@
   openssl,
   pkg-config,
   protobuf,
+  rustCrates,
   rustPlatform,
   rust-jemalloc-sys,
   sqlite,
@@ -42,7 +43,17 @@ rustPlatform.buildRustPackage rec {
     "gnosis"
   ];
 
+  allowOutdatedCrates = [
+    "h2@0.3"
+    "rustls@0.22"
+    "rustls-webpki@0.102"
+  ];
+
   nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.quinn-proto_0_11
+    rustCrates.rustls_0_23
+    rustCrates.webpki-roots_1
     rustPlatform.bindgenHook
     cmake
     pkg-config

@@ -3,6 +3,7 @@
   buildPythonPackage,
   pkg-config,
   pydantic-monty_1,
+  rustCrates,
   rustPlatform,
   zstd,
 }:
@@ -30,6 +31,9 @@ buildPythonPackage (finalAttrs: {
   env.CARGO_TARGET_DIR = "./target";
 
   nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.rustls_0_23
+    rustCrates.webpki-root-certs_1
     pkg-config
     rustPlatform.cargoSetupHook
     rustPlatform.maturinBuildHook

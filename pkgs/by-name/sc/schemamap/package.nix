@@ -1,6 +1,7 @@
 {
   lib,
   fetchFromGitHub,
+  rustCrates,
   rustPlatform,
   pkg-config,
   openssl,
@@ -26,7 +27,10 @@ rustPlatform.buildRustPackage rec {
 
   buildInputs = [ openssl ];
 
-  nativeBuildInputs = [ pkg-config ];
+  nativeBuildInputs = [
+    rustCrates.openssl_0_10
+    pkg-config
+  ];
 
   meta = {
     changelog = "https://github.com/schemamap/schemamap/releases/tag/v${version}";

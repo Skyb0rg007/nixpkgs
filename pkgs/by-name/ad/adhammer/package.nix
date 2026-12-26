@@ -5,6 +5,7 @@
   openssl,
   aws-lc,
   pkg-config,
+  rustCrates,
   rustPlatform,
   versionCheckHook,
 }:
@@ -25,6 +26,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
   cargoHash = "sha256-KOZbpZtxzolBfTtHfU+rthSYAkIPzRdkYDbtTnPV7KU=";
 
   nativeBuildInputs = [
+    rustCrates.openssl_0_10
+    rustCrates.quinn-proto_0_11
+    rustCrates.rustls_0_23
+    rustCrates.webpki-roots_1
     pkg-config
     rustPlatform.bindgenHook
   ];

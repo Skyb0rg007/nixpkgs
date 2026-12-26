@@ -3,6 +3,7 @@
   buildPythonPackage,
   fetchurl,
   fetchFromGitHub,
+  rustCrates,
   rustPlatform,
   pytestCheckHook,
 }:
@@ -50,6 +51,8 @@ buildPythonPackage (finalAttrs: {
   buildAndTestSubdir = "crates/kanalizer-py";
 
   nativeBuildInputs = [
+    rustCrates.rustls_0_23
+    rustCrates.webpki-roots_0_26
     rustPlatform.cargoSetupHook
     rustPlatform.maturinBuildHook
   ];

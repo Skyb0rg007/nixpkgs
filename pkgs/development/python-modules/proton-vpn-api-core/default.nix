@@ -28,6 +28,7 @@
   python,
   requests,
   rustc,
+  rustCrates,
   rustPlatform,
   sentry-sdk,
   setuptools,
@@ -68,6 +69,8 @@ buildPythonPackage (finalAttrs: {
     '';
 
   nativeBuildInputs = [
+    rustCrates.rustls_0_23
+    rustCrates.webpki-roots_1
     cargo
     # Needed to recognize the NM namespace
     gobject-introspection

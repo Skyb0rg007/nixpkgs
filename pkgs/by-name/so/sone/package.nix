@@ -3,6 +3,7 @@
   fetchFromGitHub,
   fetchPnpmDeps,
   pnpmConfigHook,
+  rustCrates,
   rustPlatform,
   wrapGAppsHook3,
   alsa-lib,
@@ -44,7 +45,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     hash = "sha256-zaX+fsEWaNmgL2Ib3LG5+k2AYbJO/QexXnOtQeHaCDk=";
   };
 
+  allowOutdatedCrates = [ "h2@0.3" ];
+
   nativeBuildInputs = [
+    rustCrates.openssl_0_10
     cargo-tauri.hook
     nodejs
     pkg-config

@@ -3,6 +3,7 @@
   installShellFiles,
   lib,
   nix-update-script,
+  rustCrates,
   rustPlatform,
   versionCheckHook,
 }:
@@ -24,7 +25,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
   doInstallCheck = true;
   nativeInstallCheckInputs = [ versionCheckHook ];
 
-  nativeBuildInputs = [ installShellFiles ];
+  nativeBuildInputs = [
+    rustCrates.rustls_0_23
+    rustCrates.webpki-roots_0_26
+    installShellFiles
+  ];
 
   postInstall = ''
     rm $out/bin/benchmark $out/bin/identify

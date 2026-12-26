@@ -1,5 +1,6 @@
 {
   lib,
+  rustCrates,
   rustPlatform,
   fetchFromGitHub,
   stdenv,
@@ -40,6 +41,8 @@ rustPlatform.buildRustPackage {
   buildFeatures = [ "slang" ];
 
   nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.openssl_0_10
     rustPlatform.bindgenHook
     cmake
     makeWrapper

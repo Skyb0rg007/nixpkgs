@@ -1,4 +1,5 @@
 {
+  rustCrates,
   rustPlatform,
   lib,
   fetchFromGitHub,
@@ -20,6 +21,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
   ];
 
   cargoHash = "sha256-1FTckTIqBM4ckyB7YlgzM0GcoahMDnVBrAl1/P67TJ8=";
+
+  nativeBuildInputs = [ rustCrates.rustls_0_23 ];
 
   meta = {
     homepage = "https://github.com/sarub0b0/kubetui";

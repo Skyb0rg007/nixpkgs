@@ -1,6 +1,7 @@
 {
   lib,
   fetchFromGitHub,
+  rustCrates,
   rustPlatform,
   pandoc,
   pkg-config,
@@ -29,6 +30,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
   cargoHash = "sha256-AISd8on8S58RmR8dpoYq0GJBwNsQAL8lW2MXv9NFqBk=";
 
   nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.openssl_0_10
+    rustCrates.quinn-proto_0_11
+    rustCrates.rustls_0_23
+    rustCrates.webpki-root-certs_1
     pandoc
     installShellFiles
     pkg-config

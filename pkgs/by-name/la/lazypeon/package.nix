@@ -5,6 +5,7 @@
   nix-update-script,
   pkg-config,
   pkgsCross,
+  rustCrates,
   rustPlatform,
   versionCheckHook,
 }:
@@ -22,7 +23,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
     hash = "sha256-gD89ehdS1Kij5o4cRSBKb4zC5lRNGKwkd53ztfhMtpI=";
   };
 
-  nativeBuildInputs = [ pkg-config ];
+  nativeBuildInputs = [
+    rustCrates.rustls_0_23
+    rustCrates.webpki-roots_0_26
+    pkg-config
+  ];
   buildInputs = [ aws-lc ];
 
   cargoHash = "sha256-p15S9jaiXUjkD+6rjcdF5uc7tFh3d9As9bubQ773sfA=";
@@ -41,6 +46,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
       inherit (finalAttrs) version src cargoDeps;
       __structuredAttrs = true;
       buildAndTestSubdir = "crates/openbnet-gamelogin";
+      nativeBuildInputs = with pkgsCross.mingw-ucrt-x86_64-llvm.buildPackages.rustCrates; [
+        rustls_0_23
+        webpki-roots_0_26
+      ];
       # avoid needing libunwind.dll
       env.CARGO_TARGET_X86_64_PC_WINDOWS_GNULLVM_RUSTFLAGS = "-C target-feature=+crt-static";
       pname = "openbnet-gamelogin";

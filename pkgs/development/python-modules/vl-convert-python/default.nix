@@ -2,6 +2,7 @@
   lib,
   buildPythonPackage,
   fetchFromGitHub,
+  rustCrates,
   rustPlatform,
   protobuf,
   libffi,
@@ -40,7 +41,18 @@ buildPythonPackage rec {
     rustPlatform.cargoSetupHook
   ];
 
+  allowOutdatedCrates = [
+    "h2@0.3"
+    "rustls@0.21"
+    "rustls-webpki@0.101"
+    "rustls-webpki@0.102"
+    "webpki-roots@0.25"
+  ];
+
   nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.rustls_0_23
+    rustCrates.webpki-roots_0_26
     protobuf
     pkg-config
   ];

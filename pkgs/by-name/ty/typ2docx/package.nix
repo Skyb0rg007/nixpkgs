@@ -3,6 +3,7 @@
   python3Packages,
   fetchFromGitHub,
   fetchurl,
+  rustCrates,
   rustPlatform,
 
   pkg-config,
@@ -42,6 +43,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
   '';
 
   nativeBuildInputs = [
+    rustCrates.openssl_0_10
     rustPlatform.cargoSetupHook
     rustPlatform.maturinBuildHook
     pkg-config

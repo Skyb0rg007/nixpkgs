@@ -1,6 +1,7 @@
 {
   lib,
   fetchFromCodeberg,
+  rustCrates,
   rustPlatform,
   openssl,
   pkg-config,
@@ -19,7 +20,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   cargoHash = "sha256-KARJV8SdbNa4tUuwyyfrLKdsj9fPF10MpL9hDGOQLm4=";
 
-  nativeBuildInputs = [ pkg-config ];
+  nativeBuildInputs = [
+    rustCrates.openssl_0_10
+    pkg-config
+  ];
   buildInputs = [ openssl ];
 
   # the project doesn't implement any tests

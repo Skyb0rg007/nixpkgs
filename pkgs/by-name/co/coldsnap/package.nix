@@ -1,5 +1,6 @@
 {
   lib,
+  rustCrates,
   rustPlatform,
   fetchFromGitHub,
   openssl,
@@ -24,7 +25,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
     openssl
     aws-lc
   ];
-  nativeBuildInputs = [ pkg-config ];
+  nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.rustls_0_23
+    pkg-config
+  ];
 
   meta = {
     homepage = "https://github.com/awslabs/coldsnap";

@@ -7,6 +7,7 @@
   rust-jemalloc-sys,
   zstd,
   pkg-config,
+  rustCrates,
   rustPlatform,
   stdenv,
 }:
@@ -24,7 +25,20 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   cargoHash = "sha256-P8slOt07Fu6NNzYLEso3UQtfx7Yj+C4w98lq/Wr8oTk=";
 
+  allowOutdatedCrates = [
+    "h2@0.3"
+    "ring@0.16"
+    "rustls@0.16"
+    "rustls@0.19"
+    "rustls@0.21"
+    "rustls-webpki@0.101"
+    "webpki-roots@0.19"
+    "webpki-roots@0.21"
+    "webpki-roots@0.25"
+  ];
+
   nativeBuildInputs = [
+    rustCrates.ring_0_17
     # Needed for librocksdb-sys
     pkg-config
     rustPlatform.bindgenHook

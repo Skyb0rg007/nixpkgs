@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  rustCrates,
   rustPlatform,
   fetchFromGitHub,
   installShellFiles,
@@ -41,7 +42,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   cargoHash = "sha256-kA8jTIRjlAbxvEkdTBnkYt3vQYXc7g70pm/fTaOmDaM=";
 
-  nativeBuildInputs = [ pkg-config ] ++ lib.optional buildCanExecuteHost installShellFiles;
+  nativeBuildInputs = [
+    rustCrates.rustls_0_23
+    rustCrates.webpki-roots_1
+    pkg-config
+  ]
+  ++ lib.optional buildCanExecuteHost installShellFiles;
 
   buildInputs = [
     aws-lc

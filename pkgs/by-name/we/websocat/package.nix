@@ -7,6 +7,7 @@
   makeWrapper,
   openssl,
   pkg-config,
+  rustCrates,
   rustPlatform,
   versionCheckHook,
 }:
@@ -27,6 +28,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   cargoHash = "sha256-qfMheEKUrNFhbY360u1gRz4UZVvT1Ad6uL+UQDiuwhs=";
 
   nativeBuildInputs = [
+    rustCrates.openssl_0_10
     pkg-config
     makeWrapper
   ];

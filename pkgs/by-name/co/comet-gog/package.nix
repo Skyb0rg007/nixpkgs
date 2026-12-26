@@ -3,6 +3,7 @@
 
   lib,
   stdenv,
+  rustCrates,
   rustPlatform,
   fetchFromGitHub,
   protobuf,
@@ -26,6 +27,10 @@ let
     "heroic" = {
       version = "0.2.0";
       srcHash = "sha256-LAEt2i/SRABrz+y2CTMudrugifLgHNxkMSdC8PXYF0E=";
+      allowOutdatedCrates = [
+        "rustls-webpki@0.102"
+        "rustls@0.22"
+      ];
       cargoHash = "sha256-SvDE+QqaSK0+4XgB3bdmqOtwxBDTlf7yckTR8XjmMXc=";
     };
   };
@@ -35,6 +40,7 @@ in
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "comet-gog";
   inherit (versionInfo) version cargoHash;
+  allowOutdatedCrates = versionInfo.allowOutdatedCrates or [ ];
 
   src = fetchFromGitHub {
     owner = "imLinguin";
@@ -54,6 +60,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
   env.PROTOC = "protoc";
 
   nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.quinn-proto_0_11
+    rustCrates.rustls_0_23
+    rustCrates.webpki-root-certs_1
     pkg-config
     protobuf
   ];

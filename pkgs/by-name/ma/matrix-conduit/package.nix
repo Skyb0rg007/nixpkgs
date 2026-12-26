@@ -1,5 +1,6 @@
 {
   lib,
+  rustCrates,
   rustPlatform,
   fetchFromGitLab,
   pkg-config,
@@ -29,7 +30,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
     cargo update --offline -p rusqlite
   '';
 
+  allowOutdatedCrates = [
+    "rustls@0.22"
+    "rustls-webpki@0.102"
+  ];
+
   nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.rustls_0_23
     rustPlatform.bindgenHook
     pkg-config
   ];

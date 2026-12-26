@@ -1,5 +1,6 @@
 {
   lib,
+  rustCrates,
   rustPlatform,
   fetchFromGitHub,
   robloxSupport ? true,
@@ -20,7 +21,16 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   cargoHash = "sha256-zmYHK/D4JzLYYEOJKwpDU0SvhYpiboy7jQ7i8lbB9X4=";
 
-  nativeBuildInputs = lib.optionals robloxSupport [
+  allowOutdatedCrates = [
+    "rustls@0.21"
+    "rustls-webpki@0.101"
+    "webpki-roots@0.25"
+  ];
+
+  nativeBuildInputs = [
+    rustCrates.ring_0_17
+  ]
+  ++ lib.optionals robloxSupport [
     pkg-config
   ];
 

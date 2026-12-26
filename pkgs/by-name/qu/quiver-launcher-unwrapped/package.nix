@@ -15,6 +15,7 @@
   pkg-config,
   pnpmConfigHook,
   pnpm_10,
+  rustCrates,
   rustPlatform,
   webkitgtk_4_1,
   wrapGAppsHook3,
@@ -35,6 +36,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
   };
 
   nativeBuildInputs = [
+    rustCrates.quinn-proto_0_11
+    rustCrates.rustls_0_23
+    rustCrates.webpki-roots_1
     cargo-tauri.hook
     cmake
     nodejs

@@ -6,6 +6,7 @@
   pnpm_11,
   pnpmConfigHook,
   nodejs,
+  rustCrates,
   rustPlatform,
   pkg-config,
   protobuf,
@@ -79,6 +80,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
   cargoHash = "sha256-pf4FhC5dEEFm67v+71S4I6t2hEmmleB0hWQXRvsVfmg=";
 
   nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.quinn-proto_0_11
+    rustCrates.rustls_0_23
+    rustCrates.webpki-root-certs_1
+    rustCrates.webpki-roots_1
     pkg-config
     protobuf
   ];

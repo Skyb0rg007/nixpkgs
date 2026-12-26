@@ -11,6 +11,7 @@
   protobuf,
   libsodium,
   curl,
+  rustCrates,
   rustPlatform,
   cargo,
   rustc,
@@ -39,6 +40,7 @@ stdenv.mkDerivation (finalAttrs: {
   patches = [ ./version.patch ];
 
   nativeBuildInputs = [
+    rustCrates.rustls_0_23
     cargo
     rustc
     python3

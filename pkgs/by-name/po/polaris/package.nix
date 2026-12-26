@@ -1,6 +1,7 @@
 {
   lib,
   fetchFromGitHub,
+  rustCrates,
   rustPlatform,
   nix-update-script,
   pkg-config,
@@ -31,7 +32,19 @@ rustPlatform.buildRustPackage (finalAttrs: {
     '';
   };
 
+  allowOutdatedCrates = [
+    "h2@0.3"
+    "ring@0.16"
+    "rustls@0.19"
+    "rustls@0.21"
+    "rustls-webpki@0.100"
+    "rustls-webpki@0.101"
+    "webpki-roots@0.21"
+    "webpki-roots@0.23"
+  ];
+
   nativeBuildInputs = [
+    rustCrates.checkHook
     pkg-config
   ];
 

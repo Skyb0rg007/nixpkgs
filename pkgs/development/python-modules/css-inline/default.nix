@@ -5,6 +5,7 @@
   fetchFromGitHub,
 
   # build-system
+  rustCrates,
   rustPlatform,
 
   # native darwin dependencies
@@ -52,6 +53,10 @@ buildPythonPackage rec {
   };
 
   nativeBuildInputs = [
+    rustCrates.openssl_0_10
+    rustCrates.rustls_0_23
+    rustCrates.webpki-root-certs_1
+    rustCrates.webpki-roots_1
     rustPlatform.cargoSetupHook
     rustPlatform.maturinBuildHook
   ];

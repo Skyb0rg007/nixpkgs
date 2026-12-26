@@ -2,6 +2,7 @@
   stdenv,
   lib,
   fetchzip,
+  rustCrates,
   rustPlatform,
 
   # native build inputs
@@ -46,6 +47,7 @@ rustPlatform.buildRustPackage rec {
   env.OPENSSL_NO_VENDOR = 1;
 
   nativeBuildInputs = [
+    rustCrates.openssl_0_10
     capnproto
     pkg-config
     installShellFiles

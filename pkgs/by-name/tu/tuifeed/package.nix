@@ -1,6 +1,7 @@
 {
   lib,
   fetchCrate,
+  rustCrates,
   rustPlatform,
 }:
 
@@ -14,6 +15,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
   };
 
   cargoHash = "sha256-A7kD46gfXWK/OlFVMULlMa7Z9Q1it9/rhGo6pjFa38k=";
+
+  nativeBuildInputs = [
+    rustCrates.rustls_0_23
+    rustCrates.webpki-roots_0_26
+  ];
 
   doCheck = false;
 

@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  rustCrates,
   rustPlatform,
   nodejs,
   npmHooks,
@@ -45,6 +46,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
   tauriBuildFlags = [ "--no-sign" ];
 
   nativeBuildInputs = [
+    rustCrates.rustls_0_23
+    rustCrates.webpki-root-certs_1
     cargo-tauri.hook
     nodejs
     npmHooks.npmConfigHook

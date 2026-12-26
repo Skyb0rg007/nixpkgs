@@ -7,6 +7,7 @@
   pkg-config,
   python,
   pytestCheckHook,
+  rustCrates,
   rustPlatform,
   stdenv,
   tree-sitter,
@@ -73,6 +74,10 @@ buildPythonPackage (finalAttrs: {
     };
 
   nativeBuildInputs = [
+    rustCrates.openssl_0_10
+    rustCrates.rustls_0_23
+    rustCrates.webpki-root-certs_1
+    rustCrates.webpki-roots_1
     buildPackages.zstd
     pkg-config
     rustPlatform.cargoSetupHook

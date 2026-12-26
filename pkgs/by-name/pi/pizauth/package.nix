@@ -1,5 +1,6 @@
 {
   lib,
+  rustCrates,
   rustPlatform,
   fetchFromGitHub,
   stdenv,
@@ -19,6 +20,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
   };
 
   cargoHash = "sha256-8gCzEVPQVu5qoddGN0vkkqm7Zf/LDL6j7RWNC42PEmo=";
+
+  nativeBuildInputs = [
+    rustCrates.rustls_0_23
+    rustCrates.webpki-root-certs_1
+  ];
 
   buildFeatures = lib.optionals enableSystemd [
     "systemd"

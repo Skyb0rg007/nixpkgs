@@ -7,6 +7,7 @@
   pkg-config,
   rdkafka,
   rust-jemalloc-sys,
+  rustCrates,
   rustPlatform,
   versionCheckHook,
   zstd,
@@ -30,7 +31,15 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   cargoHash = "sha256-sseuT4uCqndav9n8nYjBoTym7ByE5cLC0tmjJjJuT6I=";
 
-  nativeBuildInputs = [ pkg-config ];
+  allowOutdatedCrates = [ "h2@0.3" ];
+
+  nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.quinn-proto_0_11
+    rustCrates.rustls_0_23
+    rustCrates.webpki-roots_0_26
+    pkg-config
+  ];
 
   buildInputs = [
     rust-jemalloc-sys

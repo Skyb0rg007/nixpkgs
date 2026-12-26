@@ -10,6 +10,7 @@
   meson,
   ninja,
   pkg-config,
+  rustCrates,
   rustPlatform,
   rustc,
   wrapGAppsHook4,
@@ -41,6 +42,7 @@ stdenv.mkDerivation (finalAttrs: {
   };
 
   nativeBuildInputs = [
+    rustCrates.rustls_0_23
     blueprint-compiler
     desktop-file-utils
     glib

@@ -8,6 +8,7 @@
   meson,
   ninja,
   pkg-config,
+  rustCrates,
   rustPlatform,
   rustc,
   wrapGAppsHook4,
@@ -41,6 +42,9 @@ stdenv.mkDerivation (finalAttrs: {
   };
 
   nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.openssl_0_10
+    rustCrates.rustls_0_23
     blueprint-compiler
     cargo
     desktop-file-utils

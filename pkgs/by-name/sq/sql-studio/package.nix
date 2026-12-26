@@ -1,6 +1,7 @@
 {
   lib,
   aws-lc,
+  rustCrates,
   rustPlatform,
   buildNpmPackage,
   fetchFromGitHub,
@@ -39,7 +40,18 @@ rustPlatform.buildRustPackage {
 
   cargoHash = "sha256-Cw8Y1cTc9pSRhS/SAIkv5sa0DS3aS23P2PsoJMRoYiM=";
 
-  nativeBuildInputs = [ pkg-config ];
+  allowOutdatedCrates = [
+    "h2@0.3"
+    "rustls@0.22"
+    "rustls-webpki@0.102"
+  ];
+
+  nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.rustls_0_23
+    rustCrates.webpki-roots_0_26
+    pkg-config
+  ];
 
   buildInputs = [
     aws-lc

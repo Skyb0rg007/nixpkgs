@@ -2,6 +2,7 @@
   lib,
   stdenv,
   stdenvNoCC,
+  rustCrates,
   rustPlatform,
   fetchFromGitHub,
   fetchurl,
@@ -137,6 +138,8 @@ let
     cargoHash = "sha256-G86V+27QEFF0TYk8Lh0DcH95N8fd8hueXxyzYeWppRI=";
 
     nativeBuildInputs = [
+      rustCrates.openssl_0_10
+      rustCrates.webpki-root-certs_1
       pkg-config
       cmake
       python3

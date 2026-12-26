@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  rustCrates,
   rustPlatform,
   installShellFiles,
   pkg-config,
@@ -25,6 +26,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   buildFeatures = [ "full" ];
 
   nativeBuildInputs = [
+    rustCrates.openssl_0_10
     installShellFiles
     pkg-config
   ];

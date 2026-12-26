@@ -2,6 +2,7 @@
   fetchFromGitHub,
   lib,
   pkg-config,
+  rustCrates,
   rustPlatform,
   sqlite,
   versionCheckHook,
@@ -23,7 +24,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   cargoBuildFlags = [ "--package=jolt-tui" ];
 
-  nativeBuildInputs = [ pkg-config ];
+  nativeBuildInputs = [
+    rustCrates.rustls_0_23
+    rustCrates.webpki-roots_1
+    pkg-config
+  ];
 
   buildInputs = [ sqlite ];
 

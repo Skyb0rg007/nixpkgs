@@ -1,6 +1,7 @@
 {
   lib,
   fetchFromGitHub,
+  rustCrates,
   rustPlatform,
   pkg-config,
   openssl,
@@ -27,6 +28,8 @@ rustPlatform.buildRustPackage {
     PROTOC = "protoc";
   };
   nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.openssl_0_10
     pkg-config
     protobuf
   ];

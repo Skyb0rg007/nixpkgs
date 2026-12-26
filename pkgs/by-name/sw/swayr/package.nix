@@ -1,6 +1,7 @@
 {
   lib,
   fetchFromSourcehut,
+  rustCrates,
   rustPlatform,
   writableTmpDirAsHomeHook,
 }:
@@ -17,6 +18,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
   };
 
   cargoHash = "sha256-Aj4U2xyfNhf3HDSEd1SQ5TyO2MXn2/hrfnG0ZayzMtU=";
+
+  nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.quinn-proto_0_11
+    rustCrates.rustls_0_23
+    rustCrates.webpki-root-certs_1
+  ];
 
   patches = [
     ./icon-paths.patch

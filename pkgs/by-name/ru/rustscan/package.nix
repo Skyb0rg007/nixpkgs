@@ -4,6 +4,7 @@
   nmap,
   perl,
   python3,
+  rustCrates,
   rustPlatform,
 }:
 
@@ -19,6 +20,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
   };
 
   cargoHash = "sha256-cUuInYCT2jzen9gswfFGtKum6w2X/SiKA2ccdmxk38A=";
+
+  allowOutdatedCrates = [
+    "rustls@0.21"
+    "rustls-webpki@0.101"
+  ];
+
+  nativeBuildInputs = [ rustCrates.ring_0_17 ];
 
   postPatch = ''
     substituteInPlace src/scripts/mod.rs \

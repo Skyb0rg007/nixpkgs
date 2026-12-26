@@ -10,6 +10,7 @@
   pcsclite,
   pkg-config,
   podman,
+  rustCrates,
   rustPlatform,
   rustc,
   sequoia-sq,
@@ -32,7 +33,16 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   cargoHash = "sha256-ELFiW3OKI/FrTl9jMxzSUbXVV2KLfQdQ1dZc0KdNxEo=";
 
+  allowOutdatedCrates = [
+    "h2@0.3"
+    "rustls@0.22"
+    "rustls-webpki@0.102"
+  ];
+
   nativeBuildInputs = [
+    rustCrates.aws-lc-rs_1
+    rustCrates.openssl_0_10
+    rustCrates.ring_0_17
     makeWrapper
     pkg-config
   ];

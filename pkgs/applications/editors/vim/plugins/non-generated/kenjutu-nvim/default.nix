@@ -7,6 +7,7 @@
   libgit2,
   openssl,
   pkg-config,
+  rustCrates,
   rustPlatform,
   versionCheckHook,
   vimUtils,
@@ -44,6 +45,9 @@ let
       openssl
     ];
     nativeBuildInputs = [
+      rustCrates.h2_0_4
+      rustCrates.openssl_0_10
+      rustCrates.rustls_0_23
       makeBinaryWrapper
       pkg-config
       writableTmpDirAsHomeHook

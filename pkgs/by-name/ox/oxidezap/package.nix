@@ -1,5 +1,6 @@
 {
   lib,
+  rustCrates,
   rustPlatform,
   runtimeShell,
   fetchFromGitHub,
@@ -41,6 +42,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
   cargoHash = "sha256-QznXAPrVqXw7dlSn2ApjV3qbXfQYqurxmP3iKBiUt88=";
 
   nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.quinn-proto_0_11
+    rustCrates.rustls_0_23
+    rustCrates.webpki-roots_1
     pkg-config
     cmake
     nasm

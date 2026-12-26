@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitLab,
+  rustCrates,
   rustPlatform,
   blueprint-compiler,
   cargo,
@@ -54,6 +55,10 @@ stdenv.mkDerivation (finalAttrs: {
   strictDeps = true;
 
   nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.quinn-proto_0_11
+    rustCrates.rustls_0_23
+    rustCrates.webpki-root-certs_1
     blueprint-compiler
     cargo
     desktop-file-utils

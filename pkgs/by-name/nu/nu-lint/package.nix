@@ -1,6 +1,7 @@
 {
   lib,
   fetchFromCodeberg,
+  rustCrates,
   rustPlatform,
   nix-update-script,
   versionCheckHook,
@@ -24,6 +25,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
   cargoHash = "sha256-X3/aLLMXAVn7Q2EM3/I8D1tfJNq/MP1vYjoc+zSqVp0=";
 
   nativeBuildInputs = [
+    rustCrates.quinn-proto_0_11
+    rustCrates.rustls_0_23
+    rustCrates.webpki-root-certs_1
+    rustCrates.webpki-roots_1
     pkg-config
   ]
   ++ lib.optionals stdenvNoCC.hostPlatform.isDarwin [

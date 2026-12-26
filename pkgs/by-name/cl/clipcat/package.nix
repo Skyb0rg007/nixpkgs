@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  rustCrates,
   rustPlatform,
   protobuf,
   installShellFiles,
@@ -24,6 +25,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   cargoHash = "sha256-LW7alk356apul+H+gHxKXeLB3wNb1z4nOw0t4U53Oeg=";
 
   nativeBuildInputs = [
+    rustCrates.h2_0_4
     protobuf
     installShellFiles
   ]

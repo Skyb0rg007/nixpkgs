@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  rustCrates,
   rustPlatform,
   pkg-config,
   alsa-lib,
@@ -26,7 +27,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   cargoHash = "sha256-4PZWG7wdTDXnrOsPHPrOJnAOc6vWm8JkS7z5enfNlTg=";
 
-  nativeBuildInputs = [ pkg-config ];
+  nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.openssl_0_10
+    rustCrates.rustls_0_23
+    pkg-config
+  ];
   buildInputs = lib.optionals stdenv.hostPlatform.isLinux [
     alsa-lib
     dbus

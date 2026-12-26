@@ -3,6 +3,7 @@
   fetchFromGitHub,
 
   # sniprun-bin
+  rustCrates,
   rustPlatform,
   makeWrapper,
   bashInteractive,
@@ -31,7 +32,22 @@ let
 
     cargoHash = "sha256-YbovDLXVYnwCWwUC5FNAdvGbBThbkI4kOF5ukDY1IhA=";
 
-    nativeBuildInputs = [ makeWrapper ];
+    postPatch = ''
+      # Upstream requires an exact version, but use the one from rustCrates
+      substituteInPlace Cargo.toml \
+        --replace-fail 'ring = "=' 'ring = "'
+    '';
+
+    allowOutdatedCrates = [
+      "rustls@0.21"
+      "rustls-webpki@0.101"
+      "webpki-roots@0.25"
+    ];
+
+    nativeBuildInputs = [
+      rustCrates.ring_0_17
+      makeWrapper
+    ];
 
     postInstall = ''
       wrapProgram $out/bin/sniprun \

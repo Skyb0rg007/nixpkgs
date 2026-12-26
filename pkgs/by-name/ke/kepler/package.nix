@@ -4,6 +4,7 @@
   libpq,
   openssl,
   pkg-config,
+  rustCrates,
   rustPlatform,
   zstd,
 }:
@@ -23,7 +24,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   cargoHash = "sha256-waV73sR/M6WMkl6GaQGW1ZEIIiiFo3S+rLY2ykmY40Q=";
 
+  allowOutdatedCrates = [ "h2@0.3" ];
+
   nativeBuildInputs = [
+    rustCrates.openssl_0_10
     pkg-config
   ];
 

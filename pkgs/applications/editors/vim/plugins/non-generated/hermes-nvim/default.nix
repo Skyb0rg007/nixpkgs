@@ -1,6 +1,7 @@
 {
   lib,
   fetchzip,
+  rustCrates,
   rustPlatform,
   runCommand,
   writeShellScript,
@@ -65,7 +66,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   cargoBuildFeatures = [ "with-icons" ];
 
-  nativeBuildInputs = [ pkg-config ];
+  nativeBuildInputs = [
+    rustCrates.rustls_0_23
+    rustCrates.webpki-roots_1
+    pkg-config
+  ];
 
   env = {
     HERMES_FONT_PATH = "${dejavuFont}/dejavu-fonts-ttf-2.37/ttf/DejaVuSansMono.ttf";

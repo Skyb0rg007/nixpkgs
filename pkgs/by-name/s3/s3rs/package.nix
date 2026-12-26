@@ -1,5 +1,6 @@
 {
   lib,
+  rustCrates,
   rustPlatform,
   python3,
   perl,
@@ -21,7 +22,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   cargoHash = "sha256-z7de/TZXyNsb+dxWcNFdJsaGsM3Ld2A0jorNMAVOZOg=";
 
+  allowOutdatedCrates = [ "h2@0.3" ];
+
   nativeBuildInputs = [
+    rustCrates.openssl_0_10
     python3
     perl
     pkg-config

@@ -2,6 +2,7 @@
   lib,
   buildPythonPackage,
   bpf-linker,
+  rustCrates,
   rustPlatform,
   mitmproxy-rs,
 }:
@@ -32,6 +33,8 @@ buildPythonPackage {
   buildAndTestSubdir = "mitmproxy-linux";
 
   nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.ring_0_17
     bpf-linker
     rustPlatform.cargoSetupHook
     rustPlatform.maturinBuildHook

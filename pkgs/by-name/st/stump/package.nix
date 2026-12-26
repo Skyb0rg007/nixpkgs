@@ -5,6 +5,7 @@
   fetchFromGitHub,
   fetchYarnDeps,
   yarnConfigHook,
+  rustCrates,
   rustPlatform,
   nodejs,
   pdfium,
@@ -66,6 +67,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   cargoHash = "sha256-Ht7dueO7J7TAnMZnK0P36oDBlJYiTpKfJixq4ptCXJw=";
 
+  postPatch = lib.optionalString stdenv.hostPlatform.isLinux ''
+    # The version of libc that rustCrates needs does not have ENOATTR anymore
+    substituteInPlace $cargoDepsCopy/*/xattr-0.2.3/src/sys/mod.rs \
+      --replace-fail '::libc::ENOATTR' '::libc::ENODATA'
+  '';
+
   cargoBuildFlags = [
     "--package"
     "stump_server"
@@ -76,6 +83,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
   env.GIT_REV = "v${finalAttrs.version}";
 
   nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.openssl_0_10
+    rustCrates.quinn-proto_0_11
+    rustCrates.rustls_0_23
+    rustCrates.webpki-root-certs_1
+    rustCrates.webpki-roots_1
     pkg-config
     makeWrapper
   ];

@@ -8,6 +8,7 @@
   openssl,
   pkg-config,
   rustc,
+  rustCrates,
   rustPlatform,
   typing-extensions,
 }:
@@ -28,6 +29,13 @@ buildPythonPackage (finalAttrs: {
     inherit (finalAttrs) pname version src;
     hash = "sha256-+8iaA1Cs+7qiDfQpwPAWSZ1HuF85WaDZB3MN57QOodI=";
   };
+
+  nativeBuildInputs = [
+    rustCrates.openssl_0_10
+    rustCrates.quinn-proto_0_11
+    rustCrates.rustls_0_23
+    rustCrates.webpki-roots_1
+  ];
 
   pythonRelaxDeps = [ "jsonalias" ];
 

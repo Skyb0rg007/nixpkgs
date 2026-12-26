@@ -3,6 +3,7 @@
   stdenv,
   fetchFromGitHub,
 
+  rustCrates,
   rustPlatform,
   pkg-config,
   openssl,
@@ -108,7 +109,12 @@ stdenv.mkDerivation (finalAttrs: {
     name = "portablemc-${finalAttrs.version}-unwrapped";
     inherit (finalAttrs) src cargoDeps;
 
-    nativeBuildInputs = [ pkg-config ];
+    nativeBuildInputs = [
+      rustCrates.h2_0_4
+      rustCrates.openssl_0_10
+      rustCrates.rustls_0_23
+      pkg-config
+    ];
 
     buildInputs = [
       openssl

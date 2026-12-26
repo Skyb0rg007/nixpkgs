@@ -6,6 +6,7 @@
   httpx,
   msgspec,
   orjson,
+  rustCrates,
   rustPlatform,
 }:
 
@@ -27,6 +28,8 @@ buildPythonPackage rec {
   };
 
   nativeBuildInputs = with rustPlatform; [
+    rustCrates.h2_0_4
+    rustCrates.rustls_0_23
     cargoSetupHook
     maturinBuildHook
   ];

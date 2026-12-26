@@ -4,6 +4,7 @@
   android-tools,
   installShellFiles,
   makeWrapper,
+  rustCrates,
   rustPlatform,
   universal-android-debloater,
   versionCheckHook,
@@ -23,6 +24,8 @@ rustPlatform.buildRustPackage {
   ];
 
   nativeBuildInputs = [
+    rustCrates.rustls_0_23
+    rustCrates.webpki-roots_1
     installShellFiles
     makeWrapper
   ];

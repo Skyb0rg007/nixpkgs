@@ -1,6 +1,7 @@
 {
   lib,
   writeText,
+  rustCrates,
   rustPlatform,
   fetchFromGitHub,
   curl,
@@ -40,6 +41,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
   cargoHash = "sha256-ZOw+cGVOSLEm+A+1WFf7sYz1qal5jZpU1CMHvKm1fH4=";
 
   nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.openssl_0_10
+    rustCrates.quinn-proto_0_11
+    rustCrates.rustls_0_23
+    rustCrates.webpki-root-certs_1
     curl
     installShellFiles
     pkg-config

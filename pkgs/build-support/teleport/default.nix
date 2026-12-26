@@ -1,5 +1,6 @@
 {
   lib,
+  rustCrates,
   rustPlatform,
   fetchFromGitHub,
   fetchpatch,
@@ -53,7 +54,10 @@ let
     buildAndTestSubdir = "lib/srv/desktop/rdp/rdpclient";
 
     buildInputs = [ openssl ];
-    nativeBuildInputs = [ pkg-config ];
+    nativeBuildInputs = [
+      rustCrates.rustls_0_23
+      pkg-config
+    ];
 
     # https://github.com/NixOS/nixpkgs/issues/161570 ,
     # buildRustPackage sets strictDeps = true;
@@ -88,6 +92,7 @@ let
     };
 
     nativeBuildInputs = [
+      rustCrates.rustls_0_23
       binaryen
       cargo
       nodejs

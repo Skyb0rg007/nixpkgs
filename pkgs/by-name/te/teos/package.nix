@@ -1,5 +1,6 @@
 {
   lib,
+  rustCrates,
   rustPlatform,
   fetchFromGitHub,
   protobuf,
@@ -23,7 +24,15 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   buildAndTestSubdir = "teos";
 
+  allowOutdatedCrates = [
+    "h2@0.2"
+    "h2@0.3"
+    "ring@0.16"
+    "rustls@0.19"
+  ];
+
   nativeBuildInputs = [
+    rustCrates.openssl_0_10
     protobuf
     rustfmt
   ];

@@ -2,6 +2,7 @@
   lib,
   lld,
   fetchFromGitHub,
+  rustCrates,
   rustPlatform,
 }:
 let
@@ -30,6 +31,10 @@ let
       ];
 
       nativeBuildInputs = [
+        rustCrates.h2_0_4
+        rustCrates.rustls_0_23
+        rustCrates.webpki-root-certs_1
+        rustCrates.webpki-roots_1
         lld
       ];
 

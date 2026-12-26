@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  rustCrates,
   rustPlatform,
   fetchFromGitHub,
   aws-lc,
@@ -50,7 +51,17 @@ rustPlatform.buildRustPackage (finalAttrs: {
     # #[deny(warnings)] trips on newer rustc
     RUSTFLAGS = "--cap-lints warn";
   };
+  allowOutdatedCrates = [
+    "h2@0.3"
+    "rustls@0.21"
+    "rustls-webpki@0.101"
+  ];
+
   nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.quinn-proto_0_11
+    rustCrates.rustls_0_23
+    rustCrates.webpki-roots_1
     pkg-config
     protobuf
     rustfmt

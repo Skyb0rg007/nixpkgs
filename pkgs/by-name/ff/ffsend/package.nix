@@ -3,6 +3,7 @@
   stdenv,
   fetchFromGitLab,
   fetchpatch,
+  rustCrates,
   rustPlatform,
   pkg-config,
   openssl,
@@ -42,7 +43,16 @@ rustPlatform.buildRustPackage (finalAttrs: {
     })
   ];
 
+  allowOutdatedCrates = [
+    "h2@0.3"
+    "ring@0.16"
+    "rustls@0.21"
+    "rustls-webpki@0.101"
+    "webpki-roots@0.22"
+  ];
+
   nativeBuildInputs = [
+    rustCrates.openssl_0_10
     installShellFiles
   ]
   ++ lib.optionals stdenv.hostPlatform.isLinux [ pkg-config ];

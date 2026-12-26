@@ -8,6 +8,7 @@
   pnpmBuildHook,
   nodejs_24,
   nodejs-slim_24,
+  rustCrates,
   rustPlatform,
   cargo,
   rustc,
@@ -57,6 +58,10 @@ stdenv.mkDerivation (finalAttrs: {
   pnpmWorkspaces = [ "oxlint-app" ];
 
   nativeBuildInputs = [
+    rustCrates.openssl_0_10
+    rustCrates.rustls_0_23
+    rustCrates.webpki-root-certs_1
+    rustCrates.webpki-roots_1
     cargo
     cmake
     makeBinaryWrapper

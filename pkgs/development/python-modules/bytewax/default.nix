@@ -7,6 +7,7 @@
   # build-system
   cmake,
   pkg-config,
+  rustCrates,
   rustPlatform,
 
   # native dependencies
@@ -51,7 +52,10 @@ buildPythonPackage rec {
     hash = "sha256-TTB1//Xza47rnfvlIs9qMvwHPj/U3w2cGTmWrEokriQ=";
   };
 
+  allowOutdatedCrates = [ "h2@0.3" ];
+
   nativeBuildInputs = [
+    rustCrates.checkHook
     cmake
     pkg-config
     rustPlatform.maturinBuildHook

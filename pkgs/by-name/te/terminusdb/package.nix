@@ -5,6 +5,7 @@
   fetchpatch2,
   swi-prolog,
   libjwt,
+  rustCrates,
   rustPlatform,
   cargo,
   gmp,
@@ -112,7 +113,10 @@ stdenv.mkDerivation (finalAttrs: {
 
   strictDeps = true;
 
+  allowOutdatedCrates = [ "h2@0.3" ];
+
   nativeBuildInputs = [
+    rustCrates.checkHook
     rustPlatform.cargoSetupHook
     rustPlatform.bindgenHook # provides libclang
     cargo

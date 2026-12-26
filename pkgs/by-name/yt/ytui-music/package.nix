@@ -1,5 +1,6 @@
 {
   lib,
+  rustCrates,
   rustPlatform,
   fetchFromGitHub,
   pkg-config,
@@ -36,7 +37,10 @@ rustPlatform.buildRustPackage {
     ./fix-implicit-autoref-errors-in-ui-mod-rs-for-rust-1-80-plus.patch
   ];
 
+  allowOutdatedCrates = [ "h2@0.3" ];
+
   nativeBuildInputs = [
+    rustCrates.openssl_0_10
     pkg-config
     makeBinaryWrapper
   ];

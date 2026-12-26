@@ -2,6 +2,7 @@
   lib,
   fetchFromGitHub,
   pkg-config,
+  rustCrates,
   rustPlatform,
   sqlite,
   versionCheckHook,
@@ -22,7 +23,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   cargoHash = "sha256-4mhVNr62NrCPR5W7Qkfg2LAPInOltyfG/nyITROEKJY=";
 
-  nativeBuildInputs = [ pkg-config ];
+  nativeBuildInputs = [
+    rustCrates.rustls_0_23
+    rustCrates.webpki-roots_0_26
+    pkg-config
+  ];
 
   buildInputs = [ sqlite ];
 

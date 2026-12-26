@@ -3,12 +3,14 @@
   stdenv,
   useMoldLinker,
   applyPatches,
+  fetchCrate,
   fetchFromGitHub,
   fetchpatch,
   gitMinimal,
   makeBinaryWrapper,
   cmake,
   installShellFiles,
+  rustCrates,
   rustPlatform,
   testers,
   cachix,
@@ -75,6 +77,15 @@ buildRustPackage {
 
   cargoHash = "sha256-ed2k0D5tp7tlvpqXdxr4uGJozI2gvW1Dvz1SSJDR4NI=";
 
+  # Cargo needs this to update the crates from rustCrates, but does not build it.
+  cargoLockOverrides = [
+    (fetchCrate {
+      pname = "ahash";
+      version = "0.7.8";
+      hash = "sha256-D43Jl8u6whdTlYIi/IEvHe+jUXJPDIT+syvfHVK8Abc=";
+    })
+  ];
+
   postPatch = ''
     substituteInPlace Cargo.toml \
       --replace-fail '"pkg-config",' '"pkg-config", "link-dynamic",'
@@ -95,7 +106,19 @@ buildRustPackage {
     "devenv-proxy"
   ];
 
+  allowOutdatedCrates = [
+    "h2@0.3"
+    "rustls@0.21"
+    "rustls-webpki@0.101"
+  ];
+
   nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.openssl_0_10
+    rustCrates.quinn-proto_0_11
+    rustCrates.rustls_0_23
+    rustCrates.webpki-root-certs_1
+    rustCrates.webpki-roots_1
     cmake
     installShellFiles
     makeBinaryWrapper

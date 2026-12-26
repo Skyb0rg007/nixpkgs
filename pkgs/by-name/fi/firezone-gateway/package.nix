@@ -1,5 +1,6 @@
 {
   lib,
+  rustCrates,
   rustPlatform,
   fetchFromGitHub,
   nix-update-script,
@@ -15,6 +16,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
   };
 
   cargoHash = "sha256-b7zHI9dMvg+ZcVeGRuV3aVXUb+bhQhZmdg96ggQUwV4=";
+
+  nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.rustls_0_23
+    rustCrates.webpki-root-certs_1
+    rustCrates.webpki-roots_0_26
+  ];
   sourceRoot = "${finalAttrs.src.name}/rust";
   buildAndTestSubdir = "gateway";
   env.RUSTFLAGS = "--cfg system_certs";
@@ -22,6 +30,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
   # Required to remove profiling arguments which conflict with this builder
   postPatch = ''
     rm .cargo/config.toml
+
+    # The patch must match only the locked version, but rustCrates can add a newer one.
+    substituteInPlace Cargo.toml \
+      --replace-fail 'tracing = "0.1.41"' 'tracing = "=0.1.44"'
   '';
 
   passthru.updateScript = nix-update-script {

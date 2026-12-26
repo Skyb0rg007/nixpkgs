@@ -5,6 +5,7 @@
   openssl,
   pkg-config,
   protobuf,
+  rustCrates,
   rustPlatform,
   version ? "0.7.1",
   hash ? "sha256-7meBYUN7sG1OAtMEm6I66+ptf4EfsbA+dm5/4P3IRV4=",
@@ -24,7 +25,21 @@ rustPlatform.buildRustPackage rec {
 
   inherit cargoHash;
 
+  allowOutdatedCrates = [
+    "h2@0.3"
+    "ring@0.16"
+    "rustls@0.21"
+    "rustls-webpki@0.101"
+    "rustls-webpki@0.102"
+    "webpki-roots@0.25"
+  ];
+
   nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.quinn-proto_0_11
+    rustCrates.rustls_0_23
+    rustCrates.webpki-root-certs_0_26
+    rustCrates.webpki-roots_0_26
     protobuf
     pkg-config
     rustPlatform.bindgenHook

@@ -2,6 +2,7 @@
   stdenv,
   fetchFromGitHub,
   lib,
+  rustCrates,
   rustPlatform,
   darwin,
   udev,
@@ -77,7 +78,19 @@ rustPlatform.buildRustPackage (finalAttrs: {
   # I'm not in the mood ((ΦωΦ))
   doCheck = false;
 
+  # The dependencies require an older version of libc, which is not compatible with the current quinn-proto
+  allowOutdatedCrates = [
+    "h2@0.3"
+    "quinn-proto@0.11"
+    "rustls@0.21"
+    "webpki-roots@0.25"
+  ];
+
   nativeBuildInputs = [
+    rustCrates.openssl_0_10
+    rustCrates.rustls_0_23
+    rustCrates.webpki-root-certs_1
+    rustCrates.webpki-roots_0_26
     installShellFiles
     protobuf
     pkg-config

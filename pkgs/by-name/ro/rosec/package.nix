@@ -1,6 +1,7 @@
 {
   lib,
   fetchFromGitHub,
+  rustCrates,
   rustPlatform,
   stdenv,
   autoPatchelfHook,
@@ -53,6 +54,10 @@ symlinkJoin (
       cargoHash = "sha256-X1LEL8/ntKkdRQLU+XBJ7oaDhNph2WAeVWVJ2KnzVzA=";
 
       nativeBuildInputs = [
+        rustCrates.h2_0_4
+        rustCrates.rustls_0_23
+        rustCrates.webpki-root-certs_1
+        rustCrates.webpki-roots_1
         autoPatchelfHook
         dbus
         pkg-config

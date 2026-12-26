@@ -1,6 +1,7 @@
 {
   buildPgrxExtension,
   cargo-pgrx_0_20_1,
+  rustCrates,
   fetchFromGitHub,
   lib,
   nix-update-script,
@@ -24,6 +25,8 @@ buildPgrxExtension (finalAttrs: {
   doCheck = false;
 
   cargoHash = "sha256-pFiS9Hl6JNaE2TGcKp5V52q+GQ7zDL5eVk/+8gOTXjY=";
+
+  nativeBuildInputs = [ rustCrates.ring_0_17 ];
   cargoPatches = [
     # TODO: PostgreSQL 19 support (https://github.com/supabase/pg_jsonschema/pull/111)
     ./pgrx-0.20.1.patch

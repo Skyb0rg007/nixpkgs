@@ -1,6 +1,7 @@
 {
   lib,
   callPackage,
+  rustCrates,
   rustPlatform,
   fetchFromGitHub,
   pkg-config,
@@ -30,6 +31,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   env.VERSION = "v${finalAttrs.version}";
 
   nativeBuildInputs = [
+    rustCrates.ring_0_17
     pkg-config
   ];
 

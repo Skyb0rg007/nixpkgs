@@ -1,5 +1,6 @@
 {
   buildPythonPackage,
+  rustCrates,
   rustPlatform,
   pythonOlder,
   # attributes from dirsearch
@@ -31,6 +32,10 @@ buildPythonPackage (finalAttrs: {
 
   pyproject = true;
   build-system = [
+    rustCrates.h2_0_4
+    rustCrates.quinn-proto_0_11
+    rustCrates.rustls_0_23
+    rustCrates.webpki-roots_1
     rustPlatform.cargoSetupHook
     rustPlatform.maturinBuildHook
   ];

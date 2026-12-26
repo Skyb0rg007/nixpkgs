@@ -7,6 +7,7 @@
   nodejs,
   npmHooks,
   pkg-config,
+  rustCrates,
   rustPlatform,
   sqlite,
   unixodbc,
@@ -44,7 +45,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
     npm run build
   '';
 
+  allowOutdatedCrates = [ "h2@0.3" ];
+
   nativeBuildInputs = [
+    rustCrates.rustls_0_23
+    rustCrates.webpki-roots_0_26
     nodejs
     npmHooks.npmConfigHook
     pkg-config

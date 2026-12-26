@@ -11,6 +11,7 @@
   pnpm_12,
   pnpmBuildHook,
   pnpmConfigHook,
+  rustCrates,
   rustPlatform,
   rustc,
   versionCheckHook,
@@ -56,6 +57,10 @@ stdenv.mkDerivation (finalAttrs: {
   };
 
   nativeBuildInputs = [
+    rustCrates.openssl_0_10
+    rustCrates.rustls_0_23
+    rustCrates.webpki-root-certs_1
+    rustCrates.webpki-roots_1
     cargo
     cmake
     makeBinaryWrapper

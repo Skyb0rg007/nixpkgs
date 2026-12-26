@@ -1,6 +1,7 @@
 {
   lib,
   callPackage,
+  rustCrates,
   rustPlatform,
   fetchFromGitHub,
   buildNpmPackage,
@@ -146,6 +147,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
   ];
 
   postPatch = ''
+    # Upstream requires an exact version, but use the one from rustCrates
+    substituteInPlace Cargo.toml \
+      --replace-fail 'rustls = "=' 'rustls = "'
+    substituteInPlace $cargoDepsCopy/*/deno_tls-*/Cargo.toml \
+      --replace-fail '"=0.23.40"' '"0.23.40"'
+
     substituteInPlace windmill-common/src/utils.rs \
       --replace-fail 'unknown-version' 'v${version}'
 
@@ -168,7 +175,22 @@ rustPlatform.buildRustPackage (finalAttrs: {
     zstd
   ];
 
+  allowOutdatedCrates = [
+    "h2@0.3"
+    "ring@0.16"
+    "rustls@0.21"
+    "rustls@0.22"
+    "rustls-webpki@0.101"
+    "rustls-webpki@0.102"
+  ];
+
   nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.openssl_0_10
+    rustCrates.quinn-proto_0_11
+    rustCrates.rustls_0_23
+    rustCrates.webpki-root-certs_1
+    rustCrates.webpki-roots_0_26
     pkg-config
     makeWrapper
     cmake # for libz-ng-sys crate

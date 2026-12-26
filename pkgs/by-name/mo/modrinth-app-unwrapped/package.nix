@@ -19,6 +19,7 @@
   pnpmConfigHook,
   replaceVars,
   runCommand,
+  rustCrates,
   rustPlatform,
   sqlite,
   turbo,
@@ -96,7 +97,19 @@ rustPlatform.buildRustPackage (finalAttrs: {
     hash = "sha256-lOcf2KHVeHXY0jVQf/MF+Xfj+7O+UcFNw8IR8rDc0fw=";
   };
 
+  allowOutdatedCrates = [
+    "h2@0.3"
+    "rustls@0.21"
+    "rustls-webpki@0.101"
+  ];
+
   nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.openssl_0_10
+    rustCrates.quinn-proto_0_11
+    rustCrates.rustls_0_23
+    rustCrates.webpki-root-certs_1
+    rustCrates.webpki-roots_1
     cacert # Required for turbo
     cargo-tauri.hook
     desktop-file-utils

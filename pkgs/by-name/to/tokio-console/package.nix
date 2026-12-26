@@ -2,6 +2,7 @@
   lib,
   fetchFromGitHub,
   installShellFiles,
+  rustCrates,
   rustPlatform,
   protobuf,
   stdenv,
@@ -23,6 +24,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   buildAndTestSubdir = "tokio-console";
 
   nativeBuildInputs = [
+    rustCrates.h2_0_4
     installShellFiles
     protobuf
   ];

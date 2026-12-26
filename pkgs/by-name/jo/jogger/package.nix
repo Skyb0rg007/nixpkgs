@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromCodeberg,
+  rustCrates,
   rustPlatform,
   meson,
   ninja,
@@ -35,7 +36,14 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-k4nUtFdwCWa8flSkOEQe7UqorpYPCGrcXHTvVOqoAQI=";
   };
 
+  allowOutdatedCrates = [
+    "rustls@0.21"
+    "rustls-webpki@0.101"
+    "webpki-roots@0.25"
+  ];
+
   nativeBuildInputs = [
+    rustCrates.ring_0_17
     meson
     ninja
     pkg-config

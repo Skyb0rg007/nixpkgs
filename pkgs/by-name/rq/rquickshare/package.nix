@@ -13,6 +13,7 @@
   fetchPnpmDeps,
   pnpmConfigHook,
   protobuf,
+  rustCrates,
   rustPlatform,
   stdenv,
   webkitgtk_4_1,
@@ -66,6 +67,7 @@ rustPlatform.buildRustPackage rec {
   cargoHash = "sha256-9LFMWr/TQZ0nolQykrsGR2aqrSWIXoPZRLYO4mjTmpg=";
 
   nativeBuildInputs = [
+    rustCrates.openssl_0_10
     cargo-tauri.hook
 
     # Setup pnpm

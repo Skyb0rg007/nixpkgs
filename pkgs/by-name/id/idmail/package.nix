@@ -7,6 +7,7 @@
   makeWrapper,
   nix-update-script,
   pkg-config,
+  rustCrates,
   rustPlatform,
   sqlite,
   tailwindcss_3,
@@ -31,6 +32,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
   };
 
   nativeBuildInputs = [
+    rustCrates.rustls_0_23
+    rustCrates.webpki-roots_0_26
     wasm-bindgen-cli_0_2_106
     binaryen
     cargo-leptos

@@ -3,6 +3,7 @@
   buildPythonPackage,
   fetchPypi,
   pkg-config,
+  rustCrates,
   rustPlatform,
   zstd,
 }:
@@ -23,6 +24,12 @@ buildPythonPackage (finalAttrs: {
     inherit (finalAttrs) pname version src;
     hash = "sha256-Yzi/M5QzXaAMh/WXr9SRNJHnjBxVu/Ygir/x3IHH5mk=";
   };
+
+  nativeBuildInputs = [
+    rustCrates.quinn-proto_0_11
+    rustCrates.rustls_0_23
+    rustCrates.webpki-roots_1
+  ];
 
   buildInputs = [ zstd ];
 

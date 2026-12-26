@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  rustCrates,
   rustPlatform,
   fetchFromGitHub,
   lld,
@@ -28,7 +29,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
     "--bin=aver-lsp"
   ];
 
-  nativeBuildInputs = lib.optionals stdenv.hostPlatform.isDarwin [ lld ];
+  nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.rustls_0_23
+    rustCrates.webpki-roots_0_26
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isDarwin [ lld ];
 
   # some tests are generated, some take a long time, some need to be skipped
   doCheck = false;

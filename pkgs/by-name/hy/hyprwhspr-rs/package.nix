@@ -1,6 +1,7 @@
 {
   lib,
   fetchFromGitHub,
+  rustCrates,
   rustPlatform,
   oniguruma,
   openssl,
@@ -29,6 +30,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
   cargoHash = "sha256-9S3meDp1C+2qAN51sO6d5cRgdj1XiFD0GdHdYlhx5/4=";
 
   nativeBuildInputs = [
+    rustCrates.openssl_0_10
+    rustCrates.quinn-proto_0_11
+    rustCrates.rustls_0_23
+    rustCrates.webpki-root-certs_1
+    rustCrates.webpki-roots_1
     pkg-config
     makeWrapper
   ];

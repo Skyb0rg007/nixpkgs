@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  rustCrates,
   rustPlatform,
   fetchFromGitHub,
   installShellFiles,
@@ -23,7 +24,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   cargoHash = "sha256-eSMaIVB/6HOKdE/dCUfIYZqKZeY3qDrPKsJNS/i943M=";
 
+  allowOutdatedCrates = [ "ring@0.16" ];
+
   nativeBuildInputs = [
+    rustCrates.rustls_0_23
+    rustCrates.webpki-roots_0_26
     installShellFiles
     pkg-config
     udevCheckHook

@@ -1,6 +1,7 @@
 {
   lib,
   fetchFromGitHub,
+  rustCrates,
   rustPlatform,
   nix-update-script,
   pkg-config,
@@ -34,7 +35,15 @@ rustPlatform.buildRustPackage (finalAttrs: {
     CARGO_FEATURE_DYNAMIC_LINKING = 1;
   };
 
+  allowOutdatedCrates = [
+    "h2@0.3"
+    "rustls-webpki@0.102"
+  ];
+
   nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.openssl_0_10
+    rustCrates.rustls_0_23
     pkg-config
   ];
 

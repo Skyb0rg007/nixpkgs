@@ -11,6 +11,7 @@
   perl,
   pkg-config,
   python3,
+  rustCrates,
   rustPlatform,
   sqlcipher,
   sqlite,
@@ -39,7 +40,14 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-9mUDfE9k26SLWoBEaC8bNoTvw3s2N1iv5EYt0r8wMbs=";
   };
 
+  allowOutdatedCrates = [ "rustls-webpki@0.102" ];
+
   nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.openssl_0_10
+    rustCrates.quinn-proto_0_11
+    rustCrates.rustls_0_23
+    rustCrates.webpki-roots_0_26
     cmake
     perl
     pkg-config

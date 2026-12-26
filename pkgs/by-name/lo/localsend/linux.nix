@@ -7,6 +7,7 @@
   fetchFromGitHub,
   flutter341,
   replaceVars,
+  rustCrates,
   rustPlatform,
   stdenvNoCC,
 
@@ -125,6 +126,12 @@ flutter341.buildFlutterApplication (finalAttrs: {
       cargoPatches = [ ./native-roots.patch ];
       cargoHash = "sha256-B2/4m+PdwgpgzeNMh1spH6TCr0y4TrkDWhrrOmI1CBk=";
       buildAndTestSubdir = "packages/localsend_isolates/rust";
+
+      nativeBuildInputs = [
+        rustCrates.h2_0_4
+        rustCrates.rustls_0_23
+        rustCrates.webpki-root-certs_1
+      ];
     };
     tests = { inherit (nixosTests) localsend; };
   };

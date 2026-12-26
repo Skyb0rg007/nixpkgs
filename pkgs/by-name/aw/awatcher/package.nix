@@ -1,5 +1,6 @@
 {
   lib,
+  rustCrates,
   rustPlatform,
   fetchFromGitHub,
   openssl,
@@ -18,7 +19,16 @@ rustPlatform.buildRustPackage (finalAttrs: {
     hash = "sha256-ZC2BfWoBa2qvLkROG30FTIVTbS64VO41haJLHtLzjT0=";
   };
 
-  nativeBuildInputs = [ pkg-config ];
+  allowOutdatedCrates = [
+    "h2@0.3"
+    "rustls@0.21"
+    "rustls-webpki@0.101"
+  ];
+
+  nativeBuildInputs = [
+    rustCrates.ring_0_17
+    pkg-config
+  ];
   buildInputs = [
     openssl
     libxkbcommon

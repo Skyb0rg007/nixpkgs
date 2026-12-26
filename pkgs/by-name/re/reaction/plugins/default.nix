@@ -1,5 +1,6 @@
 {
   lib,
+  rustCrates,
   rustPlatform,
   callPackage,
   reaction,
@@ -16,6 +17,7 @@
           version
           src
           patches
+          postPatch
           cargoDeps
           ;
         buildAndTestSubdir = "plugins/${name}";
@@ -32,6 +34,15 @@
         };
       }
       // extra
+      // {
+        nativeBuildInputs = [
+          rustCrates.h2_0_4
+          rustCrates.rustls_0_23
+          rustCrates.webpki-root-certs_1
+          rustCrates.webpki-roots_1
+        ]
+        ++ extra.nativeBuildInputs or [ ];
+      }
     );
 
   # capture all plugins except default.nix (this file)

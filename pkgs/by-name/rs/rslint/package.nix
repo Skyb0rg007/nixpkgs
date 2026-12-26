@@ -1,5 +1,6 @@
 {
   lib,
+  rustCrates,
   rustPlatform,
   fetchFromGitHub,
 }:
@@ -16,6 +17,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
   };
 
   cargoHash = "sha256-4DzQSnrUUNaeyNLKvnx4HKM4dAS10y5mu5S2NpzfFRQ=";
+
+  allowOutdatedCrates = [
+    "ring@0.16"
+    "rustls@0.19"
+    "webpki-roots@0.21"
+  ];
+
+  nativeBuildInputs = [ rustCrates.checkHook ];
 
   cargoBuildFlags = [
     "-p"

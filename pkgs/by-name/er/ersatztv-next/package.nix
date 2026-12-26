@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  rustCrates,
   rustPlatform,
   fetchFromGitHub,
   makeWrapper,
@@ -30,6 +31,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
   cargoHash = "sha256-YQ19V+KaD2bkB0ZJ4h2sre4jbeQUoDRcEvIrV7ZA8Ec=";
 
   nativeBuildInputs = [
+    rustCrates.quinn-proto_0_11
+    rustCrates.rustls_0_23
+    rustCrates.webpki-root-certs_1
     addDriverRunpath
     makeWrapper
   ];

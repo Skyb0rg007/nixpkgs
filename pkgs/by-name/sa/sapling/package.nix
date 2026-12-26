@@ -11,6 +11,7 @@
   pkg-config,
   openssl,
   zstd,
+  rustCrates,
   rustPlatform,
   rustc,
   fetchYarnDeps,
@@ -144,7 +145,17 @@ python312Packages.buildPythonApplication (finalAttrs: {
       --set LOCALE_ARCHIVE "${glibcLocales}/lib/locale/locale-archive"
   '';
 
+  allowOutdatedCrates = [
+    "h2@0.3"
+    "rustls@0.21"
+    "rustls-webpki@0.101"
+    "webpki-roots@0.25"
+  ];
+
   nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.openssl_0_10
+    rustCrates.ring_0_17
     curl
     pkg-config
     myCargoSetupHook

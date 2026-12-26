@@ -9,6 +9,7 @@
   pytest-cov-stub,
   pytest-mock,
   pytestCheckHook,
+  rustCrates,
   rustPlatform,
 }:
 
@@ -36,6 +37,9 @@ buildPythonPackage (finalAttrs: {
   ];
 
   nativeBuildInputs = [
+    rustCrates.quinn-proto_0_11
+    rustCrates.rustls_0_23
+    rustCrates.webpki-roots_1
     llvmPackages.clang
     llvmPackages.libclang.lib
     pkg-config

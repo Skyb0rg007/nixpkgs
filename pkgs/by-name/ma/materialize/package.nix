@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchzip,
+  rustCrates,
   rustPlatform,
   fetchFromGitHub,
   protobuf,
@@ -124,7 +125,11 @@ rustPlatform.buildRustPackage rec {
 
   cargoHash = "sha256-+OREisZ/vw3Oi5MNCYn7u06pZKtf+2trlGyn//uAGws=";
 
+  allowOutdatedCrates = [ "h2@0.3" ];
+
   nativeBuildInputs = [
+    rustCrates.openssl_0_10
+    rustCrates.ring_0_17
     cmake
     perl
     pkg-config

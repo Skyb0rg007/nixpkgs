@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitea,
+  rustCrates,
   rustPlatform,
   pkg-config,
   systemd,
@@ -37,6 +38,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
   cargoHash = "sha256-ebkf1LLI/3Dzq1hV6CQ/VFbdkX1zJt4KyKDS2oOYUmk=";
 
   nativeBuildInputs = [
+    rustCrates.openssl_0_10
+    rustCrates.rustls_0_23
+    rustCrates.webpki-root-certs_1
+    rustCrates.webpki-roots_1
     pkg-config
     copyDesktopItems
     autoPatchelfHook

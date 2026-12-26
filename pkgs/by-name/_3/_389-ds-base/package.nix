@@ -28,6 +28,7 @@
   pcre2,
   perl,
   python3,
+  rustCrates,
   rustPlatform,
   rustc,
   openssl,
@@ -67,6 +68,7 @@ stdenv.mkDerivation (finalAttrs: {
   };
 
   nativeBuildInputs = [
+    rustCrates.openssl_0_10
     autoconf
     automake
     libtool

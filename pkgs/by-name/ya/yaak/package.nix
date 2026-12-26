@@ -1,5 +1,6 @@
 {
   lib,
+  rustCrates,
   rustPlatform,
   cargo-tauri,
   npmHooks,
@@ -29,7 +30,7 @@
   lld,
   llvmPackages,
   wasm-pack,
-  wasm-bindgen-cli_0_2_121,
+  wasm-bindgen-cli_0_2_130,
   autoPatchelfHook,
   wrapGAppsHook3,
 }:
@@ -59,6 +60,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
   patches = [ ./package-lock.patch ];
 
   nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.openssl_0_10
+    rustCrates.rustls_0_23
+    rustCrates.webpki-root-certs_1
+    rustCrates.webpki-roots_1
     cargo-tauri.hook
     npmHooks.npmConfigHook
     pkg-config
@@ -69,7 +75,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     makeWrapper
     lld
     wasm-pack
-    wasm-bindgen-cli_0_2_121
+    wasm-bindgen-cli_0_2_130
     wrapGAppsHook3
   ]
   ++ lib.optionals stdenv.hostPlatform.isLinux [

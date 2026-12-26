@@ -1,5 +1,6 @@
 {
   fetchFromGitHub,
+  rustCrates,
   rustPlatform,
   lib,
   ipset,
@@ -18,7 +19,11 @@ rustPlatform.buildRustPackage {
 
   cargoHash = "sha256-1HrIjkv/CyHCiC3RzQ2M8kHl74eMsWNfypr8PsL6kA0=";
 
-  nativeBuildInputs = [ rustPlatform.bindgenHook ];
+  nativeBuildInputs = [
+    rustCrates.rustls_0_23
+    rustCrates.webpki-roots_0_26
+    rustPlatform.bindgenHook
+  ];
   buildInputs = [ ipset ];
 
   env = {

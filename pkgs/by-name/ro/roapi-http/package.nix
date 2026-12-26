@@ -2,6 +2,7 @@
   cmake,
   fetchFromGitHub,
   lib,
+  rustCrates,
   rustPlatform,
 }:
 rustPlatform.buildRustPackage (finalAttrs: {
@@ -19,7 +20,18 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   buildAndTestSubdir = "roapi-http";
 
-  nativeBuildInputs = [ cmake ];
+  allowOutdatedCrates = [
+    "h2@0.3"
+    "ring@0.16"
+    "rustls@0.19"
+    "rustls@0.20"
+    "webpki-roots@0.22"
+  ];
+
+  nativeBuildInputs = [
+    rustCrates.openssl_0_10
+    cmake
+  ];
 
   # snmalloc fails to compile on Darwin, and upstream doesn't use it for Linux
   buildNoDefaultFeatures = true;

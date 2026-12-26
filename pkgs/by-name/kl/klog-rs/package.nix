@@ -1,6 +1,7 @@
 {
   lib,
   fetchFromGitHub,
+  rustCrates,
   rustPlatform,
   stdenv,
 }:
@@ -19,6 +20,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
   };
 
   cargoHash = "sha256-sDjNJAOFW+0wRN9CCDZRj1q0juczugLibst7ys/mERc=";
+
+  nativeBuildInputs = [ rustCrates.rustls_0_23 ];
 
   checkFlags = map (t: "--skip=${t}") [
     # this integration test depends on a running kubernetes cluster

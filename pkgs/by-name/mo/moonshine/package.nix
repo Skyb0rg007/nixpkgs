@@ -16,6 +16,7 @@
   makeBinaryWrapper,
   nix-update-script,
   pkg-config,
+  rustCrates,
   rustPlatform,
   shaderc,
   sqlite,
@@ -120,6 +121,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
   ];
 
   nativeBuildInputs = [
+    rustCrates.quinn-proto_0_11
+    rustCrates.rustls_0_23
     cmake
     makeBinaryWrapper
     pkg-config

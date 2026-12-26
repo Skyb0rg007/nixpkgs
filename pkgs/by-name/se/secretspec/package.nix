@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  rustCrates,
   rustPlatform,
   fetchCrate,
   fetchpatch2,
@@ -39,7 +40,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
   '';
 
   # Windows builds AWS-LC from the crate's bundled source.
-  nativeBuildInputs = if stdenv.hostPlatform.isWindows then [ nasm ] else [ pkg-config ];
+  nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.quinn-proto_0_11
+    rustCrates.rustls_0_23
+    rustCrates.webpki-root-certs_1
+  ]
+  ++ (if stdenv.hostPlatform.isWindows then [ nasm ] else [ pkg-config ]);
 
   buildInputs = lib.optionals (!stdenv.hostPlatform.isWindows) [ aws-lc ];
 

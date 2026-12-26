@@ -3,6 +3,7 @@
   fetchpatch,
   lib,
   stdenv,
+  rustCrates,
   rustPlatform,
   versionCheckHook,
   installShellFiles,
@@ -36,7 +37,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   cargoHash = "sha256-18RE2NsEj5hV14n95c/WDOG951pFWZFYqgX22OH8aSo=";
 
+  allowOutdatedCrates = [ "rustls-webpki@0.102" ];
+
   nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.quinn-proto_0_11
+    rustCrates.rustls_0_23
+    rustCrates.webpki-roots_0_26
     installShellFiles
     pkg-config
   ];

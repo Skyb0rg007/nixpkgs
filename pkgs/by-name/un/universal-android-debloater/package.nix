@@ -13,6 +13,7 @@
   makeWrapper,
   nix-update-script,
   pkg-config,
+  rustCrates,
   rustPlatform,
   wayland,
   writableTmpDirAsHomeHook,
@@ -56,6 +57,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
   ];
 
   nativeBuildInputs = [
+    rustCrates.rustls_0_23
+    rustCrates.webpki-roots_1
     makeWrapper
     pkg-config
   ];

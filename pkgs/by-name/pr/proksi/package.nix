@@ -1,5 +1,6 @@
 {
   lib,
+  rustCrates,
   rustPlatform,
   fetchFromGitHub,
   yq,
@@ -24,11 +25,19 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   postPatch = ''
     tomlq -ti 'del(.bench)' crates/proksi/Cargo.toml
+
+    # cargo update would choose the wrong version of hashbrown for this
+    substituteInPlace $cargoDepsCopy/*/pingora-lru-*/Cargo.toml \
+      --replace-fail $'[dependencies.hashbrown]\nversion = "0"' $'[dependencies.hashbrown]\nversion = "0.15"'
   '';
 
   cargoHash = "sha256-MYyPYZFmbQZszYViaGZdbUZWM739MN14J1ckyR8hXZc=";
 
   nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.openssl_0_10
+    rustCrates.rustls_0_23
+    rustCrates.webpki-roots_0_26
     pkg-config
     cmake # required for libz-ng-sys
     yq # for `tomlq`

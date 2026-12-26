@@ -11,6 +11,7 @@
   pytest-asyncio,
   pytestCheckHook,
   rustc,
+  rustCrates,
   rustPlatform,
 }:
 
@@ -40,7 +41,11 @@ buildPythonPackage (finalAttrs: {
     rustc
   ];
 
-  nativeBuildInputs = [ pyprojectVersionPatchHook ];
+  nativeBuildInputs = [
+    rustCrates.aws-lc-rs_1
+    rustCrates.ring_0_17
+    pyprojectVersionPatchHook
+  ];
 
   dependencies = [
     orjson

@@ -7,6 +7,7 @@
   aws-lc,
   zstd,
   sqlite,
+  rustCrates,
   rustPlatform,
   versionCheckHook,
   nix-update-script,
@@ -30,6 +31,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
       "sha256-X9qoiPIAWy55Cgpbm5oX666gd2anqhcMiO110cz+Ed4=";
 
   nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.quinn-proto_0_11
+    rustCrates.rustls_0_23
+    rustCrates.webpki-root-certs_1
     pkg-config
   ];
 

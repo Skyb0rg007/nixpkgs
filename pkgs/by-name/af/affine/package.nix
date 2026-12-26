@@ -4,6 +4,7 @@
   stdenvNoCC,
   fetchFromGitHub,
   replaceVars,
+  rustCrates,
   rustPlatform,
   electron,
   nodejs,
@@ -18,6 +19,9 @@
   jq,
   copyDesktopItems,
   makeWrapper,
+  pkg-config,
+  sqlite,
+  zstd,
   llvmPackages,
   apple-sdk_15,
   makeDesktopItem,
@@ -120,11 +124,19 @@ stdenv.mkDerivation (finalAttrs: {
     outputHash = "sha256-gje8iTCiy3N/zYRuf/CGUVfGw0RSVXTPu4SjnE9+OY8=";
   };
 
-  buildInputs = lib.optionals hostPlatform.isDarwin [
+  buildInputs = [
+    sqlite
+    zstd
+  ]
+  ++ lib.optionals hostPlatform.isDarwin [
     apple-sdk_15
   ];
 
   nativeBuildInputs = [
+    rustCrates.rustls_0_23
+    rustCrates.webpki-roots_0_26
+    rustPlatform.cargoSetupHook
+    pkg-config
     nodejs
     yarn-berry
     cargo
@@ -162,11 +174,6 @@ stdenv.mkDerivation (finalAttrs: {
   # FIXME: use `yarn config set cacheFolder $offlineCache/cache`
   configurePhase = ''
     runHook preConfigure
-
-    # cargo config
-    mkdir -p .cargo
-    cat $cargoDeps/.cargo/config.toml >> .cargo/config.toml
-    ln -s $cargoDeps @vendor@
 
     # yarn config
     yarn config set enableTelemetry false

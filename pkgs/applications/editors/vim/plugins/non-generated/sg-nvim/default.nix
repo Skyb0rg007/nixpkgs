@@ -4,6 +4,7 @@
   nix-update-script,
   openssl,
   pkg-config,
+  rustCrates,
   rustPlatform,
   vimPlugins,
   vimUtils,
@@ -23,7 +24,14 @@ let
 
     cargoHash = "sha256-yY/5w2ztmTKJAYDxBJND8itCOwRNi1negiFq3PyFaSM=";
 
-    nativeBuildInputs = [ pkg-config ];
+    allowOutdatedCrates = [
+      "h2@0.3"
+    ];
+
+    nativeBuildInputs = [
+      rustCrates.openssl_0_10
+      pkg-config
+    ];
 
     buildInputs = [ openssl ];
 

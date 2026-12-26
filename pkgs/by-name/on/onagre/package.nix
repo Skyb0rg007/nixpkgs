@@ -2,6 +2,7 @@
   lib,
   fetchFromGitHub,
   makeWrapper,
+  rustCrates,
   rustPlatform,
   cmake,
   pkgconf,
@@ -31,7 +32,15 @@ rustPlatform.buildRustPackage {
 
   cargoHash = "sha256-JsTBzkznFYiSOq41aptNa5akXTdkqJj3FwoHuvUlgpE=";
 
+  allowOutdatedCrates = [
+    "h2@0.3"
+    "rustls@0.21"
+    "rustls-webpki@0.101"
+    "webpki-roots@0.25"
+  ];
+
   nativeBuildInputs = [
+    rustCrates.ring_0_17
     makeWrapper
     cmake
     pkgconf

@@ -4,6 +4,7 @@
   makeBinaryWrapper,
   aws-lc,
   pkg-config,
+  rustCrates,
   rustPlatform,
   buildNpmPackage,
   ffmpeg-headless,
@@ -26,6 +27,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
   cargoHash = "sha256-AS8DZ1cV11nVRgFKqQieXf3m4Qh+6Hq+PxGS9Ggbv3M=";
 
   nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.quinn-proto_0_11
+    rustCrates.rustls_0_23
+    rustCrates.webpki-roots_1
     pkg-config
     makeBinaryWrapper
   ];

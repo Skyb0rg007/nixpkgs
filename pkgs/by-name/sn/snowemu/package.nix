@@ -14,6 +14,7 @@
   nix-update-script,
   pkg-config,
   python3,
+  rustCrates,
   rustPlatform,
   wayland,
   zstd,
@@ -34,6 +35,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   };
 
   nativeBuildInputs = [
+    rustCrates.rustls_0_23
     pkg-config
   ]
   ++ lib.optionals stdenv.hostPlatform.isDarwin [ desktopToDarwinBundle ];

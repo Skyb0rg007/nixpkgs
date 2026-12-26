@@ -3,6 +3,7 @@
   stdenv,
   buildPackages,
   fetchFromGitHub,
+  rustCrates,
   rustPlatform,
   installShellFiles,
   libiconv,
@@ -32,7 +33,13 @@ rustPlatform.buildRustPackage {
 
   env.OPENSSL_NO_VENDOR = true;
 
-  nativeBuildInputs = [ installShellFiles ] ++ lib.optional stdenv.hostPlatform.isLinux pkg-config;
+  nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.openssl_0_10
+    rustCrates.rustls_0_23
+    installShellFiles
+  ]
+  ++ lib.optional stdenv.hostPlatform.isLinux pkg-config;
 
   buildInputs =
     lib.optional stdenv.hostPlatform.isLinux openssl

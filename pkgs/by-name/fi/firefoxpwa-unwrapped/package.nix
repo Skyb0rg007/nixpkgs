@@ -5,6 +5,7 @@
   fetchFromGitHub,
   installShellFiles,
   makeWrapper,
+  rustCrates,
   rustPlatform,
 
   firefox-unwrapped,
@@ -39,6 +40,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
   '';
 
   nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.openssl_0_10
+    rustCrates.rustls_0_23
     installShellFiles
     makeWrapper
     pkg-config

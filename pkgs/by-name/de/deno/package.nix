@@ -3,6 +3,7 @@
   lib,
   callPackage,
   fetchFromGitHub,
+  rustCrates,
   rustPlatform,
   cmake,
   yq,
@@ -65,6 +66,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     ./patches/0004-tests-darwin-fixes.patch
   ];
   postPatch = ''
+    # Allow the version from rustCrates
+    substituteInPlace Cargo.toml \
+      --replace-fail 'rustls = { version = "=' 'rustls = { version = "'
+
     # Use patched nixpkgs libffi in order to fix https://github.com/libffi/libffi/pull/857
     tomlq -ti '.workspace.dependencies.libffi = { "version": .workspace.dependencies.libffi, "features": ["system"] }' Cargo.toml
   '';
@@ -77,6 +82,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
   ];
 
   nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.openssl_0_10
+    rustCrates.quinn-proto_0_11
+    rustCrates.rustls_0_23
+    rustCrates.webpki-root-certs_1
+    rustCrates.webpki-roots_0_26
     rustPlatform.bindgenHook
     # for tomlq to adjust Cargo.toml
     yq

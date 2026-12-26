@@ -10,6 +10,7 @@
   nodejs,
   openssl,
   pkg-config,
+  rustCrates,
   rustPlatform,
   stdenv,
   webkitgtk_4_1,
@@ -78,7 +79,17 @@ rustPlatform.buildRustPackage (finalAttrs: {
     ln -s "${finalAttrs.frontend}"/dist src-vue
   '';
 
+  allowOutdatedCrates = [
+    "rustls@0.22"
+    "rustls-webpki@0.102"
+  ];
+
   nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.openssl_0_10
+    rustCrates.quinn-proto_0_11
+    rustCrates.rustls_0_23
+    rustCrates.webpki-roots_0_26
     cargo-tauri.hook
     copyDesktopItems
     nodejs

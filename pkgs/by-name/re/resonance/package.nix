@@ -16,6 +16,7 @@
   pkg-config,
   python3,
   python3Packages,
+  rustCrates,
   rustPlatform,
   rustc,
   sqlite,
@@ -38,7 +39,15 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-g0gNgTw9zpC9sWAKy/jFNGVtPH/6a84v6r6pRuS0NpU=";
   };
 
+  allowOutdatedCrates = [
+    "h2@0.3"
+    "ring@0.16"
+    "rustls@0.19"
+    "webpki-roots@0.21"
+  ];
+
   nativeBuildInputs = [
+    rustCrates.openssl_0_10
     cargo
     desktop-file-utils
     meson

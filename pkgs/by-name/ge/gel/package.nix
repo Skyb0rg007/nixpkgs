@@ -3,6 +3,7 @@
   lib,
   patchelf,
   fetchFromGitHub,
+  rustCrates,
   rustPlatform,
   makeBinaryWrapper,
   pkg-config,
@@ -30,7 +31,18 @@ rustPlatform.buildRustPackage (finalAttrs: {
     hash = "sha256-VRZjI8C0u+6MkQgzt0PApeUtrGR5UqvnLZxityMGnDo=";
   };
 
+  allowOutdatedCrates = [
+    "h2@0.3"
+    "rustls@0.22"
+    "rustls-webpki@0.102"
+  ];
+
   nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.quinn-proto_0_11
+    rustCrates.rustls_0_23
+    rustCrates.webpki-root-certs_0_26
+    rustCrates.webpki-roots_1
     makeBinaryWrapper
     pkg-config
   ];

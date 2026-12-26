@@ -1,5 +1,6 @@
 {
   stdenv,
+  rustCrates,
   rustPlatform,
   fetchFromGitHub,
   lib,
@@ -19,6 +20,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
   };
 
   cargoHash = "sha256-PVjeCKGHiHo+OtjIxMZBBJ19Z3807R34Oyu/HYZO90U=";
+
+  allowOutdatedCrates = [
+    "ring@0.16"
+    "rustls@0.20"
+  ];
+
+  nativeBuildInputs = [ rustCrates.checkHook ];
 
   postPatch = ''
     # drop hardcoded linker names, fixing static build

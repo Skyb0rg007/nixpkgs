@@ -3,6 +3,7 @@
   stdenv,
   fetchurl,
   fetchFromGitHub,
+  rustCrates,
   rustPlatform,
 
   pkg-config,
@@ -45,7 +46,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     hash = "sha256-aHkPtfkwe9/ulRb9ZjRd/7/r4xQSTZXF4I4Yb2rLeLY=";
   };
 
+  allowOutdatedCrates = [ "h2@0.3" ];
+
   nativeBuildInputs = [
+    rustCrates.openssl_0_10
     pkg-config
     makeBinaryWrapper
     librsvg

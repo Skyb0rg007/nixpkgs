@@ -1,5 +1,6 @@
 {
   lib,
+  rustCrates,
   rustPlatform,
   pkg-config,
   makeWrapper,
@@ -49,6 +50,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
   __structuredAttrs = true;
 
   nativeBuildInputs = [
+    rustCrates.rustls_0_23
+    rustCrates.webpki-roots_0_26
     pkg-config
     makeWrapper
     copyDesktopItems

@@ -5,6 +5,7 @@
   django-vpg,
   fetchFromGitLab,
   pkg-config,
+  rustCrates,
   rustPlatform,
   zstd,
 }:
@@ -27,6 +28,7 @@ buildPythonPackage (finalAttrs: {
   };
 
   nativeBuildInputs = [
+    rustCrates.rustls_0_23
     pkg-config
     rustPlatform.cargoSetupHook
     rustPlatform.maturinBuildHook

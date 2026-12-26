@@ -1,6 +1,7 @@
 {
   lib,
   fetchFromGitHub,
+  rustCrates,
   rustPlatform,
 
   ffmpeg,
@@ -24,7 +25,16 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   cargoHash = "sha256-S+/Oh1Cwulw8FyakF+d2E51AioFuQBGMAOG3y27YM2Q=";
 
-  nativeBuildInputs = [ makeWrapper ];
+  allowOutdatedCrates = [
+    "h2@0.3"
+    "rustls@0.21"
+    "rustls-webpki@0.101"
+  ];
+
+  nativeBuildInputs = [
+    rustCrates.ring_0_17
+    makeWrapper
+  ];
 
   buildInputs = [ sqlite ];
 

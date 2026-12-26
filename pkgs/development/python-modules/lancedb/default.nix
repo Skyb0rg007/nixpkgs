@@ -3,6 +3,7 @@
   stdenv,
   buildPythonPackage,
   fetchFromGitHub,
+  rustCrates,
   rustPlatform,
   pythonAtLeast,
   pkgs,
@@ -68,6 +69,11 @@ buildPythonPackage (finalAttrs: {
   # dependencies), so they are never codegen'd and runtime dispatch falls back to the equivalent
   # AVX2 / scalar kernels.
   postPatch = ''
+    # Upstream requires an exact version, but use the one from rustCrates
+    substituteInPlace nodejs/Cargo.toml \
+      --replace-fail 'aws-lc-sys = "=0.45.0"' 'aws-lc-sys = "*"' \
+      --replace-fail 'aws-lc-rs = "=' 'aws-lc-rs = "'
+
     lanceDistance=("$cargoDepsCopy"/source-registry-0/lance-linalg-*/src/distance)
 
     substituteInPlace "$lanceDistance/dot_u8.rs" \
@@ -95,6 +101,11 @@ buildPythonPackage (finalAttrs: {
   build-system = [ rustPlatform.maturinBuildHook ];
 
   nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.quinn-proto_0_11
+    rustCrates.rustls_0_23
+    rustCrates.webpki-root-certs_1
+    rustCrates.webpki-roots_0_26
     pkg-config
     protobuf
     rustPlatform.cargoSetupHook

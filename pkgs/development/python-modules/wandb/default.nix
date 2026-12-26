@@ -11,6 +11,7 @@
   versionCheckHook,
 
   ## wandb-symon
+  rustCrates,
   rustPlatform,
 
   ## parquet-rust-wrapper
@@ -109,6 +110,12 @@ let
 
     cargoHash = "sha256-3XSGt4RBT1aL6GWfy1OuemeZUcy8I6EWfXgmywRSYBQ=";
 
+    nativeBuildInputs = [
+      rustCrates.h2_0_4
+      rustCrates.rustls_0_23
+      rustCrates.webpki-root-certs_1
+    ];
+
     # tests/listener.rs falls back to a TCP listener on loopback
     __darwinAllowLocalNetworking = true;
 
@@ -140,6 +147,12 @@ let
     sourceRoot = "${src.name}/parquet-rust-wrapper";
 
     cargoHash = "sha256-YlX5uxairWgJx1mNcJK/WKE57Qj5ypFEsUYfsINJw/k=";
+
+    nativeBuildInputs = [
+      rustCrates.quinn-proto_0_11
+      rustCrates.rustls_0_23
+      rustCrates.webpki-root-certs_1
+    ];
 
     nativeCheckInputs = [
       # The `httpfile` tests serve a local HTTP server, but reqwest's rustls backend refuses to

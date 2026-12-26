@@ -2,6 +2,7 @@
   stdenv,
   fetchFromGitHub,
   lib,
+  rustCrates,
   rustPlatform,
   rustfmt,
   protobuf,
@@ -37,7 +38,10 @@ in
 
     env.PROTOC = "${protobuf}/bin/protoc";
 
+    allowOutdatedCrates = [ "h2@0.3" ];
+
     nativeBuildInputs = [
+      rustCrates.checkHook
       rustfmt
       rustPlatform.bindgenHook
     ];
@@ -56,7 +60,10 @@ in
 
     env.PROTOC = "${protobuf}/bin/protoc";
 
+    allowOutdatedCrates = [ "h2@0.3" ];
+
     nativeBuildInputs = [
+      rustCrates.checkHook
       rustfmt
       rustPlatform.bindgenHook
     ];

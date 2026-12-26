@@ -1,5 +1,6 @@
 {
   stdenv,
+  rustCrates,
   rustPlatform,
   lib,
   fetchFromGitHub,
@@ -33,6 +34,8 @@ rustPlatform.buildRustPackage {
   };
 
   nativeBuildInputs = [
+    rustCrates.rustls_0_23
+    rustCrates.webpki-roots_0_26
     rustPlatform.bindgenHook
     cmake
     makeWrapper

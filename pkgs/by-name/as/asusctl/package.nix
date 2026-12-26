@@ -1,5 +1,6 @@
 {
   lib,
+  rustCrates,
   rustPlatform,
   fetchFromGitHub,
   systemdLibs,
@@ -60,6 +61,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   '';
 
   nativeBuildInputs = [
+    rustCrates.h2_0_4
     pkg-config
     rustPlatform.bindgenHook
     udevCheckHook

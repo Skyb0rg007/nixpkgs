@@ -1,5 +1,6 @@
 {
   lib,
+  rustCrates,
   rustPlatform,
   stdenv,
   fetchFromGitHub,
@@ -86,6 +87,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
   buildAndTestSubdir = "apps/gpclient";
 
   nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.openssl_0_10
+    rustCrates.rustls_0_23
+    rustCrates.webpki-root-certs_1
     makeBinaryWrapper
     perl
     pkg-config

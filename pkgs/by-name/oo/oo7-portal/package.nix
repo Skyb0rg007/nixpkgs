@@ -4,6 +4,7 @@
   ninja,
   oo7,
   pkg-config,
+  rustCrates,
   rustPlatform,
   rustc,
   stdenv,
@@ -17,6 +18,7 @@ stdenv.mkDerivation (finalAttrs: {
   cargoRoot = "../";
 
   nativeBuildInputs = [
+    rustCrates.openssl_0_10
     pkg-config
     meson
     ninja

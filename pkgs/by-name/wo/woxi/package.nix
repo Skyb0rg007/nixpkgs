@@ -1,5 +1,6 @@
 {
   lib,
+  rustCrates,
   rustPlatform,
   fetchCrate,
   nix-update-script,
@@ -17,6 +18,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
   };
 
   cargoHash = "sha256-xgMwbqYTmzUTV1NUxgCiyuvoCgwm7l/u89ym1fRRveg=";
+
+  nativeBuildInputs = [ rustCrates.ring_0_17 ];
 
   # The test suite compares Woxi's output against the proprietary
   # `wolframscript` engine, which is unavailable in the sandbox.

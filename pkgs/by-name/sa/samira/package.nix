@@ -10,6 +10,7 @@
   npmHooks,
   openssl,
   pkg-config,
+  rustCrates,
   rustPlatform,
   sqlite,
   webkitgtk_4_1,
@@ -37,6 +38,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
   cargoHash = "sha256-XSso9/eZPqv+k+0TBL9bRXWqi9PC5LPhga2zMmVDuUE=";
 
   nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.openssl_0_10
+    rustCrates.rustls_0_23
     cargo-tauri.hook
     nodejs
     npmHooks.npmConfigHook

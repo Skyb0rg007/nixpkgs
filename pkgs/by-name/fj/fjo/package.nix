@@ -1,6 +1,7 @@
 {
   lib,
   fetchFromCodeberg,
+  rustCrates,
   rustPlatform,
   openssl,
   pkg-config,
@@ -20,7 +21,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
   cargoHash = "sha256-iF2hIeRnyYYyyg45c1E3NIR9m7oonY18JlGvFSXy/Lc=";
 
   buildInputs = [ openssl ];
-  nativeBuildInputs = [ pkg-config ];
+  allowOutdatedCrates = [ "h2@0.3" ];
+
+  nativeBuildInputs = [
+    rustCrates.openssl_0_10
+    pkg-config
+  ];
 
   meta = {
     description = "CLI Tool for Codeberg similar to gh and glab";

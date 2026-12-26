@@ -7,6 +7,7 @@
   linkFarm,
   python3,
   python3Packages,
+  rustCrates,
   rustPlatform,
   rustc,
   stdenv,
@@ -147,7 +148,13 @@ python3Packages.buildPythonApplication (finalAttrs: {
   ];
   inherit dependencies;
 
-  nativeBuildInputs = [ pkg-config ];
+  nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.quinn-proto_0_11
+    rustCrates.rustls_0_23
+    rustCrates.webpki-roots_1
+    pkg-config
+  ];
   buildInputs = [
     oniguruma
     sqlite

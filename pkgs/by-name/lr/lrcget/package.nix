@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  rustCrates,
   rustPlatform,
 
   fetchFromGitHub,
@@ -119,6 +120,10 @@ rustPlatform.buildRustPackage rec {
     '';
 
   nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.openssl_0_10
+    rustCrates.rustls_0_23
+    rustCrates.webpki-roots_1
     cargo-tauri.hook
     nodejs
     npmHooks.npmConfigHook

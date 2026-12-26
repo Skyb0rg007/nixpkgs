@@ -1,5 +1,6 @@
 {
   lib,
+  rustCrates,
   rustPlatform,
   fetchFromGitHub,
   fetchurl,
@@ -68,6 +69,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
   inherit (sources) cargoHash;
 
   nativeBuildInputs = [
+    rustCrates.rustls_0_23
+    rustCrates.webpki-root-certs_1
     bun
     cargo-tauri.hook
     cmake

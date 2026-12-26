@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  rustCrates,
   rustPlatform,
   fetchFromGitHub,
   fetchNpmDeps,
@@ -112,7 +113,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     zstd
   ];
 
+  allowOutdatedCrates = [ "h2@0.3" ];
+
   nativeBuildInputs = [
+    rustCrates.checkHook
     binaryen
     gzip
     nodejs

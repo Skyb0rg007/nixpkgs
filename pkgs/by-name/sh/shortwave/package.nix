@@ -17,6 +17,7 @@
   ninja,
   openssl,
   pkg-config,
+  rustCrates,
   rustPlatform,
   rustc,
   sqlite,
@@ -47,6 +48,9 @@ stdenv.mkDerivation rec {
   };
 
   nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.openssl_0_10
+    rustCrates.rustls_0_23
     desktop-file-utils
     gettext
     gitMinimal

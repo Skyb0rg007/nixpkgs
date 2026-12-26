@@ -2,6 +2,7 @@
   lib,
   aws-lc,
   cacert,
+  rustCrates,
   rustPlatform,
   fetchFromGitHub,
   installShellFiles,
@@ -24,6 +25,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
   cargoHash = "sha256-k0OA0W2KseQt6rztE9Sbx8XImNuVcjGgTUFOaKZ9l98=";
 
   nativeBuildInputs = [
+    rustCrates.quinn-proto_0_11
+    rustCrates.rustls_0_23
+    rustCrates.webpki-root-certs_1
+    rustCrates.webpki-roots_1
     installShellFiles
     pkg-config
     versionCheckHook

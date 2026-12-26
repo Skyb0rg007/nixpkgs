@@ -1,6 +1,7 @@
 {
   lib,
   fetchFromGitHub,
+  rustCrates,
   rustPlatform,
   writeShellScriptBin,
 
@@ -32,6 +33,13 @@ rustPlatform.buildRustPackage rec {
 
   # Taker from https://github.com/golemcloud/golem/blob/v1.0.26/Makefile.toml#L399
   postPatch = ''
+    # Upstream requires exact versions, but use the ones from rustCrates
+    substituteInPlace $cargoDepsCopy/*/ignite-v2-client-*/Cargo.toml \
+      --replace-fail '"=0.23.37"' '"0.23.37"'
+    substituteInPlace Cargo.toml \
+      --replace-fail 'openssl = "=' 'openssl = "' \
+      --replace-fail 'openssl-sys = "=' 'openssl-sys = "'
+
     grep -rl --include 'Cargo.toml' '0\.0\.0' | xargs sed -i "s/0\.0\.0/${version}/g"
   '';
 
@@ -45,7 +53,19 @@ rustPlatform.buildRustPackage rec {
     exec /bin/git "$@"
   '';
 
+  allowOutdatedCrates = [
+    "h2@0.3"
+    "rustls@0.21"
+    "rustls-webpki@0.101"
+  ];
+
   nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.openssl_0_10
+    rustCrates.quinn-proto_0_11
+    rustCrates.rustls_0_23
+    rustCrates.webpki-root-certs_1
+    rustCrates.webpki-roots_0_26
     pkg-config
     protobuf
     rustPlatform.bindgenHook

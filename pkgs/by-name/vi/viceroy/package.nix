@@ -1,6 +1,7 @@
 {
   lib,
   rustc,
+  rustCrates,
   rustPlatform,
   fetchFromGitHub,
   symlinkJoin,
@@ -43,6 +44,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
   env.ZSTD_SYS_USE_PKG_CONFIG = true;
 
   nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.rustls_0_23
     pkg-config
     rustc.llvmPackages.lld
   ];

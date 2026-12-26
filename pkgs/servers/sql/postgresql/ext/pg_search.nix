@@ -1,6 +1,7 @@
 {
   buildPgrxExtension,
   cargo-pgrx_0_19_0,
+  rustCrates,
   fetchFromGitHub,
   fetchurl,
   lib,
@@ -86,6 +87,11 @@ buildPgrxExtension (finalAttrs: {
   ];
 
   nativeBuildInputs = [
+    rustCrates.openssl_0_10
+    rustCrates.quinn-proto_0_11
+    rustCrates.rustls_0_23
+    rustCrates.webpki-root-certs_1
+    rustCrates.webpki-roots_1
     pkg-config
   ];
 

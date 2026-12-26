@@ -4,6 +4,7 @@
   fetchFromGitHub,
   flutter347,
   corrosion,
+  rustCrates,
   rustPlatform,
   cargo,
   rustc,
@@ -51,6 +52,10 @@ let
     cargoHash = "sha256-IpIA9w+NkM9fyL/a6p1thBpwtNnPElV4YlkndbkxZ+A=";
 
     nativeBuildInputs = [
+      rustCrates.quinn-proto_0_11
+      rustCrates.rustls_0_23
+      rustCrates.webpki-root-certs_1
+      rustCrates.webpki-roots_0_26
       pkg-config
       cmake
     ];
@@ -132,6 +137,10 @@ flutter347.buildFlutterApplication {
   '';
 
   nativeBuildInputs = [
+    rustCrates.quinn-proto_0_11
+    rustCrates.rustls_0_23
+    rustCrates.webpki-root-certs_1
+    rustCrates.webpki-roots_0_26
     corrosion
     rustPlatform.cargoSetupHook
     cargo

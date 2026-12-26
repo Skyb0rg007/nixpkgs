@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  rustCrates,
   rustPlatform,
   versionCheckHook,
   fetchFromGitHub,
@@ -77,7 +78,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
       --replace-fail 'app.set_startup_update_check(true);' 'app.set_startup_update_check(false);'
   '';
 
+  allowOutdatedCrates = [ "rustls-webpki@0.102" ];
+
   nativeBuildInputs = [
+    rustCrates.rustls_0_23
+    rustCrates.webpki-root-certs_1
     pkg-config
   ]
   ++ lib.optionals stdenv.hostPlatform.isDarwin [ desktopToDarwinBundle ];

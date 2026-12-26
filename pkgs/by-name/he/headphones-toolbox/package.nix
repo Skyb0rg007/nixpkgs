@@ -6,6 +6,7 @@
   nix-update-script,
   nodejs,
   pkg-config,
+  rustCrates,
   rustPlatform,
   webkitgtk_4_1,
   wrapGAppsHook3,
@@ -34,6 +35,9 @@ rustPlatform.buildRustPackage rec {
   buildAndTestSubdir = cargoRoot;
 
   nativeBuildInputs = [
+    rustCrates.quinn-proto_0_11
+    rustCrates.rustls_0_23
+    rustCrates.webpki-roots_0_26
     cargo-tauri.hook
     nodejs
     pkg-config

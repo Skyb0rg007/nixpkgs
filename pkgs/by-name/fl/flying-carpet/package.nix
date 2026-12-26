@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  rustCrates,
   rustPlatform,
   fetchNpmDeps,
   cargo-tauri,
@@ -31,6 +32,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   cargoHash = "sha256-eZj/5iB6aCrn40Ogt2vMuXB8C6zI85p3K8AEiSSnIJA=";
 
   nativeBuildInputs = [
+    rustCrates.ring_0_17
     cargo-tauri.hook
     nodejs
     pkg-config

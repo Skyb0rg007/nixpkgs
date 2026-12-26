@@ -17,6 +17,7 @@
   pkg-config,
   python3,
   runCommand,
+  rustCrates,
   rustPlatform,
   sqlite,
   vulkan-loader,
@@ -66,6 +67,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
   cargoHash = "sha256-OGJWS4itQIS4zVte7He4LavcveDu1Iig6XMtNUkoN2w=";
 
   nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.openssl_0_10
+    rustCrates.rustls_0_23
     installShellFiles
     ncurses # tic for terminfo
     pkg-config

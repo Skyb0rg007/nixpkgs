@@ -1,5 +1,6 @@
 {
   lib,
+  rustCrates,
   rustPlatform,
   fetchFromGitHub,
   sqlite,
@@ -18,6 +19,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
   };
 
   cargoHash = "sha256-925R5pG514JiA7iUegFkxrDpA3o7T/Ct4Igqqcdo3rw=";
+
+  allowOutdatedCrates = [
+    "ring@0.16"
+    "rustls@0.18"
+    "webpki-roots@0.19"
+  ];
+
+  nativeBuildInputs = [ rustCrates.checkHook ];
 
   buildInputs = [
     sqlite

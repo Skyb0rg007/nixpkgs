@@ -8,6 +8,7 @@
   cmake,
   ninja,
   pkg-config,
+  rustCrates,
   rustPlatform,
   autoPatchelfHook,
   installShellFiles,
@@ -120,6 +121,7 @@ stdenv.mkDerivation (finalAttrs: {
   };
 
   nativeBuildInputs = [
+    rustCrates.rustls_0_23
     bun
     cargo
     cmake

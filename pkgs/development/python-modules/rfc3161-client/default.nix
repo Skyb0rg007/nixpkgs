@@ -6,6 +6,7 @@
   cryptography,
   openssl,
   pkg-config,
+  rustCrates,
   rustPlatform,
   pretend,
   pytestCheckHook,
@@ -29,6 +30,7 @@ buildPythonPackage (finalAttrs: {
   };
 
   nativeBuildInputs = [
+    rustCrates.openssl_0_10
     pkg-config
     rustPlatform.cargoSetupHook
     rustPlatform.maturinBuildHook

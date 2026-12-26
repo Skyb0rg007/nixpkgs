@@ -2,6 +2,7 @@
   stdenv,
   lib,
   fetchFromGitHub,
+  rustCrates,
   rustPlatform,
   pkg-config,
   openssl,
@@ -30,6 +31,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   cargoHash = "sha256-MAa268ey/fufKLzrjW8rJmS6GF4hy5NJVsu3pRAKcac=";
 
   nativeBuildInputs = [
+    rustCrates.openssl_0_10
     pkg-config
   ]
   # curl-sys wants to run curl-config on darwin

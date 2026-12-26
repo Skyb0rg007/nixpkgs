@@ -3,6 +3,7 @@
   stdenv,
   callPackage,
   runCommand,
+  rustCrates,
   rustPlatform,
   fetchFromGitHub,
   cmake,
@@ -53,7 +54,18 @@ rustPlatform.buildRustPackage (finalAttrs: {
   # setting this to anything disables trying to download onnxruntime
   env.ORT_LIB_LOCATION = "dummy";
 
+  allowOutdatedCrates = [
+    "h2@0.3"
+    "ring@0.16"
+    "rustls@0.21"
+    "rustls-webpki@0.101"
+    "webpki-roots@0.25"
+  ];
+
   nativeBuildInputs = [
+    rustCrates.openssl_0_10
+    rustCrates.ring_0_17
+    rustCrates.webpki-root-certs_0_26
     cmake
     pkg-config
   ];

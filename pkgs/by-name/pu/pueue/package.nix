@@ -4,6 +4,7 @@
   fetchFromGitHub,
   installShellFiles,
   libiconv,
+  rustCrates,
   rustPlatform,
 }:
 
@@ -23,6 +24,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   cargoHash = "sha256-aKDz1PiIh3w+q70ukVKMkcbygM3cM6hVExwhSlf5lOw=";
 
   nativeBuildInputs = [
+    rustCrates.rustls_0_23
     installShellFiles
   ]
   ++ lib.optionals stdenv.hostPlatform.isDarwin [

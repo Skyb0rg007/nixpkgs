@@ -5,6 +5,7 @@
   pkg-config,
   sqlite,
   fetchFromGitHub,
+  rustCrates,
   rustPlatform,
   versionCheckHook,
   nix-update-script,
@@ -23,7 +24,23 @@ rustPlatform.buildRustPackage (finalAttrs: {
     hash = "sha256-KeYSZB3/eVKOVGYA92QwVweLPvamcizcSBtj08HtcCU=";
   };
 
+  postPatch = ''
+    # Upstream requires an exact version, but use the one from rustCrates
+    substituteInPlace Cargo.toml \
+      --replace-fail 'webpki-roots = "=' 'webpki-roots = "'
+  '';
+
+  allowOutdatedCrates = [
+    "h2@0.3"
+    "rustls@0.21"
+    "rustls-webpki@0.101"
+  ];
+
   nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.quinn-proto_0_11
+    rustCrates.rustls_0_23
+    rustCrates.webpki-roots_0_26
     pkg-config
     rustPlatform.bindgenHook
   ];

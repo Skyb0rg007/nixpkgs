@@ -5,6 +5,7 @@
   aws-lc,
   libseccomp,
   pkg-config,
+  rustCrates,
   rustPlatform,
   versionCheckHook,
 }:
@@ -34,6 +35,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   '';
 
   nativeBuildInputs = [
+    rustCrates.aws-lc-rs_1
     pkg-config
     rustPlatform.bindgenHook # for userfaultfd-sys
   ];

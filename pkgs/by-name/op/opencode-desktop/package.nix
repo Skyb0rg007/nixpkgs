@@ -36,6 +36,7 @@
   pango,
   patchelf,
   pkg-config,
+  rustCrates,
   rustPlatform,
   sqlite,
   stdenv,
@@ -179,6 +180,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
   dontUseZigInstall = true;
 
   nativeBuildInputs = [
+    rustCrates.rustls_0_23
+    rustCrates.webpki-roots_1
     pkg-config
     makeBinaryWrapper
     zig_0_17

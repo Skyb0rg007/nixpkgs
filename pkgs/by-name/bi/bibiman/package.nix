@@ -2,6 +2,7 @@
   fetchFromCodeberg,
   lib,
   nix-update-script,
+  rustCrates,
   rustPlatform,
   stdenv,
   versionCheckHook,
@@ -19,6 +20,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
   };
 
   cargoHash = "sha256-AvbJmo9S0rKZPDzbTsUxEpB7eQPTpl/ShYEu/ANA94I=";
+
+  nativeBuildInputs = [
+    rustCrates.rustls_0_23
+    rustCrates.webpki-roots_1
+  ];
 
   nativeInstallCheckInputs = lib.optionals (
     # Error: Operation not permitted (os error 1)

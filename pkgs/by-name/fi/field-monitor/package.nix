@@ -5,6 +5,7 @@
   cargo,
   meson,
   ninja,
+  rustCrates,
   rustPlatform,
   rustc,
   pkg-config,
@@ -54,6 +55,11 @@ stdenv.mkDerivation (finalAttrs: {
   mesonBuildType = "release";
 
   nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.openssl_0_10
+    rustCrates.quinn-proto_0_11
+    rustCrates.rustls_0_23
+    rustCrates.webpki-root-certs_1
     appstream
     appstream-glib
     blueprint-compiler

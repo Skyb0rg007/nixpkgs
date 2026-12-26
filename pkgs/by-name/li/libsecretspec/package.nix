@@ -2,6 +2,7 @@
   lib,
   stdenv,
   buildPackages,
+  rustCrates,
   rustPlatform,
   fetchFromGitHub,
   cargo-c,
@@ -25,7 +26,20 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   cargoHash = "sha256-48k3UKeT8qjRRLrf5yqmxULIynD6FgXiW063VEoTqmU=";
 
-  nativeBuildInputs = [ cargo-c ];
+  allowOutdatedCrates = [
+    "h2@0.3"
+    "rustls@0.21"
+    "rustls-webpki@0.101"
+  ];
+
+  nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.openssl_0_10
+    rustCrates.quinn-proto_0_11
+    rustCrates.rustls_0_23
+    rustCrates.webpki-root-certs_1
+    cargo-c
+  ];
 
   # Keep the static archive intact while removing non-exported symbols from the shared library.
   stripDebugFlags = if stdenv.hostPlatform.isDarwin then [ "-x" ] else [ "--strip-unneeded" ];

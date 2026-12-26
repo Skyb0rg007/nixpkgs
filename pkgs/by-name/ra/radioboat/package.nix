@@ -6,6 +6,7 @@
   makeWrapper,
   mpv,
   nix-update-script,
+  rustCrates,
   rustPlatform,
   versionCheckHook,
 }:
@@ -26,6 +27,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
   cargoHash = "sha256-YvifggF8XZTzFBUs6u5IzdtPsxehjSNlwIT3Gb6wjW4=";
 
   nativeBuildInputs = [
+    rustCrates.quinn-proto_0_11
+    rustCrates.rustls_0_23
+    rustCrates.webpki-roots_1
     makeWrapper
     installShellFiles
   ];

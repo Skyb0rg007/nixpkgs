@@ -7,6 +7,7 @@
   pkg-config,
   python3Packages,
   rustc,
+  rustCrates,
   rustPlatform,
   versionCheckHook,
 }:
@@ -27,6 +28,15 @@ python3Packages.buildPythonApplication (finalAttrs: {
     inherit (finalAttrs) pname version src;
     hash = "sha256-Y3fxKYpGJCX4VECe0mmP2lDZc4efd9tNXY8YLeQXXRk=";
   };
+
+  allowOutdatedCrates = [
+    "h2@0.3"
+    "rustls@0.21"
+    "rustls-webpki@0.101"
+    "webpki-roots@0.25"
+  ];
+
+  nativeBuildInputs = [ rustCrates.ring_0_17 ];
 
   build-system = [
     cargo

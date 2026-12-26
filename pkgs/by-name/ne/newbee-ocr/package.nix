@@ -8,6 +8,7 @@
   nix-update-script,
   openssl,
   pkg-config,
+  rustCrates,
   rustPlatform,
   versionCheckHook,
 }:
@@ -47,6 +48,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
   buildFeatures = [ "ocr-rs/build-mnn-from-source" ];
 
   nativeBuildInputs = [
+    rustCrates.openssl_0_10
+    rustCrates.rustls_0_23
+    rustCrates.webpki-roots_0_26
     cmake
     pkg-config
     rustPlatform.bindgenHook

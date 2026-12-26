@@ -1,5 +1,6 @@
 {
   lib,
+  rustCrates,
   rustPlatform,
   fetchFromGitHub,
   nix-update-script,
@@ -20,6 +21,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
   };
 
   cargoHash = "sha256-DnAgrjnLa4yQfGWJE5KDmElJzD3iQwhQgd08liZjBEQ=";
+
+  allowOutdatedCrates = [ "rustls-webpki@0.102" ];
+
+  nativeBuildInputs = [ rustCrates.rustls_0_23 ];
 
   nativeInstallCheckInputs = [ versionCheckHook ];
 

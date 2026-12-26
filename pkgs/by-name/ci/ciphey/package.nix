@@ -6,6 +6,7 @@
   oniguruma,
   openssl,
   pkg-config,
+  rustCrates,
   rustPlatform,
   sqlite,
   writableTmpDirAsHomeHook,
@@ -34,7 +35,16 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   cargoHash = "sha256-Kn2lHsw4SGV8kE6AxjryL+To9OMq5loUE7GCndVbyWI=";
 
-  nativeBuildInputs = [ pkg-config ];
+  allowOutdatedCrates = [ "h2@0.3" ];
+
+  nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.openssl_0_10
+    rustCrates.quinn-proto_0_11
+    rustCrates.rustls_0_23
+    rustCrates.webpki-roots_0_26
+    pkg-config
+  ];
 
   buildInputs = [
     oniguruma

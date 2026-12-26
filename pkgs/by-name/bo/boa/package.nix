@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  rustCrates,
   rustPlatform,
   fetchFromGitHub,
   cmake,
@@ -35,7 +36,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
     "boa_cli"
   ];
 
-  nativeBuildInputs = [ pkg-config ] ++ lib.optionals stdenv.hostPlatform.isDarwin [ cmake ];
+  nativeBuildInputs = [
+    rustCrates.rustls_0_23
+    rustCrates.webpki-root-certs_1
+    rustCrates.webpki-roots_1
+    pkg-config
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isDarwin [ cmake ];
 
   buildInputs = [
     bzip2

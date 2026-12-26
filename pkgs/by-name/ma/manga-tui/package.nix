@@ -1,5 +1,6 @@
 {
   lib,
+  rustCrates,
   rustPlatform,
   fetchFromGitHub,
   pkg-config,
@@ -27,7 +28,12 @@ rustPlatform.buildRustPackage {
 
   cargoHash = "sha256-KlMhFIp3DYGFNrXmwtXynjff0QlnwLLqnNf59JZoko8=";
 
-  nativeBuildInputs = [ pkg-config ];
+  nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.quinn-proto_0_11
+    rustCrates.rustls_0_23
+    pkg-config
+  ];
 
   buildInputs = [
     dbus

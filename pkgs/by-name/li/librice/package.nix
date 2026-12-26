@@ -2,6 +2,7 @@
   stdenv,
   lib,
   fetchFromGitHub,
+  rustCrates,
   rustPlatform,
   buildPackages,
   cargo-c,
@@ -24,6 +25,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
   cargoHash = "sha256-lrg21Bd+xK3xDGBjVUD+Q5m/EBIXe5po2TBsOenY8vE=";
 
   nativeBuildInputs = [
+    rustCrates.openssl_0_10
+    rustCrates.rustls_0_23
+    rustCrates.webpki-root-certs_1
     cargo-c
     pkg-config
     rustPlatform.bindgenHook

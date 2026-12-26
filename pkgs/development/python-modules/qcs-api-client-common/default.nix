@@ -11,6 +11,7 @@
   pytestCheckHook,
   pythonAtLeast,
   rustc,
+  rustCrates,
   rustPlatform,
   syrupy,
 }:
@@ -34,7 +35,17 @@ buildPythonPackage rec {
 
   buildAndTestSubdir = "qcs-api-client-common";
 
+  allowOutdatedCrates = [
+    "rustls@0.22"
+    "rustls-webpki@0.102"
+  ];
+
   nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.openssl_0_10
+    rustCrates.quinn-proto_0_11
+    rustCrates.rustls_0_23
+    rustCrates.webpki-roots_1
     cargo
     rustPlatform.cargoSetupHook
     rustPlatform.maturinBuildHook

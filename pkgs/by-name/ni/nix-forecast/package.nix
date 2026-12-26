@@ -5,6 +5,7 @@
   makeBinaryWrapper,
   nix,
   nix-update-script,
+  rustCrates,
   rustPlatform,
   versionCheckHook,
 }:
@@ -23,6 +24,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
   cargoHash = "sha256-FQph9QOc0JrVjdilUxjRc77/obICK7fgzcDuqAoE2cs=";
 
   nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.quinn-proto_0_11
+    rustCrates.rustls_0_23
+    rustCrates.webpki-roots_0_26
     installShellFiles
     makeBinaryWrapper
   ];

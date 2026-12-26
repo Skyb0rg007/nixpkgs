@@ -6,6 +6,7 @@
 
   # nativeBuildInputs
   cmake,
+  rustCrates,
   rustPlatform,
   rustc,
   cargo,
@@ -70,6 +71,9 @@ stdenv.mkDerivation (finalAttrs: {
 
   strictDeps = true;
   nativeBuildInputs = [
+    rustCrates.quinn-proto_0_11
+    rustCrates.rustls_0_23
+    rustCrates.webpki-roots_1
     cmake
     rustPlatform.cargoSetupHook
     # To install cxxbridge-cmd before configurePhase, see above linked upstream

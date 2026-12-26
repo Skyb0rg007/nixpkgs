@@ -11,6 +11,7 @@
   polkit,
   python3,
   qt6,
+  rustCrates,
   rustPlatform,
   rustc,
   stdenv,
@@ -53,6 +54,7 @@ stdenv.mkDerivation (finalAttrs: {
     qt6.qtwebsockets
   ];
   nativeBuildInputs = [
+    rustCrates.ring_0_17
     cargo
     cmake
     go

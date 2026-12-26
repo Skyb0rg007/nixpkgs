@@ -4,6 +4,7 @@
   libiconv,
   openssl,
   pkg-config,
+  rustCrates,
   rustPlatform,
   stdenv,
   testers,
@@ -25,7 +26,12 @@ let
 
     cargoHash = "sha256-cSLsfYYtdMiXGCG3jpq2Cxl8TgSb7iCWoeXNwEuv4FM=";
 
-    nativeBuildInputs = [ pkg-config ];
+    nativeBuildInputs = [
+      rustCrates.h2_0_4
+      rustCrates.openssl_0_10
+      rustCrates.rustls_0_23
+      pkg-config
+    ];
 
     buildInputs = [
       openssl

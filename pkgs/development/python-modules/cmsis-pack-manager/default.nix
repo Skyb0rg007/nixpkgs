@@ -1,6 +1,7 @@
 {
   lib,
   fetchFromGitHub,
+  rustCrates,
   rustPlatform,
   cffi,
   libiconv,
@@ -31,6 +32,8 @@ buildPythonPackage rec {
   };
 
   nativeBuildInputs = [
+    rustCrates.quinn-proto_0_11
+    rustCrates.rustls_0_23
     rustPlatform.cargoSetupHook
     rustPlatform.maturinBuildHook
   ];

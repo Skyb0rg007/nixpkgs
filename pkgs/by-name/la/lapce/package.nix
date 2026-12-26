@@ -3,6 +3,7 @@
   stdenv,
   fetchFromGitHub,
   nix-update-script,
+  rustCrates,
   rustPlatform,
   cmake,
   pkg-config,
@@ -63,7 +64,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     substituteInPlace lapce-app/Cargo.toml --replace ", \"updater\"" ""
   '';
 
+  allowOutdatedCrates = [ "h2@0.3" ];
+
   nativeBuildInputs = [
+    rustCrates.openssl_0_10
     cmake
     pkg-config
     perl

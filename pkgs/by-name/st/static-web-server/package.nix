@@ -3,6 +3,7 @@
   zstd,
   libgit2,
   pkg-config,
+  rustCrates,
   rustPlatform,
   fetchFromGitHub,
   nixosTests,
@@ -23,7 +24,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   cargoHash = "sha256-Inu6B415lHVfzv7pW3bfRSx3QXJoKnZ7HWpXXPrCS5o=";
 
-  nativeBuildInputs = [ pkg-config ];
+  allowOutdatedCrates = [ "h2@0.3" ];
+
+  nativeBuildInputs = [
+    rustCrates.rustls_0_23
+    pkg-config
+  ];
 
   buildInputs = [
     zstd

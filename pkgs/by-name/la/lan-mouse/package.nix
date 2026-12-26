@@ -1,5 +1,6 @@
 {
   stdenv,
+  rustCrates,
   rustPlatform,
   fetchFromGitHub,
   lib,
@@ -25,6 +26,7 @@ rustPlatform.buildRustPackage rec {
   };
 
   nativeBuildInputs = [
+    rustCrates.rustls_0_23
     pkg-config
     wrapGAppsHook4
   ];

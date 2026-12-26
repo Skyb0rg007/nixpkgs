@@ -1,6 +1,7 @@
 {
   fetchFromGitHub,
   lib,
+  rustCrates,
   rustPlatform,
   versionCheckHook,
   nix-update-script,
@@ -17,6 +18,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
   };
 
   cargoHash = "sha256-WN5sgeBIlF8YIE7xvHI/V14ewyroQZP+v4oFALnu9xo=";
+
+  nativeBuildInputs = [
+    rustCrates.quinn-proto_0_11
+    rustCrates.rustls_0_23
+    rustCrates.webpki-roots_0_26
+  ];
 
   doCheck = false; # Many tests require network access
 

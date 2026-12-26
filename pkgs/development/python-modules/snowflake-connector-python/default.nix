@@ -15,6 +15,7 @@
   cmake,
   protoc,
   rustc,
+  rustCrates,
   rustPlatform,
 
   # dependencies (including optional)
@@ -74,7 +75,23 @@ buildPythonPackage (finalAttrs: {
     setuptools
   ];
 
+  # Upstream holds these back for a specific version of the FIPS module, which is not enabled here
+  postPatch = ''
+    chmod -R u+w ..
+    substituteInPlace ../Cargo.toml \
+      --replace-fail 'rustls-webpki = { path = "sf_core/third_party/rustls-webpki" }' ""
+    substituteInPlace ../sf_core/Cargo.toml \
+      --replace-fail 'rustls-webpki = "=' 'rustls-webpki = "' \
+      --replace-fail 'h2 = "=' 'h2 = "' \
+      --replace-fail 'aws-lc-fips-sys = { version = "=0.13.17"' 'aws-lc-fips-sys = { version = "*"' \
+      --replace-fail 'aws-lc-rs = ">=1.13.2, <1.18"' 'aws-lc-rs = "1.13.2"'
+  '';
+
   nativeBuildInputs = [
+    rustCrates.h2_0_4
+    rustCrates.openssl_0_10
+    rustCrates.rustls_0_23
+    rustCrates.webpki-roots_1
     cargo
     cmake
     protoc

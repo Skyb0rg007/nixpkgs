@@ -1,5 +1,6 @@
 {
   lib,
+  rustCrates,
   rustPlatform,
   fetchFromGitHub,
   pkg-config,
@@ -27,7 +28,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   cargoHash = "sha256-+5ElAfYuUfosXzR3O2QIFGy4QJuPrWDMg5LacZKi3c8=";
 
+  allowOutdatedCrates = [ "h2@0.2" ];
+
   nativeBuildInputs = [
+    rustCrates.openssl_0_10
     pkg-config
   ]
   ++ lib.optionals stdenv.hostPlatform.isDarwin [

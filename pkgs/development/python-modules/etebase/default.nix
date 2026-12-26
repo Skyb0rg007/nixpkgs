@@ -2,6 +2,7 @@
   lib,
   fetchFromGitHub,
   buildPythonPackage,
+  rustCrates,
   rustPlatform,
   cargo,
   pkg-config,
@@ -32,7 +33,10 @@ buildPythonPackage rec {
 
   pyproject = true;
 
+  allowOutdatedCrates = [ "h2@0.3" ];
+
   nativeBuildInputs = [
+    rustCrates.openssl_0_10
     pkg-config
     rustfmt
     setuptools-rust

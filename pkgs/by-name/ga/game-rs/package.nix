@@ -1,5 +1,6 @@
 {
   lib,
+  rustCrates,
   rustPlatform,
   fetchFromGitHub,
   umu-launcher,
@@ -17,6 +18,15 @@ rustPlatform.buildRustPackage (finalAttrs: {
   };
 
   cargoHash = "sha256-X9dWIeDKy3qLmFwUevN8ZUcwNVtt7Wnecbg7M6zUXFU=";
+
+  allowOutdatedCrates = [
+    "ring@0.16"
+    "rustls@0.21"
+    "rustls-webpki@0.100"
+    "webpki-roots@0.23"
+  ];
+
+  nativeBuildInputs = [ rustCrates.checkHook ];
 
   propagatedBuildInputs = [ umu-launcher ];
 

@@ -3,6 +3,7 @@
   stdenv,
   fetchFromGitHub,
   pkg-config,
+  rustCrates,
   rustPlatform,
   sqlite,
   versionCheckHook,
@@ -23,7 +24,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   cargoHash = "sha256-DWWzQ4T2FiOy8JzepAgsV0fr73RMSaNuoCDp55vaaJo=";
 
-  nativeBuildInputs = [ pkg-config ];
+  nativeBuildInputs = [
+    rustCrates.aws-lc-rs_1
+    pkg-config
+  ];
 
   buildInputs = [ sqlite ];
 

@@ -1,5 +1,6 @@
 {
   lib,
+  rustCrates,
   rustPlatform,
   fetchgit,
   pkg-config,
@@ -35,6 +36,7 @@ rustPlatform.buildRustPackage {
   cargoHash = "sha256-wZm3bjXQJXHOgRVq5+AxMA0DJpEp96xvgwxzKBeI9HU=";
 
   nativeBuildInputs = [
+    rustCrates.openssl_0_10
     pkg-config
     protobuf
     python3

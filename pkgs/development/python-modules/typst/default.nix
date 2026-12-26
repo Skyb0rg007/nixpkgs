@@ -7,6 +7,7 @@
   openssl,
   pkg-config,
   rustc,
+  rustCrates,
   rustPlatform,
 }:
 
@@ -26,6 +27,8 @@ buildPythonPackage (finalAttrs: {
     inherit (finalAttrs) pname version src;
     hash = "sha256-PqPlI1Ue0ccuO1CFB8aQo8XWYhwfmmNao/0pkPkUYhY=";
   };
+
+  nativeBuildInputs = [ rustCrates.openssl_0_10 ];
 
   build-system = [
     cargo
