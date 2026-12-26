@@ -50,12 +50,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
     # apps/readest-app
     chmod -R +w .
 
-    # Select upstream's CEF lockfile and matching Tauri/Cargo overrides.
+    # Select upstream's CEF lockfile and matching Tauri/Cargo overrides. These have to
+    # be next to Cargo.lock, so that rustCrates can update it.
     cp "$sourceRoot/../../Cargo.cef.lock" \
        "$sourceRoot/../../Cargo.lock"
 
-    cp "$sourceRoot/src-tauri/.cargo/cef.toml" \
-       "$sourceRoot/src-tauri/.cargo/config.toml"
+    install -Dm644 "$sourceRoot/src-tauri/.cargo/cef.toml" \
+       "$sourceRoot/../../.cargo/config.toml"
   '';
 
   pnpmRoot = "../..";
