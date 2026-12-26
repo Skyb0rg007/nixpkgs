@@ -52,7 +52,7 @@ let
   tauriCefTag = "tauri-cef-v3.0.0-alpha.27";
 
   cargo-tauri-cef = cargo-tauri.overrideAttrs (
-    finalAttrs: _: {
+    finalAttrs: old: {
       version = "2.11.4-cef";
       src = fetchFromGitHub {
         owner = "tauri-apps";
@@ -64,6 +64,7 @@ let
         inherit (finalAttrs) pname version src;
         hash = "sha256-FMC5A4ktEQN/2t8egdil/JuebdxJyDj2Sz5vxNGMngo=";
       };
+      nativeBuildInputs = old.nativeBuildInputs ++ [ rustCrates.quinn-proto_0_11 ];
       patches = [ ];
       doCheck = false;
     }

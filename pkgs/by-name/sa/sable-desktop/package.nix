@@ -40,7 +40,7 @@ stdenv.mkDerivation (finalAttrs: {
     rustCrates.quinn-proto_0_11
     rustCrates.rustls_0_23
     rustCrates.webpki-root-certs_1
-    rustCrates.webpki-roots_1
+    rustCrates.webpki-roots_0_26
     autoPatchelfHook
     makeBinaryWrapper
     nodejs-slim

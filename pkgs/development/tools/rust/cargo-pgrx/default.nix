@@ -35,8 +35,9 @@ let
         rustCrates.openssl_0_10
         rustCrates.quinn-proto_0_11
         rustCrates.rustls_0_23
-        rustCrates.webpki-root-certs_1
-        rustCrates.webpki-roots_1
+        # Version 0.16.0 needs these, and they include webpki-root-certs_1 and webpki-roots_1
+        rustCrates.webpki-root-certs_0_26
+        rustCrates.webpki-roots_0_26
         pkg-config
       ];
 

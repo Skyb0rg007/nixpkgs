@@ -80,7 +80,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     rustCrates.openssl_0_10
     rustCrates.rustls_0_23
     rustCrates.webpki-root-certs_1
-    rustCrates.webpki-roots_1
+    rustCrates.webpki-roots_0_26 # for version 36, includes webpki-roots_1
     cmake
     pkg-config
     installShellFiles
