@@ -38,17 +38,38 @@ isOlderCrate() {
 
 # Prints the crates in srcLockfile that are older than the ones from overrideCrates.
 outdatedCrates() {
+    overrideCrates "$@" | olderCrates
+}
+
+# Prints the crates in srcLockfile that are older than the ones from stdin.
+olderCrates() {
     local name version new
     local -A newVersions=()
     while read -r name version; do
         newVersions[$name@$(crateSeries "$version")]="$version"
-    done < <(overrideCrates "$@")
+    done
     while read -r name version; do
         new="${newVersions[$name@$(crateSeries "$version")]-}"
         if [[ -n $new ]] && isOlderCrate "$version" "$new"; then
             echo "$name $version -> $new"
         fi
     done < <(lockedCrates "$srcLockfile")
+}
+
+setLockedVersions() {
+    local l
+    l="$(awk '
+        NR==FNR {new[$1 " " $2]=$4; next}
+        {for (c in new) {
+            split(c, old, " ")
+            id="name = \"" old[1] "\"\nversion = \"" old[2] "\"\nsource = \"registry+https://github.com/rust-lang/crates.io-index\""
+            if (index($0,id)) {
+                sub(/\nversion = "[^"]*"/, "\nversion = \"" new[c] "\"")
+                sub(/\nchecksum = "[^"]*"/, "")}
+            r=c; gsub(/[.+]/, "\\\\&", r)
+            gsub("\"" r "( \\(registry[^\"]*)?\"", "\"" old[1] " " new[c] "\"")}
+        print}' - RS= ORS='\n\n' "$srcLockfile")"
+    printf '%s\n' "$l" > "$srcLockfile"
 }
 
 cargoSetupPostUnpackHook() {
@@ -191,21 +212,35 @@ cargoSetupUpdateLockfile() {
 
     # Cargo keeps the old version of a crate or fails if the new one needs newer dependencies.
     # Only then, also update the dependencies that have a newer version in a directory.
-    local name version scope packages outdated
+    local name version scope packages outdated original updated newer
+    original="$(mktemp)"
+    updated="$(mktemp)"
+    cat "$srcLockfile" > "$original"
+    # The package may support older Rust versions than the new crates.
+    local -x CARGO_RESOLVER_INCOMPATIBLE_RUST_VERSIONS=allow
     for scope in "" --all; do
         packages=()
         while read -r name version _; do
             packages+=(--package "https://github.com/rust-lang/crates.io-index#$name@$version")
         done < <(outdatedCrates $scope)
 
-        # The package may support older Rust versions than the new crates.
         (
             cd "$(dirname "$srcLockfile")" &&
-                CARGO_RESOLVER_INCOMPATIBLE_RUST_VERSIONS=allow cargo update --offline "${packages[@]}"
+                cargo update --offline "${packages[@]}"
         ) || [[ -z $scope ]]
 
         outdated="$(outdatedCrates)"
         if [[ -z $outdated ]]; then
+            cat "$srcLockfile" > "$updated"
+            cat "$original" > "$srcLockfile"
+            newer="$(lockedCrates "$updated" | olderCrates)"
+            if [[ -z $newer ]] || ! {
+                setLockedVersions <<< "$newer"
+                (cd "$(dirname "$srcLockfile")" && cargo metadata --offline --format-version=1 > /dev/null)
+            } || [[ -n $(outdatedCrates) ]]; then
+                echo "Using the Cargo.lock from cargo update, which may have other changes"
+                cat "$updated" > "$srcLockfile"
+            fi
             return
         fi
     done
