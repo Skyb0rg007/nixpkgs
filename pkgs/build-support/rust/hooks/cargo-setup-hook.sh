@@ -56,6 +56,7 @@ olderCrates() {
     done < <(lockedCrates "$srcLockfile")
 }
 
+# Changes the versions in srcLockfile. The input is the output of olderCrates, and not empty.
 setLockedVersions() {
     local l
     l="$(awk '
@@ -231,6 +232,9 @@ cargoSetupUpdateLockfile() {
 
         outdated="$(outdatedCrates)"
         if [[ -z $outdated ]]; then
+            # Cargo unlocks what the updated crates depend on. This can move the dependencies of
+            # other packages to another version that is in the lockfile, like 1.0 instead of 2.0.
+            # So only take the new versions, and let Cargo add what these need.
             cat "$srcLockfile" > "$updated"
             cat "$original" > "$srcLockfile"
             newer="$(lockedCrates "$updated" | olderCrates)"

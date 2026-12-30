@@ -1,0 +1,13 @@
+[workspace]
+members = ["old"]
+
+[package]
+name = "cargo-lock-overrides-test"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+# Cargo.lock has version 1 for this. `cargo update memoffset` changes it to 0.1, because it
+# unlocks the version that memoffset depends on, but not the one from `old`.
+autocfg = "*"
+memoffset = "0.9"

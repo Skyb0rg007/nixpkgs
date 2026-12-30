@@ -101,4 +101,22 @@ in
       fi
     '';
   };
+
+  # Dependencies of other packages keep their version, even if they allow another one that is
+  # in the lockfile.
+  unrelated = mkTest "unrelated" {
+    src = ./package;
+    cargoLock.lockFile = ./package/Cargo.lock;
+    cargoLockOverrides = [
+      (fetchCrate {
+        pname = "memoffset";
+        version = "0.9.1";
+        hash = "sha256-/5eTGh6ascAzNMo+VFCgGja8NNE6zFd/aZuFruMxjA4=";
+      })
+    ];
+    preBuild = ''
+      grep -A1 'name = "memoffset"' Cargo.lock | grep -F 'version = "0.9.1"'
+      grep -A4 'name = "cargo-lock-overrides-test"' Cargo.lock | grep -F '"autocfg 1.'
+    '';
+  };
 }
