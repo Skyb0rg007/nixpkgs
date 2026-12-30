@@ -2,6 +2,7 @@
   lib,
   rustCrates,
   rustPlatform,
+  fetchCrate,
   fetchFromGitHub,
   wrapGAppsHook4,
   pkg-config,
@@ -35,6 +36,23 @@ rustPlatform.buildRustPackage (finalAttrs: {
   '';
 
   cargoHash = "sha256-rwf9jdr+RDpUcTEG7Xhpph0zuyz6tdFx6hWEZRuxkTY=";
+
+  # Older versions do not compile with the quinn-proto from nixpkgs
+  cargoLockOverrides = [
+    (fetchCrate {
+      pname = "quinn";
+      version = "0.11.7";
+      hash = "sha256-xrnGceTnicUVpH6WIif00mm6llfNbNYC5M5zKA1xn14=";
+    })
+  ];
+
+  # This rustls-platform-verifier needs the std feature of rustls-webpki 0.102, but does not enable
+  # it. The old rustls did that, but the one from nixpkgs uses rustls-webpki 0.103.
+  postPatch = ''
+    substituteInPlace $cargoDepsCopy/source-registry-*/rustls-platform-verifier-0.3.4/Cargo.toml \
+      --replace-fail 'package = "rustls-webpki"' 'package = "rustls-webpki"
+    features = ["std"]'
+  '';
 
   allowOutdatedCrates = [
     "h2@0.3"
