@@ -26,6 +26,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   cargoHash = "sha256-mC4Ca8h87CZOiHdQPb9+Z+GoY3hXILvGcBABT7kgz40=";
 
+  # This rustls-platform-verifier needs the std feature of rustls-webpki 0.102, but does not enable
+  # it. The old rustls did that, but the one from nixpkgs uses rustls-webpki 0.103.
+  postPatch = ''
+    substituteInPlace $cargoDepsCopy/source-registry-*/rustls-platform-verifier-0.3.4/Cargo.toml \
+      --replace-fail 'package = "rustls-webpki"' 'package = "rustls-webpki"
+    features = ["std"]'
+  '';
+
   allowOutdatedCrates = [
     "h2@0.3"
     "ring@0.16"
